@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Product Details</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<nav>
+<h2 class="logo">FITNESS</h2>
+<ul>
+<li><a href="index.html">Home</a></li>
+<li><a href="supplements.html">Back</a></li>
+<li><a href="cart.html">🛒</a></li>
+</ul>
+</nav>
+
+<section class="services">
+
+<h1 id="pName"></h1>
+<img id="pImg" style="width:300px">
+<h2 id="pPrice"></h2>
+
+<div class="qty-controls">
+<button onclick="changeQty(-1)">-</button>
+<span id="qty">1</span>
+<button onclick="changeQty(1)">+</button>
+</div>
+
+<button onclick="addToCart()">Add to Cart 🛒</button>
+
+</section>
+
+<script>
+
+// GET DATA FROM URL
+let params = new URLSearchParams(window.location.search);
+
+let name = params.get("name");
+let price = params.get("price");
+let img = params.get("img");
+
+// SHOW DATA
+document.getElementById("pName").innerText = name;
+document.getElementById("pPrice").innerText = "₹" + price;
+document.getElementById("pImg").src = img;
+
+let qty = 1;
+
+function changeQty(val){
+qty += val;
+if(qty < 1) qty = 1;
+document.getElementById("qty").innerText = qty;
+}
+
+function addToCart(){
+
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+let existing = cart.find(i => i.name === name);
+
+if(existing){
+existing.qty += qty;
+}else{
+cart.push({name, price, img, qty});
+}
+
+localStorage.setItem("cart", JSON.stringify(cart));
+
+alert("Added to cart 🛒");
+}
+
+</script>
+
+</body>
+</html>

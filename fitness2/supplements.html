@@ -1,0 +1,1021 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Supplements Store</title>
+<link rel="stylesheet" href="style.css">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+
+body { font-family:'Poppins',sans-serif; background:#0a0a0a; color:white; min-height:100vh; }
+
+/* ── HEADER ── */
+.page-header { text-align:center; padding:40px 20px 10px; background:linear-gradient(180deg,#111 0%,#0a0a0a 100%); }
+.page-header h1 { font-size:34px; font-weight:700; color:#f39c12; }
+.page-header p  { color:rgba(255,255,255,0.5); font-size:14px; margin-top:6px; }
+
+/* ── TABS ── */
+.tabs { display:flex; justify-content:center; gap:10px; padding:20px; flex-wrap:wrap; }
+.tab-btn {
+    padding:10px 24px; border-radius:30px;
+    border:2px solid rgba(255,255,255,0.15);
+    background:transparent; color:rgba(255,255,255,0.6);
+    font-family:'Poppins',sans-serif; font-size:14px; font-weight:600;
+    cursor:pointer; transition:0.3s; transform:none;
+}
+.tab-btn:hover, .tab-btn.active { background:#f39c12; border-color:#f39c12; color:white; transform:none; box-shadow:none; }
+
+/* ── PANELS ── */
+.panel { display:none; padding:0 20px 60px; max-width:1300px; margin:0 auto; }
+.panel.active { display:block; }
+
+/* ── FINDER ── */
+.finder-card {
+    background:#111; border:1px solid rgba(255,255,255,0.08);
+    border-radius:16px; padding:32px 36px; margin-bottom:30px;
+}
+.finder-card h2 { color:#f39c12; font-size:18px; margin-bottom:22px; }
+.finder-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:16px; margin-bottom:20px; }
+.form-group { display:flex; flex-direction:column; gap:6px; }
+.form-group label { font-size:12px; color:rgba(255,255,255,0.55); font-weight:500; text-transform:uppercase; letter-spacing:0.5px; }
+.form-group select {
+    padding:11px 14px; border-radius:8px;
+    border:1px solid rgba(255,255,255,0.15);
+    background:rgba(255,255,255,0.06); color:white;
+    font-family:'Poppins',sans-serif; font-size:14px;
+    outline:none; transition:border 0.3s;
+}
+.form-group select:focus { border-color:#f39c12; }
+.form-group select option { background:#1a1a1a; }
+.find-btn {
+    width:100%; padding:14px; background:#f39c12; color:white;
+    border:none; border-radius:10px; font-size:16px; font-weight:600;
+    font-family:'Poppins',sans-serif; cursor:pointer; transition:0.3s;
+}
+.find-btn:hover { background:#e67e22; transform:scale(1.01); }
+
+/* Recommendation results */
+#recResults { display:none; margin-top:24px; }
+.rec-heading { color:#f39c12; font-size:16px; font-weight:600; margin-bottom:16px; }
+.rec-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(220px,1fr)); gap:14px; }
+.rec-card {
+    background:rgba(255,255,255,0.04); border:1px solid rgba(243,156,18,0.3);
+    border-radius:12px; padding:16px; cursor:pointer; transition:0.3s;
+}
+.rec-card:hover { border-color:#f39c12; background:rgba(243,156,18,0.06); }
+.rec-card h4 { font-size:14px; color:#f39c12; margin-bottom:4px; }
+.rec-card p  { font-size:12px; color:rgba(255,255,255,0.55); line-height:1.5; }
+.rec-priority {
+    display:inline-block; font-size:11px; padding:2px 8px;
+    border-radius:10px; margin-bottom:8px; font-weight:600;
+}
+.priority-must { background:rgba(231,76,60,0.2); color:#e74c3c; }
+.priority-good { background:rgba(243,156,18,0.2); color:#f39c12; }
+.priority-optional { background:rgba(52,152,219,0.2); color:#3498db; }
+
+/* ── STORE ── */
+.store-controls {
+    display:flex; gap:12px; margin-bottom:24px; flex-wrap:wrap; align-items:center;
+}
+.store-controls select, .store-controls input {
+    padding:10px 14px; border-radius:8px;
+    border:1px solid rgba(255,255,255,0.15);
+    background:rgba(255,255,255,0.06); color:white;
+    font-family:'Poppins',sans-serif; font-size:14px; outline:none;
+}
+.store-controls select { width:160px; }
+.store-controls input  { flex:1; min-width:180px; }
+.store-controls select option { background:#1a1a1a; }
+
+.supp-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(240px,1fr)); gap:20px; }
+
+.supp-card {
+    background:#111; border:1px solid rgba(255,255,255,0.08);
+    border-radius:14px; overflow:hidden; transition:0.3s; display:flex; flex-direction:column;
+}
+.supp-card:hover { transform:translateY(-5px); border-color:#f39c12; }
+
+.supp-card img { width:100%; height:170px; object-fit:cover; display:block; }
+
+.supp-card-body { padding:16px; flex:1; display:flex; flex-direction:column; }
+.supp-card-body h3 { font-size:16px; margin-bottom:4px; }
+.supp-card-body .supp-category {
+    font-size:11px; color:#f39c12; font-weight:600;
+    text-transform:uppercase; letter-spacing:0.5px; margin-bottom:8px;
+}
+.supp-card-body .supp-short { font-size:12px; color:rgba(255,255,255,0.5); margin-bottom:12px; line-height:1.5; flex:1; }
+
+.supp-meta { display:flex; gap:6px; flex-wrap:wrap; margin-bottom:12px; }
+.supp-tag {
+    font-size:11px; padding:3px 8px; border-radius:8px;
+    background:rgba(255,255,255,0.07); color:rgba(255,255,255,0.6);
+}
+
+.star-row { display:flex; align-items:center; gap:6px; margin-bottom:14px; }
+.stars-display { color:#f39c12; font-size:14px; letter-spacing:1px; }
+.rating-num { font-size:12px; color:rgba(255,255,255,0.4); }
+
+.supp-price { font-size:20px; font-weight:700; color:white; margin-bottom:14px; }
+.supp-price span { font-size:12px; color:rgba(255,255,255,0.4); font-weight:400; }
+
+.card-btns { display:flex; gap:8px; }
+.btn-primary {
+    flex:1; padding:9px; background:#f39c12; color:white;
+    border:none; border-radius:8px; font-size:13px; font-weight:600;
+    font-family:'Poppins',sans-serif; cursor:pointer; transition:0.3s;
+}
+.btn-primary:hover { background:#e67e22; transform:none; }
+.btn-icon {
+    width:38px; height:38px; border:1px solid rgba(255,255,255,0.15);
+    background:transparent; color:white; border-radius:8px;
+    cursor:pointer; font-size:16px; display:flex; align-items:center; justify-content:center;
+    transition:0.3s; flex-shrink:0;
+}
+.btn-icon:hover { border-color:#f39c12; color:#f39c12; transform:none; }
+
+/* ── MODAL ── */
+.modal {
+    display:none; position:fixed; inset:0;
+    background:rgba(0,0,0,0.88); z-index:2000;
+    justify-content:center; align-items:center; padding:20px;
+}
+.modal.open { display:flex; }
+.modal-box {
+    background:#111; border:1px solid rgba(255,255,255,0.1);
+    border-radius:16px; width:100%; max-width:680px;
+    max-height:92vh; overflow-y:auto; position:relative;
+}
+.modal-img { width:100%; height:220px; object-fit:cover; border-radius:16px 16px 0 0; }
+.modal-body { padding:26px 30px 30px; }
+.modal-close {
+    position:absolute; top:14px; right:16px; font-size:20px;
+    cursor:pointer; color:white; background:rgba(0,0,0,0.6);
+    width:32px; height:32px; border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+}
+.modal-title { font-size:22px; font-weight:700; margin-bottom:4px; }
+.modal-category { font-size:12px; color:#f39c12; font-weight:600; text-transform:uppercase; letter-spacing:0.5px; margin-bottom:14px; }
+
+/* Evidence badge */
+.evidence-row { display:flex; align-items:center; gap:10px; margin-bottom:18px; flex-wrap:wrap; }
+.evidence-badge {
+    font-size:12px; padding:4px 12px; border-radius:20px; font-weight:600;
+}
+.ev-strong   { background:rgba(46,204,113,0.2);  color:#2ecc71; }
+.ev-moderate { background:rgba(243,156,18,0.2);  color:#f39c12; }
+.ev-limited  { background:rgba(52,152,219,0.2);  color:#3498db; }
+.ev-weak     { background:rgba(255,255,255,0.1); color:rgba(255,255,255,0.5); }
+
+.info-grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:20px; }
+.info-box { background:rgba(255,255,255,0.05); border-radius:8px; padding:12px 14px; }
+.info-box .i-label { font-size:11px; color:rgba(255,255,255,0.4); text-transform:uppercase; letter-spacing:0.5px; }
+.info-box .i-val   { font-size:13px; font-weight:600; margin-top:3px; color:#f39c12; }
+
+.section-block { margin-bottom:20px; }
+.section-block h4 { font-size:14px; color:#f39c12; margin-bottom:10px; font-weight:600; }
+.benefit-item, .side-item, .stack-item {
+    display:flex; gap:10px; margin-bottom:8px;
+    font-size:13px; color:rgba(255,255,255,0.8); line-height:1.5;
+}
+.benefit-icon { color:#2ecc71; flex-shrink:0; }
+.side-icon    { color:#e74c3c; flex-shrink:0; }
+.stack-icon   { color:#f39c12; flex-shrink:0; }
+
+.timing-box {
+    background:rgba(243,156,18,0.07); border:1px solid rgba(243,156,18,0.2);
+    border-radius:10px; padding:14px 16px; margin-bottom:20px;
+}
+.timing-box h4 { font-size:13px; color:#f39c12; margin-bottom:6px; }
+.timing-box p  { font-size:13px; color:rgba(255,255,255,0.75); line-height:1.6; }
+
+/* Cart option modal */
+.opt-modal-box { background:#111; border:1px solid rgba(255,255,255,0.1); border-radius:16px; width:100%; max-width:400px; padding:28px; position:relative; }
+.opt-modal-box h3 { font-size:18px; margin-bottom:20px; }
+.opt-form-group { margin-bottom:16px; }
+.opt-form-group label { font-size:12px; color:rgba(255,255,255,0.5); display:block; margin-bottom:6px; text-transform:uppercase; letter-spacing:0.5px; }
+.opt-form-group select, .opt-form-group input {
+    width:100%; padding:11px 14px; border-radius:8px;
+    border:1px solid rgba(255,255,255,0.15);
+    background:rgba(255,255,255,0.06); color:white;
+    font-family:'Poppins',sans-serif; font-size:14px; outline:none;
+}
+.opt-form-group select option { background:#1a1a1a; }
+
+/* ── GUIDE ── */
+.guide-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:20px; }
+.guide-card {
+    background:#111; border:1px solid rgba(255,255,255,0.08);
+    border-radius:14px; padding:22px; transition:0.3s;
+}
+.guide-card:hover { border-color:#f39c12; }
+.guide-card h3 { font-size:16px; color:#f39c12; margin-bottom:10px; }
+.guide-card p  { font-size:13px; color:rgba(255,255,255,0.6); line-height:1.6; margin-bottom:14px; }
+.guide-list { list-style:none; }
+.guide-list li {
+    font-size:13px; color:rgba(255,255,255,0.75);
+    padding:6px 0; border-bottom:1px solid rgba(255,255,255,0.05);
+    display:flex; align-items:flex-start; gap:8px; line-height:1.5;
+}
+.guide-list li:last-child { border-bottom:none; }
+.guide-list li::before { content:"→"; color:#f39c12; flex-shrink:0; margin-top:1px; }
+
+@media(max-width:600px) {
+    .info-grid { grid-template-columns:1fr; }
+    .modal-body { padding:18px; }
+    .finder-card { padding:20px 16px; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav>
+    <h2 class="logo">FITNESS</h2>
+    <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="diet.html">Diet</a></li>
+        <li><a href="exercise.html">Exercise</a></li>
+        <li><a href="supplements.html">Supplements</a></li>
+        <li><a href="accessories.html">Accessories</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="login.html">Login</a></li>
+        <li><a href="signup.html">Signup</a></li>
+        <li><a href="wishlist.html">❤️ <span id="wishCount">0</span></a></li>
+        <li><a href="cart.html">🛒 <span id="cartCount">0</span></a></li>
+    </ul>
+</nav>
+
+<div class="page-header">
+    <h1>💊 Supplements Store</h1>
+    <p>Science-backed supplements with full ingredient breakdowns, dosing protocols, and evidence ratings</p>
+</div>
+
+<!-- TABS -->
+<div class="tabs">
+    <button class="tab-btn active" onclick="switchTab('store',this)">🛒 Store</button>
+    <button class="tab-btn"        onclick="switchTab('finder',this)">🎯 Supplement Finder</button>
+    <button class="tab-btn"        onclick="switchTab('guide',this)">📖 Buyer's Guide</button>
+</div>
+
+<!-- ══════════════════════════════════
+     TAB 1 — STORE
+══════════════════════════════════ -->
+<div id="tab-store" class="panel active">
+
+    <div class="store-controls">
+        <select id="filterCat" onchange="renderStore()">
+            <option value="all">All Categories</option>
+            <option value="Protein">Protein</option>
+            <option value="Performance">Performance</option>
+            <option value="Recovery">Recovery</option>
+            <option value="Health">Health</option>
+            <option value="Weight Gain">Weight Gain</option>
+        </select>
+        <select id="filterGoal" onchange="renderStore()">
+            <option value="all">All Goals</option>
+            <option value="muscle">Muscle Gain</option>
+            <option value="fat_loss">Fat Loss</option>
+            <option value="strength">Strength</option>
+            <option value="health">General Health</option>
+        </select>
+        <input type="text" id="searchSupp" placeholder="🔍 Search supplements..." oninput="renderStore()">
+    </div>
+
+    <div class="supp-grid" id="suppGrid"></div>
+</div>
+
+<!-- ══════════════════════════════════
+     TAB 2 — FINDER
+══════════════════════════════════ -->
+<div id="tab-finder" class="panel">
+    <div class="finder-card">
+        <h2>🎯 Find the Right Supplements for You</h2>
+        <div class="finder-grid">
+            <div class="form-group">
+                <label>Primary Goal</label>
+                <select id="fGoal">
+                    <option value="muscle">Muscle Gain</option>
+                    <option value="fat_loss">Fat Loss</option>
+                    <option value="strength">Strength & Power</option>
+                    <option value="endurance">Endurance</option>
+                    <option value="health">General Health</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Experience Level</label>
+                <select id="fLevel">
+                    <option value="beginner">Beginner</option>
+                    <option value="intermediate">Intermediate</option>
+                    <option value="advanced">Advanced</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Diet Type</label>
+                <select id="fDiet">
+                    <option value="nonveg">Non-Vegetarian</option>
+                    <option value="veg">Vegetarian</option>
+                    <option value="vegan">Vegan</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Budget / Month</label>
+                <select id="fBudget">
+                    <option value="low">Under ₹1,000</option>
+                    <option value="mid">₹1,000 – ₹3,000</option>
+                    <option value="high">₹3,000+</option>
+                </select>
+            </div>
+        </div>
+        <button class="find-btn" onclick="runFinder()">🔍 Find My Supplements</button>
+    </div>
+
+    <div id="recResults">
+        <div class="rec-heading" id="recHeading"></div>
+        <div class="rec-grid" id="recGrid"></div>
+    </div>
+</div>
+
+<!-- ══════════════════════════════════
+     TAB 3 — GUIDE
+══════════════════════════════════ -->
+<div id="tab-guide" class="panel">
+    <div class="guide-grid" id="guideGrid"></div>
+</div>
+
+<!-- ══════════════════════════════════
+     DETAIL MODAL
+══════════════════════════════════ -->
+<div id="detailModal" class="modal" onclick="closeDModalBg(event)">
+    <div class="modal-box">
+        <span class="modal-close" onclick="closeDetailModal()">✕</span>
+        <img id="dImg" class="modal-img" src="" alt="">
+        <div class="modal-body">
+            <div class="modal-title"    id="dTitle"></div>
+            <div class="modal-category" id="dCat"></div>
+            <div class="evidence-row"   id="dEvidence"></div>
+            <div class="info-grid">
+                <div class="info-box"><div class="i-label">Dose</div><div class="i-val" id="dDose"></div></div>
+                <div class="info-box"><div class="i-label">Timing</div><div class="i-val" id="dTiming"></div></div>
+                <div class="info-box"><div class="i-label">Loading Phase</div><div class="i-val" id="dLoading"></div></div>
+                <div class="info-box"><div class="i-label">Cycle</div><div class="i-val" id="dCycle"></div></div>
+            </div>
+            <div class="timing-box">
+                <h4>⏰ Optimal Timing Protocol</h4>
+                <p id="dTimingDetail"></p>
+            </div>
+            <div class="section-block">
+                <h4>✅ Proven Benefits (with evidence level)</h4>
+                <div id="dBenefits"></div>
+            </div>
+            <div class="section-block">
+                <h4>⚠️ Side Effects & Contraindications</h4>
+                <div id="dSides"></div>
+            </div>
+            <div class="section-block">
+                <h4>🔗 Synergistic Stacks</h4>
+                <div id="dStacks"></div>
+            </div>
+            <div class="section-block">
+                <h4>🧪 Key Ingredients</h4>
+                <div id="dIngredients"></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ══════════════════════════════════
+     CART OPTION MODAL
+══════════════════════════════════ -->
+<div id="optModal" class="modal" onclick="closeOptBg(event)">
+    <div class="opt-modal-box">
+        <span class="modal-close" onclick="closeOptModal()">✕</span>
+        <h3 id="optTitle">Add to Cart</h3>
+        <div class="opt-form-group">
+            <label>Quantity (units)</label>
+            <input type="number" id="optQty" value="1" min="1" max="10">
+        </div>
+        <div class="opt-form-group" id="optFlavorGroup">
+            <label>Flavour</label>
+            <select id="optFlavor"></select>
+        </div>
+        <div class="opt-form-group" id="optSizeGroup">
+            <label>Pack Size</label>
+            <select id="optSize"></select>
+        </div>
+        <button class="btn-primary" style="width:100%;padding:13px;font-size:15px;" onclick="confirmCart()">Add to Cart 🛒</button>
+    </div>
+</div>
+
+<script>
+// ══════════════════════════════════════════
+//  SUPPLEMENT DATABASE
+// ══════════════════════════════════════════
+const supplements = [
+  {
+    id:"whey", name:"Whey Protein Isolate", category:"Protein", img:"images/wheyprotein.jpg",
+    price:2499, goals:["muscle","fat_loss","strength"],
+    rating:4.8, reviews:1240, evidence:"Strong",
+    short:"Fast-absorbing complete protein. 25g protein per scoop with minimal fat & carbs.",
+    flavors:["Chocolate Fudge","Vanilla Ice Cream","Strawberry","Unflavoured"],
+    sizes:["1kg","2kg","5kg"],
+    tags:["Fast Absorption","High Protein","Low Carb"],
+    dose:"25-30g (1 scoop)", timing:"Post-workout or anytime",
+    loading:"No loading required", cycle:"Use daily as needed",
+    timingDetail:"Best consumed within 30-60 minutes after training to maximise muscle protein synthesis (the 'anabolic window'). Can also be used at breakfast or between meals to meet daily protein targets. For fat loss, replace a higher-calorie meal. For muscle gain, add to meals.",
+    benefits:[
+        { text:"Increases muscle protein synthesis by up to 25% vs placebo (meta-analysis of 49 RCTs)", level:"Strong" },
+        { text:"Accelerates recovery — reduces DOMS (delayed onset muscle soreness) by 24-48 hours", level:"Strong" },
+        { text:"Preserves lean muscle during calorie deficits (ideal for cutting phases)", level:"Strong" },
+        { text:"Supports immune function via immunoglobulins and lactoferrin", level:"Moderate" },
+        { text:"May reduce blood pressure slightly via ACE-inhibitory peptides", level:"Limited" }
+    ],
+    sides:[
+        { text:"Bloating and gas in lactose-intolerant individuals — switch to Whey Isolate (99% lactose-free) or plant protein" },
+        { text:"Acne flare-ups reported in some individuals due to IGF-1 stimulation — use plant protein if affected" },
+        { text:"Excessive intake (>3g/kg/day) unnecessary and may stress kidneys in those with pre-existing renal issues" }
+    ],
+    stacks:[
+        { text:"Creatine Monohydrate — synergistic for muscle gain; take together post-workout" },
+        { text:"Carbohydrate source (banana, oats) — insulin spike enhances amino acid uptake post-workout" },
+        { text:"Leucine supplement — adds to MPS trigger above the leucine threshold" }
+    ],
+    ingredients:"Whey Protein Isolate (WPI), Whey Protein Concentrate (WPC), BCAAs (Leucine 2.5g, Isoleucine 1.3g, Valine 1.3g per scoop), Digestive Enzyme Blend (Protease, Lactase), Natural Flavours, Sunflower Lecithin"
+  },
+  {
+    id:"creatine", name:"Creatine Monohydrate", category:"Performance", img:"images/creatine.jpg",
+    price:999, goals:["muscle","strength"],
+    rating:4.9, reviews:2180, evidence:"Strong",
+    short:"The most researched sports supplement in history. Increases strength, power, and muscle size.",
+    flavors:["Unflavoured","Apple & Lime","Mixed Berry"],
+    sizes:["250g","500g","1kg"],
+    tags:["Strength","Power","Most Researched"],
+    dose:"3-5g daily", timing:"Anytime (consistency > timing)",
+    loading:"Optional: 20g/day × 5-7 days to saturate faster", cycle:"No cycling needed — safe for continuous use",
+    timingDetail:"Research shows timing matters very little — what matters is daily consistency. Post-workout with protein and carbs may offer a slight edge. If you do a loading phase (20g/day split into 4×5g doses for 5-7 days), you saturate muscle creatine stores faster. Without loading, full saturation takes ~4 weeks at 5g/day.",
+    benefits:[
+        { text:"Increases 1-rep max strength by 5-15% across compound lifts (hundreds of RCTs confirm this)", level:"Strong" },
+        { text:"Improves high-intensity exercise capacity — sprints, sets of 1-6 reps, jumping", level:"Strong" },
+        { text:"Increases intramuscular water retention (cell volumisation) — adds 1-2kg body weight initially", level:"Strong" },
+        { text:"Neuroprotective effects — emerging evidence for brain health and cognitive function", level:"Moderate" },
+        { text:"May improve glucose metabolism and reduce HbA1c in diabetic populations", level:"Limited" }
+    ],
+    sides:[
+        { text:"Water retention of 1-2kg in the first 1-2 weeks — this is intramuscular, not subcutaneous (not 'bloat')" },
+        { text:"Rare: GI discomfort if taken in large single doses — split into smaller doses if this occurs" },
+        { text:"People with pre-existing kidney conditions should consult a doctor first" },
+        { text:"No evidence of kidney damage in healthy individuals at standard doses — this myth has been thoroughly debunked" }
+    ],
+    stacks:[
+        { text:"Whey Protein — post-workout stack for muscle gain (creatine + protein + carbs is the optimal post-workout meal)" },
+        { text:"Beta-Alanine — both increase high-intensity work capacity through different mechanisms" },
+        { text:"Carbohydrates — insulin enhances creatine uptake into muscle cells" }
+    ],
+    ingredients:"Micronised Creatine Monohydrate (Creapure® quality, 99.9% pure). No fillers, no proprietary blends. Third-party tested."
+  },
+  {
+    id:"multi", name:"Multivitamin & Mineral", category:"Health", img:"images/multi.jpg",
+    price:599, goals:["health","muscle","fat_loss"],
+    rating:4.4, reviews:890, evidence:"Moderate",
+    short:"Fills micronutrient gaps from an imperfect diet. Essential for athletes with high metabolic demand.",
+    flavors:null,
+    sizes:["30 tablets","60 tablets","90 tablets"],
+    tags:["Immunity","Energy","Micronutrients"],
+    dose:"1 tablet daily", timing:"With breakfast (fat-soluble vitamins need dietary fat)",
+    loading:"No loading required", cycle:"Daily, indefinitely",
+    timingDetail:"Always take with food — fat-soluble vitamins (A, D, E, K) require dietary fat for absorption. Taking on an empty stomach reduces absorption and can cause nausea. Morning with breakfast is optimal. Do not take within 2 hours of iron supplements as they compete for absorption.",
+    benefits:[
+        { text:"Corrects subclinical micronutrient deficiencies common in athletes with high training loads", level:"Strong" },
+        { text:"Vitamin D (if deficient): significant improvements in muscle strength, testosterone, and immune function", level:"Strong" },
+        { text:"Zinc and Magnesium: support testosterone production and sleep quality in deficient individuals", level:"Moderate" },
+        { text:"B-vitamins: support energy metabolism and red blood cell production", level:"Moderate" },
+        { text:"Blanket micronutrient supplementation in non-deficient individuals shows minimal benefit — test first if possible", level:"Limited" }
+    ],
+    sides:[
+        { text:"Nausea if taken on an empty stomach — always consume with food" },
+        { text:"Vitamin A toxicity possible with long-term mega-dosing — stick to RDA levels" },
+        { text:"Iron in multivitamins can cause constipation — ensure adequate water intake" },
+        { text:"Excessive Vitamin C (>2g/day) may cause diarrhoea; standard multi doses are safe" }
+    ],
+    stacks:[
+        { text:"Vitamin D3 + K2 (separately if multi doesn't have adequate D3) — synergistic for bone and cardiovascular health" },
+        { text:"Magnesium Glycinate (separately) — most multis have insufficient magnesium for athletes" },
+        { text:"Omega-3 Fish Oil — comprehensive health stack covering all micronutrient and essential fatty acid bases" }
+    ],
+    ingredients:"Vitamin A (700mcg RE), Vitamin C (80mg), Vitamin D3 (10mcg/400IU), Vitamin E (12mg), B1 (1.1mg), B2 (1.4mg), B3 (16mg), B6 (1.4mg), B12 (2.5mcg), Folic Acid (200mcg), Biotin (50mcg), Pantothenic Acid (6mg), Calcium (200mg), Magnesium (75mg), Zinc (10mg), Iron (14mg), Selenium (55mcg), Iodine (150mcg)"
+  },
+  {
+    id:"mass", name:"Mass Gainer", category:"Weight Gain", img:"images/massgainer.jpg",
+    price:1999, goals:["muscle"],
+    rating:4.3, reviews:654, evidence:"Moderate",
+    short:"High-calorie shake for hardgainers. 500-1000 kcal per serving with protein, carbs, and healthy fats.",
+    flavors:["Chocolate","Banana","Vanilla","Mango"],
+    sizes:["2.5kg","5kg","10kg"],
+    tags:["High Calorie","Hardgainer","Bulking"],
+    dose:"1-2 scoops (500-1000 kcal)", timing:"Post-workout or between meals",
+    loading:"No loading required", cycle:"Use during bulking phases only",
+    timingDetail:"Mass gainers are calorie supplements, not magic — they work because they add calories. Best used post-workout (take advantage of elevated insulin sensitivity) or as a between-meal snack for hardgainers who struggle to eat enough whole food. Do NOT replace whole food meals — use as an addition. If gaining fat too quickly, reduce to 1 scoop or switch to whey protein.",
+    benefits:[
+        { text:"Conveniently adds 500-1000 kcal — solves the primary obstacle for hardgainers (eating enough)", level:"Strong" },
+        { text:"Provides fast and slow-digesting carbs for glycogen replenishment post-training", level:"Strong" },
+        { text:"Added creatine and glutamine in quality formulas support muscle gain", level:"Moderate" },
+        { text:"Practical alternative when whole food intake is insufficient for calorie surplus", level:"Moderate" }
+    ],
+    sides:[
+        { text:"High sugar content in cheap mass gainers causes rapid fat gain — look for complex carb sources (oats, sweet potato)" },
+        { text:"Bloating and digestive discomfort from large serving sizes — start with half a scoop" },
+        { text:"Not suitable for those with insulin resistance or type 2 diabetes risk" },
+        { text:"Many users gain excessive fat using mass gainers — monitor body composition, not just scale weight" }
+    ],
+    stacks:[
+        { text:"Creatine Monohydrate — adds strength and cell volumisation on top of the calorie surplus" },
+        { text:"Whole food meals — mass gainer supplements whole food, never replaces it" },
+        { text:"Progressive overload training — calories alone don't build muscle; the training stimulus is essential" }
+    ],
+    ingredients:"Maltodextrin, Oat Flour, Whey Protein Concentrate (20g protein/serving), Micellar Casein, MCT Oil, Flaxseed Powder, Creatine Monohydrate (2g), L-Glutamine (1g), Vitamins & Minerals blend, Cocoa Powder (chocolate variant), Natural Flavours, Sunflower Lecithin"
+  },
+  {
+    id:"pre", name:"Pre-Workout Formula", category:"Performance", img:"images/pre.jpg",
+    price:1299, goals:["strength","muscle","fat_loss"],
+    rating:4.5, reviews:1100, evidence:"Moderate",
+    short:"Evidence-based blend to increase energy, focus, endurance, and training performance.",
+    flavors:["Blueberry Blast","Orange Rush","Fruit Punch","Watermelon"],
+    sizes:["250g (30 servings)","500g (60 servings)"],
+    tags:["Energy","Focus","Endurance"],
+    dose:"1 scoop (8-10g)", timing:"20-30 minutes before training",
+    loading:"No loading", cycle:"Cycle 8 weeks on, 2 weeks off (caffeine tolerance)",
+    timingDetail:"Take 20-30 minutes before training on an empty or light stomach. Caffeine peaks in blood at 60 minutes but provides performance benefits from 30 minutes. Avoid taking within 6 hours of bedtime — caffeine has a half-life of 5-6 hours. Cycling every 8-10 weeks prevents caffeine tolerance from blunting its effect. On rest days, skip it entirely.",
+    benefits:[
+        { text:"Caffeine (150-200mg): increases strength output by 3-7% and endurance by 8-15% — one of the most evidence-backed ergogenics", level:"Strong" },
+        { text:"Beta-Alanine (3.2g): buffers lactic acid — increases time to fatigue in sets of 8-15 reps", level:"Strong" },
+        { text:"L-Citrulline (6g): increases nitric oxide, improves blood flow and 'pump', reduces muscle soreness", level:"Strong" },
+        { text:"Betaine Anhydrous (2.5g): increases power output and muscle endurance via osmolyte function", level:"Moderate" },
+        { text:"Alpha-GPC (300mg): increases acetylcholine — improves focus and mind-muscle connection", level:"Moderate" }
+    ],
+    sides:[
+        { text:"Beta-Alanine causes harmless tingling (paraesthesia) — normal, not dangerous. Split dose if uncomfortable" },
+        { text:"Caffeine: insomnia, jitteriness, elevated heart rate — reduce dose or use stimulant-free version if sensitive" },
+        { text:"Avoid if you have heart conditions, high blood pressure, or anxiety disorders" },
+        { text:"Tolerance builds quickly with caffeine — cycling off every 8-10 weeks maintains efficacy" },
+        { text:"Many proprietary blends hide underdosed ingredients — check that citrulline is ≥6g and beta-alanine ≥3.2g" }
+    ],
+    stacks:[
+        { text:"Creatine Monohydrate (5g) — take together pre-workout for synergistic strength and power output" },
+        { text:"Electrolytes (sodium, potassium) — prevents cramps during intense training, especially in heat" },
+        { text:"Coffee (alternative) — 200mg caffeine from black coffee achieves similar performance benefits at zero cost" }
+    ],
+    ingredients:"L-Citrulline Malate 2:1 (6g), Beta-Alanine (3.2g), Caffeine Anhydrous (175mg), Betaine Anhydrous (2.5g), Alpha-GPC 50% (300mg), L-Theanine (100mg, smooths caffeine response), Himalayan Pink Salt (500mg electrolytes), Natural Flavours, Citric Acid, Silicon Dioxide"
+  },
+  {
+    id:"fish", name:"Omega-3 Fish Oil", category:"Health", img:"images/fish.jpg",
+    price:799, goals:["health","fat_loss","muscle"],
+    rating:4.9, reviews:1890, evidence:"Strong",
+    short:"EPA & DHA omega-3s. Reduces inflammation, supports heart and brain health, improves body composition.",
+    flavors:null,
+    sizes:["60 softgels","120 softgels","180 softgels"],
+    tags:["Anti-Inflammatory","Heart Health","Brain"],
+    dose:"2-3g EPA+DHA daily (not just 'fish oil')", timing:"With meals (improves absorption, reduces fishy burps)",
+    loading:"No loading", cycle:"Daily indefinitely",
+    timingDetail:"Always take with a fat-containing meal — omega-3s are fat-soluble and absorption increases significantly with dietary fat. Splitting doses (e.g., 1g with breakfast, 1g with dinner) further improves absorption vs. a single large dose. Refrigerate after opening. Freeze fish oil capsules overnight to eliminate any fishy aftertaste or burps.",
+    benefits:[
+        { text:"Reduces triglycerides by 15-30% at doses of 2-4g EPA+DHA/day — FDA-approved for hypertriglyceridaemia", level:"Strong" },
+        { text:"Anti-inflammatory: reduces CRP and IL-6 markers — accelerates recovery between training sessions", level:"Strong" },
+        { text:"Reduces joint pain and stiffness — particularly in rheumatoid arthritis (100+ RCTs)", level:"Strong" },
+        { text:"DHA is structural component of brain — supports cognitive function, mood, and reduces depression risk", level:"Strong" },
+        { text:"Improves insulin sensitivity and may reduce visceral fat accumulation", level:"Moderate" },
+        { text:"Modest muscle protein synthesis support — may enhance anabolic response to protein intake", level:"Moderate" }
+    ],
+    sides:[
+        { text:"Fishy breath and burps — take with meals and freeze capsules to eliminate this" },
+        { text:"At very high doses (>5g/day): blood thinning effect — caution with anticoagulant medications" },
+        { text:"Avoid if allergic to fish or shellfish (mackerel, sardine, anchovy are typical sources)" },
+        { text:"Oxidised fish oil is harmful — always check expiry, store in fridge, and use reputable brands" }
+    ],
+    stacks:[
+        { text:"Vitamin D3 + K2 — the ultimate cardiovascular and bone health stack" },
+        { text:"Magnesium Glycinate — comprehensive inflammation and recovery stack" },
+        { text:"Curcumin/Turmeric — synergistic anti-inflammatory effect for joint health" }
+    ],
+    ingredients:"Fish Oil Concentrate (from Anchovies, Sardines, Mackerel), EPA (Eicosapentaenoic Acid) 500mg per softgel, DHA (Docosahexaenoic Acid) 250mg per softgel, Vitamin E (as d-alpha tocopherol, 2mg — prevents oxidation), Gelatin softgel, Glycerol, Purified Water. IFOS 5-star certified."
+  },
+  {
+    id:"vitd", name:"Vitamin D3 + K2", category:"Health", img:"images/multi.jpg",
+    price:499, goals:["health","muscle","strength"],
+    rating:4.7, reviews:760, evidence:"Strong",
+    short:"The most common deficiency in India. Vitamin D3 supports testosterone, immunity, bone, and muscle strength.",
+    flavors:null,
+    sizes:["60 capsules","120 capsules"],
+    tags:["Testosterone","Immunity","Bone Health"],
+    dose:"2000-4000 IU Vitamin D3 daily", timing:"With a fat-containing meal",
+    loading:"If severely deficient: doctor may prescribe 60,000 IU/week for 8 weeks", cycle:"Daily, year-round (especially in India where sun exposure is limited)",
+    timingDetail:"Vitamin D3 is fat-soluble — take with the largest fat-containing meal of the day for maximum absorption. K2 (MK-7 form) is essential when supplementing D3 — it directs calcium to bones rather than arteries. The combination prevents the cardiovascular risk associated with high-dose D3 supplementation alone. Have blood levels tested (25-OH Vitamin D) before supplementing.",
+    benefits:[
+        { text:"Corrects deficiency (>80% of Indians are deficient) — restores muscle strength, mood, and immune function", level:"Strong" },
+        { text:"Increases testosterone levels by 20-25% in deficient men (RCT evidence)", level:"Strong" },
+        { text:"Reduces risk of respiratory infections, autoimmune disease, and certain cancers", level:"Strong" },
+        { text:"Improves calcium absorption — essential for bone density and preventing stress fractures in athletes", level:"Strong" },
+        { text:"K2 (MK-7): directs calcium to bones; prevents arterial calcification (synergistic with D3)", level:"Moderate" }
+    ],
+    sides:[
+        { text:"Toxicity possible at very high doses (>10,000 IU/day for months) — test blood levels before high-dose supplementation" },
+        { text:"Hypercalcaemia (high blood calcium) with mega-dosing — always pair D3 with K2 and adequate magnesium" },
+        { text:"Nausea and weakness at toxic doses — stay at 2,000-4,000 IU unless medically supervised" }
+    ],
+    stacks:[
+        { text:"Magnesium — required for Vitamin D conversion; without it, supplemented D3 may not activate properly" },
+        { text:"Omega-3 Fish Oil — comprehensive health and anti-inflammatory stack" },
+        { text:"Zinc — both support testosterone and immune function through different pathways" }
+    ],
+    ingredients:"Vitamin D3 (Cholecalciferol) 2000IU, Vitamin K2 (Menaquinone-7, MK-7) 90mcg, Extra Virgin Olive Oil (carrier for absorption), Vegetable capsule"
+  },
+  {
+    id:"bcaa", name:"BCAA 2:1:1", category:"Recovery", img:"images/wheyprotein.jpg",
+    price:899, goals:["muscle","fat_loss"],
+    rating:4.1, reviews:430, evidence:"Limited",
+    short:"Branched-Chain Amino Acids. Most useful for fasted training or those not hitting protein targets from food.",
+    flavors:["Watermelon","Blue Raspberry","Mango","Unflavoured"],
+    sizes:["250g","500g"],
+    tags:["Recovery","Fasted Training","Amino Acids"],
+    dose:"5-10g", timing:"During or before fasted training",
+    loading:"No loading", cycle:"Only use if daily protein is insufficient",
+    timingDetail:"BCAAs are most beneficial during fasted training (morning workout before eating) to prevent muscle breakdown. If you are already consuming adequate protein (1.6-2g/kg/day) from food and whey, BCAAs offer very little additional benefit. The leucine in BCAAs triggers MPS (muscle protein synthesis), but complete protein sources contain leucine plus all other essential amino acids — making them superior.",
+    benefits:[
+        { text:"Reduces muscle protein breakdown during fasted training", level:"Moderate" },
+        { text:"May reduce DOMS (soreness) when taken before exercise", level:"Limited" },
+        { text:"Leucine content triggers muscle protein synthesis — but complete protein is superior", level:"Limited" },
+        { text:"Useful for vegans as an intra-workout supplement with insufficient dietary protein", level:"Limited" }
+    ],
+    sides:[
+        { text:"Unnecessary cost if already meeting protein targets — prioritise food and whey protein first" },
+        { text:"Excessive leucine intake may impair insulin sensitivity in sedentary individuals" },
+        { text:"Some BCAA products contain artificial sweeteners — check labels if sensitive" }
+    ],
+    stacks:[
+        { text:"Electrolytes — combine with BCAA intra-workout for hydration and muscle preservation" },
+        { text:"Glutamine — adds gut health and immune support to the intra-workout drink" },
+        { text:"Carbohydrates (intra-workout for >90 min sessions) — prevents glycogen depletion" }
+    ],
+    ingredients:"L-Leucine (2.5g), L-Isoleucine (1.25g), L-Valine (1.25g) in 2:1:1 ratio. Taurine (500mg), Electrolyte blend (Sodium 100mg, Potassium 50mg), Natural Flavours, Citric Acid"
+  }
+];
+
+// ══════════════════════════════════════════
+//  TABS
+// ══════════════════════════════════════════
+function switchTab(tab, btn) {
+    document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById('tab-' + tab).classList.add('active');
+    if (btn) btn.classList.add('active');
+}
+
+// ══════════════════════════════════════════
+//  STORE
+// ══════════════════════════════════════════
+function stars(rating) {
+    const full  = Math.floor(rating);
+    const half  = rating % 1 >= 0.5;
+    let s = '★'.repeat(full);
+    if (half) s += '½';
+    s += '☆'.repeat(5 - full - (half ? 1 : 0));
+    return s;
+}
+
+function renderStore() {
+    const cat    = document.getElementById("filterCat").value;
+    const goal   = document.getElementById("filterGoal").value;
+    const search = document.getElementById("searchSupp").value.toLowerCase();
+
+    const list = supplements.filter(s =>
+        (cat  === "all" || s.category === cat) &&
+        (goal === "all" || s.goals.includes(goal)) &&
+        (s.name.toLowerCase().includes(search) || s.category.toLowerCase().includes(search))
+    );
+
+    document.getElementById("suppGrid").innerHTML = list.map(s => `
+        <div class="supp-card">
+            <img src="${s.img}" alt="${s.name}" loading="lazy">
+            <div class="supp-card-body">
+                <div class="supp-category">${s.category}</div>
+                <h3>${s.name}</h3>
+                <p class="supp-short">${s.short}</p>
+                <div class="supp-meta">
+                    ${s.tags.map(t => `<span class="supp-tag">${t}</span>`).join("")}
+                </div>
+                <div class="star-row">
+                    <span class="stars-display">${'★'.repeat(Math.floor(s.rating))}${'☆'.repeat(5-Math.floor(s.rating))}</span>
+                    <span class="rating-num">${s.rating} (${s.reviews.toLocaleString()} reviews)</span>
+                </div>
+                <div class="supp-price">₹${s.price.toLocaleString()} <span>/ pack</span></div>
+                <div class="card-btns">
+                    <button class="btn-primary" onclick="openOptModal('${s.id}')">Add 🛒</button>
+                    <button class="btn-icon"    onclick="addWishlist('${s.id}')" title="Wishlist">❤️</button>
+                    <button class="btn-icon"    onclick="openDetail('${s.id}')"  title="Details">🔍</button>
+                </div>
+            </div>
+        </div>`).join("");
+}
+
+// ══════════════════════════════════════════
+//  DETAIL MODAL
+// ══════════════════════════════════════════
+function openDetail(id) {
+    const s = supplements.find(x => x.id === id);
+    if (!s) return;
+
+    document.getElementById("dImg").src   = s.img;
+    document.getElementById("dTitle").innerText = s.name;
+    document.getElementById("dCat").innerText   = s.category;
+    document.getElementById("dDose").innerText      = s.dose;
+    document.getElementById("dTiming").innerText    = s.timing;
+    document.getElementById("dLoading").innerText   = s.loading;
+    document.getElementById("dCycle").innerText     = s.cycle;
+    document.getElementById("dTimingDetail").innerText = s.timingDetail;
+
+    const evClass = s.evidence === "Strong" ? "ev-strong" : s.evidence === "Moderate" ? "ev-moderate" : s.evidence === "Limited" ? "ev-limited" : "ev-weak";
+    document.getElementById("dEvidence").innerHTML = `
+        <span class="evidence-badge ${evClass}">📊 Evidence: ${s.evidence}</span>
+        <span style="font-size:12px;color:rgba(255,255,255,0.4);">Based on peer-reviewed human trials</span>`;
+
+    document.getElementById("dBenefits").innerHTML = s.benefits.map(b => {
+        const lvlClass = b.level === "Strong" ? "ev-strong" : b.level === "Moderate" ? "ev-moderate" : "ev-limited";
+        return `<div class="benefit-item">
+            <span class="benefit-icon">✓</span>
+            <span>${b.text} <span class="evidence-badge ${lvlClass}" style="font-size:10px;padding:2px 7px;margin-left:4px;">${b.level}</span></span>
+        </div>`;
+    }).join("");
+
+    document.getElementById("dSides").innerHTML = s.sides.map(b =>
+        `<div class="side-item"><span class="side-icon">⚠</span><span>${b.text}</span></div>`
+    ).join("");
+
+    document.getElementById("dStacks").innerHTML = s.stacks.map(b =>
+        `<div class="stack-item"><span class="stack-icon">🔗</span><span>${b.text}</span></div>`
+    ).join("");
+
+    document.getElementById("dIngredients").innerHTML =
+        `<p style="font-size:13px;color:rgba(255,255,255,0.7);line-height:1.7;">${s.ingredients}</p>`;
+
+    document.getElementById("detailModal").classList.add("open");
+    document.body.style.overflow = "hidden";
+}
+
+function closeDetailModal() {
+    document.getElementById("detailModal").classList.remove("open");
+    document.body.style.overflow = "";
+}
+function closeDModalBg(e) { if (e.target === document.getElementById("detailModal")) closeDetailModal(); }
+
+// ══════════════════════════════════════════
+//  CART OPTION MODAL
+// ══════════════════════════════════════════
+let selectedSupp = null;
+
+function openOptModal(id) {
+    selectedSupp = supplements.find(x => x.id === id);
+    if (!selectedSupp) return;
+
+    document.getElementById("optTitle").innerText = selectedSupp.name;
+
+    // Flavors
+    const fGroup  = document.getElementById("optFlavorGroup");
+    const fSelect = document.getElementById("optFlavor");
+    if (selectedSupp.flavors) {
+        fGroup.style.display = "block";
+        fSelect.innerHTML = selectedSupp.flavors.map(f => `<option>${f}</option>`).join("");
+    } else {
+        fGroup.style.display = "none";
+    }
+
+    // Sizes
+    const sSelect = document.getElementById("optSize");
+    sSelect.innerHTML = selectedSupp.sizes.map(s => `<option>${s}</option>`).join("");
+
+    document.getElementById("optQty").value = 1;
+    document.getElementById("optModal").classList.add("open");
+    document.body.style.overflow = "hidden";
+}
+
+function confirmCart() {
+    if (!selectedSupp) return;
+    const cart   = JSON.parse(localStorage.getItem("cart")) || [];
+    const qty    = parseInt(document.getElementById("optQty").value) || 1;
+    const fGroup = document.getElementById("optFlavorGroup");
+    const flavor = fGroup.style.display !== "none" ? document.getElementById("optFlavor").value : null;
+    const size   = document.getElementById("optSize").value;
+
+    const existing = cart.find(i => i.name === selectedSupp.name && i.flavor === flavor && i.size === size);
+    if (existing) {
+        existing.qty += qty;
+    } else {
+        cart.push({ name: selectedSupp.name, price: selectedSupp.price, img: selectedSupp.img, qty, flavor, size });
+    }
+    localStorage.setItem("cart", JSON.stringify(cart));
+    updateCounts();
+    closeOptModal();
+    alert(`✅ ${selectedSupp.name} added to cart!`);
+}
+
+function closeOptModal()  { document.getElementById("optModal").classList.remove("open"); document.body.style.overflow = ""; }
+function closeOptBg(e)    { if (e.target === document.getElementById("optModal")) closeOptModal(); }
+
+// ══════════════════════════════════════════
+//  WISHLIST
+// ══════════════════════════════════════════
+function addWishlist(id) {
+    const s    = supplements.find(x => x.id === id);
+    if (!s) return;
+    const wish = JSON.parse(localStorage.getItem("wishlist")) || [];
+    if (!wish.find(i => i.name === s.name)) {
+        wish.push({ name: s.name, price: s.price, img: s.img });
+        localStorage.setItem("wishlist", JSON.stringify(wish));
+        alert(`❤️ ${s.name} added to wishlist!`);
+    } else {
+        alert("Already in your wishlist ❤️");
+    }
+    updateCounts();
+}
+
+function updateCounts() {
+    const cart = JSON.parse(localStorage.getItem("cart")) || [];
+    const wish = JSON.parse(localStorage.getItem("wishlist")) || [];
+    document.getElementById("cartCount").innerText = cart.length;
+    document.getElementById("wishCount").innerText = wish.length;
+}
+
+// ══════════════════════════════════════════
+//  SUPPLEMENT FINDER
+// ══════════════════════════════════════════
+const recommendations = {
+    muscle: {
+        beginner:     [ {id:"whey",p:"must"},{id:"creatine",p:"must"},{id:"multi",p:"good"},{id:"vitd",p:"good"} ],
+        intermediate: [ {id:"whey",p:"must"},{id:"creatine",p:"must"},{id:"fish",p:"good"},{id:"pre",p:"good"},{id:"vitd",p:"good"} ],
+        advanced:     [ {id:"whey",p:"must"},{id:"creatine",p:"must"},{id:"pre",p:"good"},{id:"fish",p:"good"},{id:"bcaa",p:"optional"},{id:"vitd",p:"good"} ]
+    },
+    fat_loss: {
+        beginner:     [ {id:"whey",p:"must"},{id:"multi",p:"must"},{id:"fish",p:"good"},{id:"vitd",p:"good"} ],
+        intermediate: [ {id:"whey",p:"must"},{id:"fish",p:"must"},{id:"vitd",p:"good"},{id:"pre",p:"optional"} ],
+        advanced:     [ {id:"whey",p:"must"},{id:"fish",p:"must"},{id:"creatine",p:"good"},{id:"pre",p:"good"},{id:"vitd",p:"good"} ]
+    },
+    strength: {
+        beginner:     [ {id:"creatine",p:"must"},{id:"whey",p:"must"},{id:"multi",p:"good"} ],
+        intermediate: [ {id:"creatine",p:"must"},{id:"whey",p:"must"},{id:"pre",p:"good"},{id:"fish",p:"good"} ],
+        advanced:     [ {id:"creatine",p:"must"},{id:"pre",p:"must"},{id:"whey",p:"must"},{id:"fish",p:"good"},{id:"vitd",p:"good"} ]
+    },
+    endurance: {
+        beginner:     [ {id:"multi",p:"must"},{id:"fish",p:"good"},{id:"vitd",p:"good"} ],
+        intermediate: [ {id:"multi",p:"must"},{id:"fish",p:"must"},{id:"bcaa",p:"good"},{id:"vitd",p:"good"} ],
+        advanced:     [ {id:"fish",p:"must"},{id:"multi",p:"must"},{id:"bcaa",p:"good"},{id:"creatine",p:"optional"} ]
+    },
+    health: {
+        beginner:     [ {id:"vitd",p:"must"},{id:"fish",p:"must"},{id:"multi",p:"good"} ],
+        intermediate: [ {id:"vitd",p:"must"},{id:"fish",p:"must"},{id:"multi",p:"good"} ],
+        advanced:     [ {id:"vitd",p:"must"},{id:"fish",p:"must"},{id:"multi",p:"good"},{id:"creatine",p:"optional"} ]
+    }
+};
+
+const budgetLimits = { low:1000, mid:3000, high:999999 };
+
+function runFinder() {
+    const goal   = document.getElementById("fGoal").value;
+    const level  = document.getElementById("fLevel").value;
+    const diet   = document.getElementById("fDiet").value;
+    const budget = document.getElementById("fBudget").value;
+    const limit  = budgetLimits[budget];
+
+    let recs = recommendations[goal]?.[level] || [];
+
+    // Vegan: remove fish oil, suggest alternatives
+    if (diet === "vegan") {
+        recs = recs.filter(r => r.id !== "fish");
+    }
+
+    // Filter by budget (cumulative)
+    let total = 0;
+    const filtered = [];
+    // Always include "must" first
+    recs.filter(r => r.p === "must").forEach(r => {
+        const s = supplements.find(x => x.id === r.id);
+        if (s && total + s.price <= limit) { total += s.price; filtered.push(r); }
+    });
+    recs.filter(r => r.p !== "must").forEach(r => {
+        const s = supplements.find(x => x.id === r.id);
+        if (s && total + s.price <= limit) { total += s.price; filtered.push(r); }
+    });
+
+    const goalLabels = { muscle:"Muscle Gain", fat_loss:"Fat Loss", strength:"Strength", endurance:"Endurance", health:"General Health" };
+    document.getElementById("recHeading").innerText =
+        `Recommended stack for ${goalLabels[goal]} · ${level.charAt(0).toUpperCase()+level.slice(1)} · Est. ₹${total.toLocaleString()}/month`;
+
+    document.getElementById("recGrid").innerHTML = filtered.map(r => {
+        const s = supplements.find(x => x.id === r.id);
+        const pClass = r.p === "must" ? "priority-must" : r.p === "good" ? "priority-good" : "priority-optional";
+        const pLabel = r.p === "must" ? "Essential" : r.p === "good" ? "Recommended" : "Optional";
+        return `<div class="rec-card" onclick="openDetail('${s.id}')">
+            <span class="rec-priority ${pClass}">${pLabel}</span>
+            <h4>${s.name}</h4>
+            <p>${s.short}</p>
+            <p style="margin-top:8px;color:#f39c12;font-weight:600;">₹${s.price.toLocaleString()}/month</p>
+        </div>`;
+    }).join("") + (diet === "vegan" ? `<div class="rec-card"><span class="rec-priority priority-good">Vegan Note</span><h4>Algae-based Omega-3</h4><p>Vegans should use algae DHA/EPA instead of fish oil — the original source of marine omega-3s.</p></div>` : "");
+
+    document.getElementById("recResults").style.display = "block";
+    document.getElementById("recResults").scrollIntoView({ behavior:"smooth" });
+}
+
+// ══════════════════════════════════════════
+//  BUYER'S GUIDE
+// ══════════════════════════════════════════
+const guideContent = [
+    {
+        title:"🏆 Supplement Priority Hierarchy",
+        desc:"The order in which you should invest in supplements based on evidence and cost-effectiveness.",
+        items:[
+            "Tier 1 — Foundational: Vitamin D3+K2, Omega-3 Fish Oil, Creatine Monohydrate. These have overwhelming evidence.",
+            "Tier 2 — Protein: Whey Protein (if not hitting protein targets from food alone). Prioritise whole food first.",
+            "Tier 3 — Performance: Pre-Workout (caffeine). Real but modest benefit. Coffee works just as well.",
+            "Tier 4 — Situational: BCAAs (fasted training only), Mass Gainer (hardgainers only), ZMA (if deficient).",
+            "Tier 5 — Mostly hype: Glutamine, HMB, Testosterone boosters, 'Fat burners' — weak to no evidence."
+        ]
+    },
+    {
+        title:"🔬 How to Read a Supplement Label",
+        desc:"Most supplements are underdosed or use misleading labelling. Here is what to check.",
+        items:[
+            "Proprietary blends are red flags — they hide individual ingredient doses. Always buy products with full label disclosure.",
+            "Check active ingredient doses vs. clinically effective doses. Creatine needs 3-5g, not 500mg. Citrulline needs 6g+.",
+            "Third-party tested (Informed Sport, NSF, Labdoor) means what's on the label is what's in the product.",
+            "Serving size manipulation: some brands show impressive numbers per 100g but have tiny serving sizes.",
+            "Artificial sweeteners (sucralose, acesulfame-K) are safe in moderation but check if you are sensitive."
+        ]
+    },
+    {
+        title:"⏰ Supplement Timing — What Actually Matters",
+        desc:"Most timing advice is overthought. Here is the evidence-based reality.",
+        items:[
+            "Creatine: timing doesn't matter — daily consistency does. Post-workout slightly better than pre.",
+            "Protein: total daily protein matters far more than any 'anabolic window'. The window is ~4 hours post-training.",
+            "Pre-workout caffeine: 30-60 minutes before training is optimal for performance.",
+            "Vitamin D: with the fattiest meal of the day for maximum absorption.",
+            "Fish Oil: split across 2 meals. Freeze capsules overnight to prevent fishy burps."
+        ]
+    },
+    {
+        title:"💰 Supplement Budget Advice",
+        desc:"How to get maximum results on any budget.",
+        items:[
+            "Under ₹1,000/month: Creatine Monohydrate (₹999) is the single highest return-on-investment supplement.",
+            "₹1,000-2,000/month: Add Vitamin D3+K2 (₹499) and Fish Oil (₹799) — foundational health stack.",
+            "₹2,000-3,500/month: Add Whey Protein only if not meeting 1.6-2g/kg daily protein from food.",
+            "Over ₹3,500/month: Pre-workout is a reasonable addition. Everything else is diminishing returns.",
+            "Never buy supplements instead of food — a chicken breast provides more leucine and nutrients than most protein bars."
+        ]
+    },
+    {
+        title:"⚠️ Supplements That Don't Work (Avoid Wasting Money)",
+        desc:"Products with weak or no human evidence for healthy adults.",
+        items:[
+            "Testosterone boosters (ashwagandha excluded) — no peer-reviewed evidence of meaningful T increases.",
+            "Fat burners / thermogenics — the caffeine in them works; the proprietary blend does not.",
+            "Glutamine supplements — useless if you are eating adequate protein; your gut makes plenty.",
+            "BCAA supplements if already hitting protein targets — redundant and expensive; get leucine from food.",
+            "Collagen protein — very low leucine content; poor muscle protein synthesis trigger. Use for joints only."
+        ]
+    },
+    {
+        title:"🌱 Vegan Supplement Considerations",
+        desc:"Key gaps in plant-based diets that supplementation can address.",
+        items:[
+            "Vitamin B12 — impossible to get adequately from plants; supplement 1000mcg methylcobalamin daily.",
+            "Vitamin D3 — use vegan D3 from lichen (not lanolin). Most D3 is animal-derived.",
+            "Omega-3: use algae-based DHA+EPA — the original source that fish eat. Equivalent efficacy to fish oil.",
+            "Creatine — found only in meat; vegetarians/vegans have lower baseline creatine stores; supplementation gives larger gains.",
+            "Zinc and Iron — lower bioavailability from plants; monitor blood levels and supplement if needed."
+        ]
+    }
+];
+
+function renderGuide() {
+    document.getElementById("guideGrid").innerHTML = guideContent.map(g => `
+        <div class="guide-card">
+            <h3>${g.title}</h3>
+            <p>${g.desc}</p>
+            <ul class="guide-list">
+                ${g.items.map(i => `<li>${i}</li>`).join("")}
+            </ul>
+        </div>`).join("");
+}
+
+// ══════════════════════════════════════════
+//  INIT
+// ══════════════════════════════════════════
+updateCounts();
+renderStore();
+renderGuide();
+</script>
+
+</body>
+</html>

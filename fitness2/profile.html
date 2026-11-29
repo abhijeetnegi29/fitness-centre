@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>My Programs</title>
+<link rel="stylesheet" href="style.css">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;600&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav>
+    <h2 class="logo">FITNESS</h2>
+    <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="diet.html">Diet</a></li>
+        <li><a href="exercise.html">Exercise</a></li>
+        <li><a href="supplements.html">Supplements</a></li>
+        <li><a href="accessories.html">Accessories</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="login.html">Login</a></li>
+        <li><a href="signup.html">Signup</a></li>
+    </ul>
+</nav>
+
+<section class="services">
+    <h2 class="section-title">🔥 My Selected Programs</h2>
+    <ul id="programList" style="max-width:400px;margin:auto;padding:0;list-style:none;"></ul>
+</section>
+
+<footer>
+    <p>© 2026 Fitness Center | All Rights Reserved</p>
+</footer>
+
+<script>
+let programs = JSON.parse(localStorage.getItem("myPrograms")) || [];
+let list = document.getElementById("programList");
+
+if (programs.length === 0) {
+    list.innerHTML = "<p style='text-align:center;'>No programs selected yet.</p>";
+} else {
+    programs.forEach(p => {
+        let li = document.createElement("li");
+        li.innerText = p;
+        li.style.cssText = "background:#f39c12;color:white;padding:10px;margin:10px 0;border-radius:8px;";
+        list.appendChild(li);
+    });
+}
+</script>
+
+</body>
+</html>

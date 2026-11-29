@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact Us</title>
+<link rel="stylesheet" href="style.css">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family:'Poppins',sans-serif; background:#0a0a0a; color:white; min-height:100vh; }
+
+/* ── HERO ── */
+.contact-hero {
+    background: linear-gradient(rgba(0,0,0,0.75), rgba(0,0,0,0.85)), url('images/gym.jpg');
+    background-size:cover; background-position:center;
+    padding: 70px 20px 50px;
+    text-align: center;
+}
+.contact-hero h1 { font-size:38px; font-weight:700; color:#f39c12; margin-bottom:10px; }
+.contact-hero p  { font-size:15px; color:rgba(255,255,255,0.6); max-width:520px; margin:0 auto; line-height:1.7; }
+
+/* ── MAIN LAYOUT ── */
+.contact-wrapper {
+    max-width:1100px; margin:0 auto;
+    padding:50px 20px 70px;
+    display:grid;
+    grid-template-columns:1fr 1.4fr;
+    gap:40px;
+    align-items:start;
+}
+
+/* ── INFO PANEL (left) ── */
+.info-panel {}
+
+.info-card {
+    background:#111;
+    border:1px solid rgba(255,255,255,0.08);
+    border-radius:16px;
+    padding:28px;
+    margin-bottom:20px;
+}
+.info-card h3 { font-size:16px; color:#f39c12; margin-bottom:18px; font-weight:600; }
+
+.info-item {
+    display:flex; gap:14px; margin-bottom:18px; align-items:flex-start;
+}
+.info-item:last-child { margin-bottom:0; }
+.info-icon {
+    width:42px; height:42px; border-radius:10px;
+    background:rgba(243,156,18,0.12);
+    display:flex; align-items:center; justify-content:center;
+    font-size:18px; flex-shrink:0;
+}
+.info-text .i-label { font-size:12px; color:rgba(255,255,255,0.4); text-transform:uppercase; letter-spacing:0.5px; margin-bottom:3px; }
+.info-text .i-val   { font-size:14px; color:rgba(255,255,255,0.85); line-height:1.5; }
+.info-text .i-val a { color:#f39c12; text-decoration:none; }
+.info-text .i-val a:hover { text-decoration:underline; }
+
+/* Hours table */
+.hours-table { width:100%; }
+.hours-row {
+    display:flex; justify-content:space-between;
+    padding:7px 0;
+    border-bottom:1px solid rgba(255,255,255,0.05);
+    font-size:13px;
+    color:rgba(255,255,255,0.75);
+}
+.hours-row:last-child { border-bottom:none; }
+.hours-row .day  { color:rgba(255,255,255,0.5); }
+.hours-row .time { color:#f39c12; font-weight:500; }
+.hours-row.today .day  { color:white; font-weight:600; }
+.hours-row.today .time { color:#2ecc71; }
+
+/* Social links */
+.social-row { display:flex; gap:10px; margin-top:4px; }
+.social-btn {
+    display:flex; align-items:center; gap:8px;
+    padding:9px 14px; border-radius:8px;
+    border:1px solid rgba(255,255,255,0.12);
+    background:transparent; color:rgba(255,255,255,0.7);
+    text-decoration:none; font-size:13px;
+    transition:0.3s; cursor:pointer; font-family:'Poppins',sans-serif;
+}
+.social-btn:hover { border-color:#f39c12; color:#f39c12; }
+
+/* Map placeholder */
+.map-box {
+    background:#111;
+    border:1px solid rgba(255,255,255,0.08);
+    border-radius:16px; overflow:hidden;
+    height:200px;
+    display:flex; align-items:center; justify-content:center;
+    flex-direction:column; gap:8px;
+    color:rgba(255,255,255,0.3);
+    font-size:13px;
+}
+.map-box .map-icon { font-size:36px; }
+
+/* ── FORM PANEL (right) ── */
+.form-panel {}
+
+.form-card {
+    background:#111;
+    border:1px solid rgba(255,255,255,0.08);
+    border-radius:16px;
+    padding:34px 36px;
+}
+.form-card h2 { font-size:22px; font-weight:700; margin-bottom:6px; }
+.form-card .form-sub { font-size:13px; color:rgba(255,255,255,0.45); margin-bottom:28px; line-height:1.5; }
+
+/* Topic selector */
+.topic-grid {
+    display:grid; grid-template-columns:repeat(2,1fr); gap:10px; margin-bottom:24px;
+}
+.topic-btn {
+    padding:10px 12px; border-radius:10px;
+    border:1px solid rgba(255,255,255,0.12);
+    background:transparent; color:rgba(255,255,255,0.6);
+    font-family:'Poppins',sans-serif; font-size:13px;
+    cursor:pointer; transition:0.3s; text-align:left;
+    display:flex; align-items:center; gap:8px;
+    transform:none;
+}
+.topic-btn:hover  { border-color:#f39c12; color:#f39c12; transform:none; box-shadow:none; }
+.topic-btn.active { border-color:#f39c12; background:rgba(243,156,18,0.1); color:#f39c12; }
+
+/* Form fields */
+.field-row { display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-bottom:14px; }
+.field-group { display:flex; flex-direction:column; gap:6px; margin-bottom:14px; }
+.field-group label { font-size:12px; color:rgba(255,255,255,0.5); font-weight:500; text-transform:uppercase; letter-spacing:0.5px; }
+.field-group input,
+.field-group select,
+.field-group textarea {
+    padding:12px 14px; border-radius:8px;
+    border:1px solid rgba(255,255,255,0.12);
+    background:rgba(255,255,255,0.05);
+    color:white; font-family:'Poppins',sans-serif;
+    font-size:14px; outline:none; transition:border 0.3s;
+    width:100%;
+}
+.field-group input::placeholder,
+.field-group textarea::placeholder { color:rgba(255,255,255,0.3); }
+.field-group input:focus,
+.field-group select:focus,
+.field-group textarea:focus { border-color:#f39c12; }
+.field-group select option { background:#1a1a1a; }
+.field-group textarea { resize:vertical; min-height:120px; line-height:1.6; }
+
+/* Rating stars */
+.star-rating { display:flex; gap:6px; margin-top:4px; }
+.star-rating span {
+    font-size:28px; cursor:pointer; color:rgba(255,255,255,0.2);
+    transition:color 0.2s;
+}
+.star-rating span.active { color:#f39c12; }
+.star-rating span:hover  { color:#f39c12; }
+
+/* Submit btn */
+.submit-btn {
+    width:100%; padding:14px; background:#f39c12; color:white;
+    border:none; border-radius:10px; font-size:16px; font-weight:600;
+    font-family:'Poppins',sans-serif; cursor:pointer; transition:0.3s;
+    margin-top:6px; display:flex; align-items:center; justify-content:center; gap:8px;
+}
+.submit-btn:hover { background:#e67e22; transform:none; }
+.submit-btn:disabled { background:rgba(255,255,255,0.1); cursor:not-allowed; color:rgba(255,255,255,0.3); }
+
+/* ── SUCCESS MESSAGE ── */
+.success-box {
+    display:none;
+    background:rgba(46,204,113,0.1);
+    border:1px solid rgba(46,204,113,0.3);
+    border-radius:12px; padding:24px;
+    text-align:center; margin-top:20px;
+}
+.success-box .s-icon { font-size:40px; margin-bottom:10px; }
+.success-box h3 { color:#2ecc71; font-size:18px; margin-bottom:6px; }
+.success-box p  { font-size:13px; color:rgba(255,255,255,0.6); line-height:1.6; }
+
+/* ── FAQ ── */
+.faq-section {
+    max-width:1100px; margin:0 auto;
+    padding:0 20px 70px;
+}
+.faq-section h2 { font-size:26px; font-weight:700; color:#f39c12; text-align:center; margin-bottom:30px; }
+
+.faq-item {
+    background:#111; border:1px solid rgba(255,255,255,0.08);
+    border-radius:12px; margin-bottom:10px; overflow:hidden;
+}
+.faq-question {
+    padding:18px 22px; cursor:pointer;
+    display:flex; justify-content:space-between; align-items:center;
+    font-size:15px; font-weight:500; color:rgba(255,255,255,0.85);
+    transition:0.3s; user-select:none;
+}
+.faq-question:hover { color:#f39c12; }
+.faq-question.open  { color:#f39c12; }
+.faq-arrow { font-size:20px; transition:transform 0.3s; color:rgba(255,255,255,0.3); }
+.faq-question.open .faq-arrow { transform:rotate(45deg); color:#f39c12; }
+.faq-answer {
+    max-height:0; overflow:hidden;
+    transition:max-height 0.4s ease, padding 0.3s;
+    padding:0 22px;
+    font-size:13px; color:rgba(255,255,255,0.6); line-height:1.8;
+}
+.faq-answer.open { max-height:300px; padding:0 22px 18px; }
+
+/* ── STATS BAR ── */
+.stats-bar {
+    background:#111; border-top:1px solid rgba(255,255,255,0.06);
+    border-bottom:1px solid rgba(255,255,255,0.06);
+    padding:30px 20px; margin-bottom:50px;
+}
+.stats-inner {
+    max-width:1100px; margin:0 auto;
+    display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+    gap:20px; text-align:center;
+}
+.stat-item .s-num  { font-size:30px; font-weight:700; color:#f39c12; }
+.stat-item .s-label { font-size:12px; color:rgba(255,255,255,0.45); margin-top:4px; }
+
+@media(max-width:768px) {
+    .contact-wrapper { grid-template-columns:1fr; }
+    .field-row { grid-template-columns:1fr; }
+    .form-card { padding:22px 18px; }
+    .topic-grid { grid-template-columns:1fr; }
+    .contact-hero h1 { font-size:28px; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav>
+    <h2 class="logo">FITNESS</h2>
+    <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="diet.html">Diet</a></li>
+        <li><a href="exercise.html">Exercise</a></li>
+        <li><a href="supplements.html">Supplements</a></li>
+        <li><a href="accessories.html">Accessories</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="login.html">Login</a></li>
+        <li><a href="signup.html">Signup</a></li>
+    </ul>
+</nav>
+
+<!-- HERO -->
+<div class="contact-hero">
+    <h1>Get In Touch</h1>
+    <p>Have a question, feedback, or want to book a personal trainer? We respond to every message within 24 hours.</p>
+</div>
+
+<!-- STATS BAR -->
+<div class="stats-bar">
+    <div class="stats-inner">
+        <div class="stat-item"><div class="s-num">24h</div><div class="s-label">Response Time</div></div>
+        <div class="stat-item"><div class="s-num">5,000+</div><div class="s-label">Members Helped</div></div>
+        <div class="stat-item"><div class="s-num">15+</div><div class="s-label">Expert Trainers</div></div>
+        <div class="stat-item"><div class="s-num">4.9★</div><div class="s-label">Support Rating</div></div>
+    </div>
+</div>
+
+<!-- MAIN CONTENT -->
+<div class="contact-wrapper">
+
+    <!-- LEFT — INFO -->
+    <div class="info-panel">
+
+        <div class="info-card">
+            <h3>📍 Contact Information</h3>
+
+            <div class="info-item">
+                <div class="info-icon">📍</div>
+                <div class="info-text">
+                    <div class="i-label">Address</div>
+                    <div class="i-val">Fitness Center, Sector 15<br>Rohini, Delhi 110089</div>
+                </div>
+            </div>
+
+            <div class="info-item">
+                <div class="info-icon">📞</div>
+                <div class="info-text">
+                    <div class="i-label">Phone</div>
+                    <div class="i-val"><a href="tel:+919876543210">+91 98765 43210</a><br>
+                    <span style="font-size:12px;color:rgba(255,255,255,0.35);">Mon–Sat, 6am–10pm</span></div>
+                </div>
+            </div>
+
+            <div class="info-item">
+                <div class="info-icon">✉️</div>
+                <div class="info-text">
+                    <div class="i-label">Email</div>
+                    <div class="i-val"><a href="mailto:hello@fitnesscenter.in">hello@fitnesscenter.in</a><br>
+                    <span style="font-size:12px;color:rgba(255,255,255,0.35);">Response within 24 hours</span></div>
+                </div>
+            </div>
+
+            <div class="info-item">
+                <div class="info-icon">🌐</div>
+                <div class="info-text">
+                    <div class="i-label">Social Media</div>
+                    <div class="i-val">
+                        <div class="social-row">
+                            <a class="social-btn" href="#">📸 Instagram</a>
+                            <a class="social-btn" href="#">▶️ YouTube</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Opening Hours -->
+        <div class="info-card">
+            <h3>🕐 Opening Hours</h3>
+            <div class="hours-table">
+                <div class="hours-row today"><span class="day">Monday</span><span class="time">5:30 AM – 10:00 PM</span></div>
+                <div class="hours-row"><span class="day">Tuesday</span><span class="time">5:30 AM – 10:00 PM</span></div>
+                <div class="hours-row"><span class="day">Wednesday</span><span class="time">5:30 AM – 10:00 PM</span></div>
+                <div class="hours-row"><span class="day">Thursday</span><span class="time">5:30 AM – 10:00 PM</span></div>
+                <div class="hours-row"><span class="day">Friday</span><span class="time">5:30 AM – 10:00 PM</span></div>
+                <div class="hours-row"><span class="day">Saturday</span><span class="time">6:00 AM – 8:00 PM</span></div>
+                <div class="hours-row"><span class="day">Sunday</span><span class="time">7:00 AM – 6:00 PM</span></div>
+            </div>
+        </div>
+
+        <!-- Map -->
+        <div class="map-box">
+            <span class="map-icon">🗺️</span>
+            <span>Sector 15, Rohini, Delhi</span>
+            <span style="font-size:11px;color:rgba(255,255,255,0.2);">Delhi, India 110089</span>
+        </div>
+
+    </div>
+
+    <!-- RIGHT — FORM -->
+    <div class="form-panel">
+        <div class="form-card">
+            <h2>Send Us a Message</h2>
+            <p class="form-sub">Select a topic below so we can route your message to the right team.</p>
+
+            <!-- Topic selector -->
+            <div class="topic-grid" id="topicGrid">
+                <button class="topic-btn active" onclick="selectTopic(this,'general')">💬 General Enquiry</button>
+                <button class="topic-btn" onclick="selectTopic(this,'trainer')">🏋️ Book a Trainer</button>
+                <button class="topic-btn" onclick="selectTopic(this,'membership')">🎫 Membership</button>
+                <button class="topic-btn" onclick="selectTopic(this,'order')">📦 Order / Delivery</button>
+                <button class="topic-btn" onclick="selectTopic(this,'diet')">🥗 Diet Consultation</button>
+                <button class="topic-btn" onclick="selectTopic(this,'feedback')">⭐ Feedback</button>
+            </div>
+
+            <form id="contactForm" onsubmit="submitForm(event)">
+
+                <div class="field-row">
+                    <div class="field-group">
+                        <label>First Name *</label>
+                        <input type="text" id="firstName" placeholder="John" required>
+                    </div>
+                    <div class="field-group">
+                        <label>Last Name *</label>
+                        <input type="text" id="lastName" placeholder="Doe" required>
+                    </div>
+                </div>
+
+                <div class="field-row">
+                    <div class="field-group">
+                        <label>Email *</label>
+                        <input type="email" id="cEmail" placeholder="john@email.com" required>
+                    </div>
+                    <div class="field-group">
+                        <label>Phone</label>
+                        <input type="tel" id="cPhone" placeholder="+91 98765 43210">
+                    </div>
+                </div>
+
+                <!-- Conditional fields -->
+                <div id="trainerFields" style="display:none;">
+                    <div class="field-row">
+                        <div class="field-group">
+                            <label>Preferred Trainer</label>
+                            <select id="trainerSelect">
+                                <option value="">No preference</option>
+                                <option>John Fitness — Muscle Building</option>
+                                <option>Sarah Fit — Weight Loss</option>
+                                <option>Mike Strong — Cardio & Endurance</option>
+                            </select>
+                        </div>
+                        <div class="field-group">
+                            <label>Preferred Time</label>
+                            <select id="trainerTime">
+                                <option>Morning (5:30 AM – 9 AM)</option>
+                                <option>Afternoon (12 PM – 3 PM)</option>
+                                <option>Evening (5 PM – 9 PM)</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="membershipFields" style="display:none;">
+                    <div class="field-group">
+                        <label>Interested Plan</label>
+                        <select id="planSelect">
+                            <option>Monthly — ₹1,499</option>
+                            <option>Quarterly — ₹3,999</option>
+                            <option>Half-Yearly — ₹6,999</option>
+                            <option>Annual — ₹9,999</option>
+                            <option>Student (with ID) — ₹7,499/year</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div id="orderFields" style="display:none;">
+                    <div class="field-group">
+                        <label>Order / Invoice Number</label>
+                        <input type="text" id="orderNum" placeholder="e.g. ORD-20240001">
+                    </div>
+                </div>
+
+                <div id="feedbackFields" style="display:none;">
+                    <div class="field-group">
+                        <label>Rate Your Experience</label>
+                        <div class="star-rating" id="starRating">
+                            <span data-val="1">★</span>
+                            <span data-val="2">★</span>
+                            <span data-val="3">★</span>
+                            <span data-val="4">★</span>
+                            <span data-val="5">★</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="field-group">
+                    <label>Subject *</label>
+                    <input type="text" id="cSubject" placeholder="Brief subject of your message" required>
+                </div>
+
+                <div class="field-group">
+                    <label>Message *</label>
+                    <textarea id="cMessage" placeholder="Please describe your query or message in detail. The more context you provide, the faster and more accurately we can help you." required></textarea>
+                </div>
+
+                <div class="field-group">
+                    <label>How did you hear about us?</label>
+                    <select id="cSource">
+                        <option value="">Select (optional)</option>
+                        <option>Google Search</option>
+                        <option>Instagram</option>
+                        <option>YouTube</option>
+                        <option>Friend / Family Referral</option>
+                        <option>Walk-in / Saw the gym</option>
+                        <option>Other</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="submit-btn" id="submitBtn">
+                    <span>Send Message</span> <span>📨</span>
+                </button>
+
+            </form>
+
+            <div class="success-box" id="successBox">
+                <div class="s-icon">✅</div>
+                <h3>Message Sent!</h3>
+                <p id="successMsg">Thank you for reaching out. Our team will get back to you within 24 hours at the email address you provided.</p>
+                <button onclick="resetForm()" style="margin-top:16px;padding:10px 24px;background:#f39c12;border:none;border-radius:8px;color:white;font-family:'Poppins',sans-serif;font-size:14px;font-weight:600;cursor:pointer;width:auto;">Send Another Message</button>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<!-- FAQ SECTION -->
+<div class="faq-section">
+    <h2>❓ Frequently Asked Questions</h2>
+    <div id="faqList"></div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+    <p>© 2026 Fitness Center | All Rights Reserved</p>
+</footer>
+
+<script>
+
+// ── TOPIC SELECTOR ──
+let currentTopic = 'general';
+let selectedRating = 0;
+
+function selectTopic(btn, topic) {
+    document.querySelectorAll('.topic-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    currentTopic = topic;
+
+    // Hide all conditional fields
+    ['trainerFields','membershipFields','orderFields','feedbackFields'].forEach(id => {
+        document.getElementById(id).style.display = 'none';
+    });
+
+    // Show relevant fields
+    if (topic === 'trainer')    document.getElementById('trainerFields').style.display    = 'block';
+    if (topic === 'membership') document.getElementById('membershipFields').style.display = 'block';
+    if (topic === 'order')      document.getElementById('orderFields').style.display      = 'block';
+    if (topic === 'feedback')   document.getElementById('feedbackFields').style.display   = 'block';
+
+    // Auto-fill subject
+    const subjects = {
+        general:    'General Enquiry',
+        trainer:    'Personal Trainer Booking',
+        membership: 'Membership Enquiry',
+        order:      'Order / Delivery Issue',
+        diet:       'Diet Consultation Request',
+        feedback:   'Feedback'
+    };
+    document.getElementById('cSubject').value = subjects[topic] || '';
+}
+
+// ── STAR RATING ──
+document.querySelectorAll('#starRating span').forEach(star => {
+    star.addEventListener('click', () => {
+        selectedRating = +star.dataset.val;
+        document.querySelectorAll('#starRating span').forEach(s => {
+            s.classList.toggle('active', +s.dataset.val <= selectedRating);
+        });
+    });
+    star.addEventListener('mouseenter', () => {
+        document.querySelectorAll('#starRating span').forEach(s => {
+            s.style.color = +s.dataset.val <= +star.dataset.val ? '#f39c12' : 'rgba(255,255,255,0.2)';
+        });
+    });
+    star.addEventListener('mouseleave', () => {
+        document.querySelectorAll('#starRating span').forEach(s => {
+            s.style.color = +s.dataset.val <= selectedRating ? '#f39c12' : 'rgba(255,255,255,0.2)';
+        });
+    });
+});
+
+// ── FORM SUBMISSION ──
+function submitForm(e) {
+    e.preventDefault();
+
+    const btn = document.getElementById('submitBtn');
+    btn.disabled = true;
+    btn.innerHTML = '<span>Sending...</span> <span>⏳</span>';
+
+    const firstName = document.getElementById('firstName').value.trim();
+    const lastName  = document.getElementById('lastName').value.trim();
+    const email     = document.getElementById('cEmail').value.trim();
+    const phone     = document.getElementById('cPhone').value.trim();
+    const subject   = document.getElementById('cSubject').value.trim();
+    const message   = document.getElementById('cMessage').value.trim();
+    const source    = document.getElementById('cSource').value;
+
+    // Build payload
+    const payload = {
+        name: `${firstName} ${lastName}`,
+        email, phone, subject, message,
+        topic: currentTopic, source,
+        rating: currentTopic === 'feedback' ? selectedRating : null,
+        trainer: currentTopic === 'trainer' ? document.getElementById('trainerSelect').value : null,
+        plan: currentTopic === 'membership' ? document.getElementById('planSelect').value : null,
+        orderNum: currentTopic === 'order' ? document.getElementById('orderNum').value : null
+    };
+
+    fetch("backend/contact.php", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload)
+    })
+    .then(res => res.json())
+    .then(data => {
+        showSuccess(firstName, subject);
+    })
+    .catch(() => {
+        // Backend not running — show success for demo
+        showSuccess(firstName, subject);
+    });
+}
+
+function showSuccess(name, subject) {
+    document.getElementById('contactForm').style.display = 'none';
+    document.getElementById('topicGrid').style.display   = 'none';
+
+    const messages = {
+        general:    `Thank you, ${name}! Our team will respond to your enquiry within 24 hours.`,
+        trainer:    `Thank you, ${name}! A trainer will contact you within 24 hours to confirm your booking slot.`,
+        membership: `Thank you, ${name}! Our membership team will call you within 24 hours with full plan details.`,
+        order:      `Thank you, ${name}! Our logistics team will investigate and update you within 48 hours.`,
+        diet:       `Thank you, ${name}! One of our certified nutritionists will reach out within 24 hours.`,
+        feedback:   `Thank you for your feedback, ${name}! We read every message and use it to improve our services.`
+    };
+
+    document.getElementById('successMsg').innerText = messages[currentTopic] || messages.general;
+    document.getElementById('successBox').style.display = 'block';
+}
+
+function resetForm() {
+    document.getElementById('contactForm').reset();
+    document.getElementById('contactForm').style.display = 'block';
+    document.getElementById('topicGrid').style.display   = 'grid';
+    document.getElementById('successBox').style.display  = 'none';
+    ['trainerFields','membershipFields','orderFields','feedbackFields'].forEach(id => {
+        document.getElementById(id).style.display = 'none';
+    });
+    selectTopic(document.querySelector('.topic-btn'), 'general');
+    selectedRating = 0;
+    const btn = document.getElementById('submitBtn');
+    btn.disabled = false;
+    btn.innerHTML = '<span>Send Message</span> <span>📨</span>';
+}
+
+// ── HIGHLIGHT TODAY ──
+const days = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+const today = days[new Date().getDay()];
+document.querySelectorAll('.hours-row').forEach(row => {
+    if (row.querySelector('.day')?.innerText === today) {
+        row.classList.add('today');
+    } else {
+        row.classList.remove('today');
+    }
+});
+
+// ── FAQ ──
+const faqs = [
+    { q:"How do I book a personal trainer?",
+      a:"Select 'Book a Trainer' in the contact form above, choose your preferred trainer and time slot, and fill in your details. A trainer will confirm your booking within 24 hours. You can also call us directly at +91 98765 43210." },
+    { q:"What membership plans do you offer?",
+      a:"We offer Monthly (₹1,499), Quarterly (₹3,999), Half-Yearly (₹6,999), and Annual (₹9,999) plans. Students get a discounted Annual plan at ₹7,499 with valid ID. All plans include full gym access, group classes, and locker facilities." },
+    { q:"Can I get a free trial before joining?",
+      a:"Yes! We offer a 1-day free trial pass for first-time visitors. Walk in with a valid photo ID between 7am and 7pm Monday to Saturday. No booking required for the trial." },
+    { q:"Do you offer online diet and training consultations?",
+      a:"Yes. Our certified nutritionists and trainers offer 45-minute online consultations via video call. Use the 'Diet Consultation' topic in the form above to request a session. First consultation is free for new members." },
+    { q:"How long does order delivery take?",
+      a:"Supplements and accessories are dispatched within 24 hours of order placement. Standard delivery takes 3-5 business days across India. Express delivery (1-2 days) is available for an additional ₹99. You will receive a tracking link via SMS and email." },
+    { q:"What is your refund and return policy?",
+      a:"Unopened supplements can be returned within 14 days of delivery for a full refund. Equipment and clothing can be returned within 7 days if unused and in original packaging. Personalised or hygiene items (gloves, belts) are non-returnable once opened." },
+    { q:"Do you have parking available?",
+      a:"Yes, free parking is available for up to 2 hours for gym members in the Sector 17 complex parking lot. For longer sessions, discounted parking tokens are available at the reception desk." },
+    { q:"Can I freeze my membership?",
+      a:"Members on Quarterly, Half-Yearly, or Annual plans can freeze their membership for up to 30 days per year for medical reasons or travel. Provide a written request at least 48 hours in advance at reception or via email." }
+];
+
+document.getElementById('faqList').innerHTML = faqs.map((f, i) => `
+    <div class="faq-item">
+        <div class="faq-question" onclick="toggleFaq(${i}, this)">
+            <span>${f.q}</span>
+            <span class="faq-arrow">+</span>
+        </div>
+        <div class="faq-answer" id="faq-${i}">${f.a}</div>
+    </div>`).join("");
+
+function toggleFaq(i, el) {
+    const answer = document.getElementById('faq-' + i);
+    const isOpen = answer.classList.contains('open');
+
+    // Close all
+    document.querySelectorAll('.faq-answer').forEach(a => a.classList.remove('open'));
+    document.querySelectorAll('.faq-question').forEach(q => q.classList.remove('open'));
+
+    // Open clicked if it was closed
+    if (!isOpen) {
+        answer.classList.add('open');
+        el.classList.add('open');
+    }
+}
+
+</script>
+
+</body>
+</html>

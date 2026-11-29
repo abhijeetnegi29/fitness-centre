@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Yoga | Fitness Center</title>
+<link rel="stylesheet" href="style.css">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;600&display=swap" rel="stylesheet">
+<style>
+/* Reset & Global */
+* {margin:0; padding:0; box-sizing:border-box;}
+body {font-family:'Poppins',sans-serif; background:#f9f9f9; color:#111;}
+a {text-decoration:none;}
+ul {list-style:none;}
+
+/* Navbar styles handled by style.css */
+
+/* Hero */
+.hero {height:60vh; display:flex; align-items:center; justify-content:center; background: url('images/hero-yoga.jpg') center/cover no-repeat; position:relative;}
+.hero::after {content:""; position:absolute; inset:0; background:rgba(0,0,0,0.5);}
+.hero-content {position:relative; text-align:center; color:white;}
+.hero-content h1 {font-size:3rem; margin-bottom:15px;}
+.hero-content p {font-size:1.2rem; margin-bottom:20px;}
+.hero-content .btn {padding:12px 25px; background:#f39c12; color:white; border:none; border-radius:8px; font-weight:600; transition:0.3s;}
+.hero-content .btn:hover {opacity:0.85;}
+
+/* Section Titles */
+section {padding:50px 20px; max-width:1200px; margin:auto;}
+h2.section-title {text-align:center; font-size:2.2rem; margin-bottom:40px; position:relative;}
+h2.section-title::after {content:""; width:60px; height:3px; background:#f39c12; display:block; margin:10px auto 0; border-radius:2px;}
+
+/* Card Grid */
+.card-container {display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:25px;}
+.card {background:white; padding:20px; border-radius:12px; box-shadow:0 5px 15px rgba(0,0,0,0.1); text-align:center; transition:0.3s;}
+.card:hover {transform:translateY(-5px); box-shadow:0 10px 20px rgba(0,0,0,0.2);}
+.card img {width:100%; height:180px; object-fit:cover; border-radius:12px; margin-bottom:15px;}
+.card h3 {margin-bottom:10px;}
+.card p {font-size:0.95rem; color:#555;}
+
+/* Trainer Feedback */
+.trainer-card {position:relative;}
+.trainer-card .feedback-box {margin-top:10px;}
+.stars span {font-size:20px; cursor:pointer; color:#ccc; transition:0.3s;}
+.stars span.active {color:#f39c12;}
+textarea {width:100%; padding:8px; margin-top:10px; border-radius:8px; border:1px solid #ccc; resize:none;}
+.feedback-box button {margin-top:8px; padding:8px 15px; border:none; border-radius:6px; background:#f39c12; color:white; cursor:pointer; transition:0.3s;}
+.feedback-box button:hover {opacity:0.85;}
+
+/* Footer */
+footer {background:#111; color:white; text-align:center; padding:20px; margin-top:50px; font-size:0.9rem;}
+</style>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav>
+    <h2 class="logo">FITNESS</h2>
+    <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="diet.html">Diet</a></li>
+        <li><a href="exercise.html">Exercise</a></li>
+        <li><a href="supplements.html">Supplements</a></li>
+        <li><a href="accessories.html">Accessories</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="login.html">Login</a></li>
+        <li><a href="signup.html">Signup</a></li>
+    </ul>
+</nav>
+
+<!-- Hero -->
+<section class="hero">
+<div class="hero-content">
+<h1>Yoga Programs</h1>
+<p>Flexibility • Balance • Mindfulness</p>
+<a href="signup.html" class="btn">Join Now</a>
+</div>
+</section>
+
+<!-- Yoga Programs -->
+<section>
+<h2 class="section-title">Our Yoga Programs</h2>
+<div class="card-container">
+
+<div class="card">
+<img src="images/basic.jpg" alt="Yoga Basics">
+<h3>Yoga Basics</h3>
+<p>Learn foundational poses, breathing, and relaxation techniques.</p>
+</div>
+
+<div class="card">
+<img src="images/advance.jpg" alt="Advanced Yoga">
+<h3>Advanced Yoga</h3>
+<p>Challenge your flexibility, balance, and strength with advanced sequences.</p>
+</div>
+
+<div class="card">
+<img src="images/power.jpg" alt="Power Yoga">
+<h3>Power Yoga</h3>
+<p>Dynamic workouts that combine strength, stamina, and mindfulness.</p>
+</div>
+
+<div class="card">
+<img src="images/m&r.jpg" alt="Meditation & Relaxation">
+<h3>Meditation & Relaxation</h3>
+<p>Reduce stress, improve focus, and find inner peace through guided sessions.</p>
+</div>
+
+</div>
+</section>
+
+
+<!-- Footer -->
+<footer>
+<p>© 2026 Fitness Center | All Rights Reserved</p>
+</footer>
+
+<script>
+// Star rating logic
+document.querySelectorAll(".stars").forEach(starBox => {
+let stars = starBox.querySelectorAll("span");
+stars.forEach(star => {
+star.addEventListener("click", () => {
+let value = star.getAttribute("data-value");
+stars.forEach(s => s.classList.remove("active"));
+for (let i = 0; i < value; i++) stars[i].classList.add("active");
+starBox.setAttribute("data-rating", value);
+});
+});
+});
+
+// Submit feedback
+function submitFeedback(btn) {
+let card = btn.closest(".trainer-card");
+let rating = card.querySelector(".stars").getAttribute("data-rating") || 0;
+let feedback = card.querySelector("textarea").value;
+alert("Feedback submitted! ⭐ Rating: " + rating + "\nComment: " + feedback);
+card.querySelector("textarea").value = "";
+card.querySelectorAll(".stars span").forEach(s => s.classList.remove("active"));
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Flowchart - Fitness Center</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Segoe UI', sans-serif;
+    background: #fff;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px;
+  }
+  h1 {
+    font-size: 18px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 4px;
+  }
+  .subtitle { font-size: 11px; color: #555; margin-bottom: 16px; }
+  svg { max-width: 100%; }
+</style>
+</head>
+<body>
+
+<h1>System Flowchart</h1>
+<p class="subtitle">Fitness Center Web Application — Combined System Flow</p>
+
+<svg width="860" height="880" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, sans-serif">
+
+  <!-- DEFS: arrowhead marker -->
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L8,3 z" fill="#000"/>
+    </marker>
+  </defs>
+
+  <!-- START terminal -->
+  <rect x="355" y="10" width="150" height="30" rx="15" fill="#000"/>
+  <text x="430" y="30" text-anchor="middle" fill="#fff" font-size="12" font-weight="bold">START</text>
+
+  <!-- arrow down -->
+  <line x1="430" y1="40" x2="430" y2="65" stroke="#000" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- ============================================================ -->
+  <!--  ROW 2: Visit Website                                         -->
+  <!-- ============================================================ -->
+  <rect x="320" y="65" width="220" height="28" rx="3" fill="#fff" stroke="#000" stroke-width="1.5"/>
+  <text x="430" y="83" text-anchor="middle" font-size="11" font-weight="600">User Visits Website</text>
+
+  <line x1="430" y1="93" x2="430" y2="118" stroke="#000" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- ============================================================ -->
+  <!--  ROW 3: Logged In? (diamond)                                  -->
+  <!-- ============================================================ -->
+  <polygon points="430,118 530,148 430,178 330,148" fill="#fff" stroke="#000" stroke-width="1.5"/>
+  <text x="430" y="144" text-anchor="middle" font-size="10" font-weight="bold">Already</text>
+  <text x="430" y="157" text-anchor="middle" font-size="10" font-weight="bold">Logged In?</text>
+
+  <!-- NO → left: Login -->
+  <line x1="330" y1="148" x2="200" y2="148" stroke="#000" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="265" y="142" text-anchor="middle" font-size="10" font-weight="bold">NO</text>
+
+  <!-- YES → down -->
+  <line x1="430" y1="178" x2="430" y2="203" stroke="#000" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="440" y="195" font-size="10" font-weight="bold">YES</text>
+
+  <!-- ============================================================ -->
+  <!--  LOGIN BOX (left branch)                                      -->
+  <!-- ============================================================ -->
+  <!-- IO: Enter credentials -->
+  <polygon points="90,133 210,133 200,163 80,163" fill="#efefef" stroke="#000" stroke-width="1.5"/>
+  <text x="145" y="152" text-anchor="middle" font-size="10" font-weight="600">Enter Email &amp; Password</text>
+
+  <line x1="145" y1="163" x2="145" y2="188" stroke="#000" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- Validate -->
+  <rect x="65" y="188" width="160" height="28" rx="3" fill="#fff" stroke="#000" stroke-width="1.5"/>
+  <text x="145" y="206" text-anchor="middle" font-size="10" font-weight="600">Validate Credentials</text>
+
+  <line x1="145" y1="216" x2="145" y2="241" stroke="#000" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- Valid? diamond -->
+  <polygon points="145,241 225,266 145,291 65,266" fill="#fff" stroke="#000" stroke-width="1.5"/>
+  <text x="145" y="270" text-anchor="middle" font-size="10" font-weight="bold">Valid?</text>
+
+  <!-- NO → error -->
+  <line x1="65" y1="266" x2="10" y2="266" stroke="#000" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <rect x="10" y="252" width="0" height="0" rx="0"/>
+  <text x="12" y="262" font-size="9" font-weight="bold" fill="#000">NO→</text>
+  <rect x="0" y="270" width="90" height="22" rx="2" fill="#f5f5f5" stroke="#000" stroke-width="1.5" stroke-dasharray="4,2"/>
+  <text x="45" y="284" text-anchor="middle" font-size="9" font-weight="600">Show Error</text>
+
+  <!-- YES → down then right to join -->
+  <line x1="145" y1="291" x2="145" y2="316" stroke="#000" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- Set Session -->
+  <rect x="65" y="316" width="160" height="28" rx="3" fill="#fff" stroke="#000" stroke-width="1.5"/>
+  <text x="145" y="334" text-anchor="middle" font-size="10" font-weight="600">Set PHP Session</text>
+
+  <!-- connect right to role check -->
+  <line x1="225" y1="330" x2="330" y2="330" stroke="#000" stroke-width="1.5"/>
+  <line x1="330" y1="330" x2="330" y2="233" stroke="#000" stroke-width="1.5"/>
+  <line x1="330" y1="233" x2="405" y2="233" stroke="#000" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- ============================================================ -->
+  <!--  ROW 4: Role Check                                            -->
+  <!-- ============================================================ -->
+  <polygon points="430,203 540,233 430,263 320,233" fill="#fff" stroke="#000" stroke-width="1.5"/>
+  <text x="430" y="229" text-anchor="middle" font-size="10" font-weight="bold">Role =</text>
+  <text x="430" y="242" text-anchor="middle" font-size="10" font-weight="bold">Admin?</text>
+
+  <!-- YES → right: Admin -->
+  <line x1="540" y1="233" x2="660" y2="233" stroke="#000" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="595" y="227" text-anchor="middle" font-size="10" font-weight="bold">YES</text>
+
+  <!-- NO → down: User -->
+  <line x1="430" y1="263" x2="430" y2="288" stroke="#000" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="440" y="280" font-size="10" font-weight="bold">NO</text>
+
+  <!-- ============================================================ -->
+  <!--  ADMIN BRANCH (right side)                                    -->
+  <!-- ============================================================ -->
+  <rect x="620" y="218" width="180" height="28" rx="3" fill="#000" stroke="#000" stroke-width="1.5"/>
+  <text x="710" y="236" text-anchor="middle" fill="#fff" font-size="11" font-weight="bold">Admin Dashboard</text>
+
+  <line x1="710" y1="246" x2="710" y2="271" stroke="#000" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- Admin actions -->
+  <rect x="620" y="271" width="180" height="28" rx="3" fill="#fff" stroke="#000" stroke-width="1.5"/>
+  <text x="710" y="289" text-anchor="middle" font-size="10" font-weight="600">Manage Users / Orders</text>
+
+  <line x1="710" y1="299" x2="710" y2="324" stroke="#000" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <rect x="620" y="324" width="180" height="28" rx="3" fill="#fff" stroke="#000" stroke-width="1.5"/>
+  <text x="710" y="342" text-anchor="middle" font-size="10" font-weight="600">View Feedback / Messages</text>
+
+  <line x1="710" y1="352" x2="710" y2="377" stroke="#000" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <rect x="630" y="377" width="160" height="28" rx="3" fill="#ddd" stroke="#000" stroke-width="1.5"/>
+  <text x="710" y="395" text-anchor="middle" font-size="10" font-weight="600">Logout → End Session</text>
+
+  <!-- Admin → END -->
+  <line x1="710" y1="405" x2="710" y2="849" stroke="#000" stroke-width="1.5"/>
+  <line x1="710" y1="849" x2="510" y2="849" stroke="#000" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- ============================================================ -->
+  <!--  USER BRANCH (center/down)                                    -->
+  <!-- ============================================================ -->
+  <rect x="320" y="288" width="220" height="28" rx="3" fill="#fff" stroke="#000" stroke-width="1.5"/>
+  <text x="430" y="306" text-anchor="middle" font-size="11" font-weight="600">Homepage — Choose Action</text>
+
+  <line x1="430" y1="316" x2="430" y2="341" stroke="#000" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- Action diamond -->
+  <polygon points="430,341 540,376 430,411 320,376" fill="#fff" stroke="#000" stroke-width="1.5"/>
+  <text x="430" y="372" text-anchor="middle" font-size="10" font-weight="bold">User</text>
+  <text x="430" y="385" text-anchor="middle" font-size="10" font-weight="bold">Action?</text>
+
+  <!-- 4 branches -->
+  <!-- Branch 1: Book Program (far left) -->
+  <line x1="320" y1="376" x2="100" y2="376" stroke="#000" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="210" y="370" text-anchor="middle" font-size="9" font-weight="bold">Book</text>
+  <rect x="20" y="362" width="140" height="28" rx="3" fill="#fff" stroke="#000" stroke-width="1.5"/>
+  <text x="90" y="380" text-anchor="middle" font-size="10" font-weight="600">Select Gym Plan</text>
+  <line x1="90" y1="390" x2="90" y2="415" stroke="#000" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <rect x="20" y="415" width="140" height="28" rx="3" fill="#ddd" stroke="#000" stroke-width="1.5"/>
+  <text x="90" y="433" text-anchor="middle" font-size="10" font-weight="600">Booking Confirmed</text>
+
+  <!-- Branch 2: Shop (left-center) -->
+  <line x1="370" y1="411" x2="280" y2="460" stroke="#000" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="315" y="430" text-anchor="middle" font-size="9" font-weight="bold">Shop</text>
+  <rect x="195" y="460" width="140" height="28" rx="3" fill="#fff" stroke="#000" stroke-width="1.5"/>
+  <text x="265" y="478" text-anchor="middle" font-size="10" font-weight="600">Add to Cart</text>
+  <line x1="265" y1="488" x2="265" y2="513" stroke="#000" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <rect x="195" y="513" width="140" height="28" rx="3" fill="#fff" stroke="#000" stroke-width="1.5"/>
+  <text x="265" y="531" text-anchor="middle" font-size="10" font-weight="600">Checkout → orders.php</text>
+  <line x1="265" y1="541" x2="265" y2="566" stroke="#000" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <rect x="195" y="566" width="140" height="28" rx="3" fill="#ddd" stroke="#000" stroke-width="1.5"/>
+  <text x="265" y="584" text-anchor="middle" font-size="10" font-weight="600">Order Confirmed</text>
+
+  <!-- Branch 3: Rate Trainer (right-center) -->
+  <line x1="490" y1="411" x2="580" y2="460" stroke="#000" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="545" y="430" text-anchor="middle" font-size="9" font-weight="bold">Rate</text>
+  <rect x="510" y="460" width="140" height="28" rx="3" fill="#efefef" stroke="#000" stroke-width="1.5"/>
+  <text x="580" y="478" text-anchor="middle" font-size="10" font-weight="600">Select Stars + Feedback</text>
+  <line x1="580" y1="488" x2="580" y2="513" stroke="#000" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <rect x="510" y="513" width="140" height="28" rx="3" fill="#fff" stroke="#000" stroke-width="1.5"/>
+  <text x="580" y="531" text-anchor="middle" font-size="10" font-weight="600">POST to feedback.php</text>
+  <line x1="580" y1="541" x2="580" y2="566" stroke="#000" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <rect x="510" y="566" width="140" height="28" rx="3" fill="#ddd" stroke="#000" stroke-width="1.5"/>
+  <text x="580" y="584" text-anchor="middle" font-size="10" font-weight="600">Rating Updated</text>
+
+  <!-- Branch 4: Contact (far right) -->
+  <line x1="540" y1="376" x2="720" y2="460" stroke="#000" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="645" y="415" text-anchor="middle" font-size="9" font-weight="bold">Contact</text>
+  <rect x="650" y="460" width="140" height="28" rx="3" fill="#efefef" stroke="#000" stroke-width="1.5"/>
+  <text x="720" y="478" text-anchor="middle" font-size="10" font-weight="600">Fill Contact Form</text>
+  <line x1="720" y1="488" x2="720" y2="513" stroke="#000" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <rect x="650" y="513" width="140" height="28" rx="3" fill="#fff" stroke="#000" stroke-width="1.5"/>
+  <text x="720" y="531" text-anchor="middle" font-size="10" font-weight="600">POST to contact.php</text>
+  <line x1="720" y1="541" x2="720" y2="566" stroke="#000" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <rect x="650" y="566" width="140" height="28" rx="3" fill="#ddd" stroke="#000" stroke-width="1.5"/>
+  <text x="720" y="584" text-anchor="middle" font-size="10" font-weight="600">Message Saved</text>
+
+  <!-- All branches converge down to logout -->
+  <line x1="90"  y1="443" x2="90"  y2="650" stroke="#000" stroke-width="1.5"/>
+  <line x1="265" y1="594" x2="265" y2="650" stroke="#000" stroke-width="1.5"/>
+  <line x1="580" y1="594" x2="580" y2="650" stroke="#000" stroke-width="1.5"/>
+  <line x1="720" y1="594" x2="720" y2="650" stroke="#000" stroke-width="1.5"/>
+  <line x1="90"  y1="650" x2="720" y2="650" stroke="#000" stroke-width="1.5"/>
+  <line x1="430" y1="650" x2="430" y2="675" stroke="#000" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- ============================================================ -->
+  <!--  LOGOUT                                                       -->
+  <!-- ============================================================ -->
+  <rect x="320" y="675" width="220" height="28" rx="3" fill="#fff" stroke="#000" stroke-width="1.5"/>
+  <text x="430" y="693" text-anchor="middle" font-size="11" font-weight="600">User Clicks Logout</text>
+
+  <line x1="430" y1="703" x2="430" y2="728" stroke="#000" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <rect x="320" y="728" width="220" height="28" rx="3" fill="#fff" stroke="#000" stroke-width="1.5"/>
+  <text x="430" y="746" text-anchor="middle" font-size="11" font-weight="600">Destroy Session + Clear Storage</text>
+
+  <line x1="430" y1="756" x2="430" y2="781" stroke="#000" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <rect x="320" y="781" width="220" height="28" rx="3" fill="#ddd" stroke="#000" stroke-width="1.5"/>
+  <text x="430" y="799" text-anchor="middle" font-size="11" font-weight="600">Redirect to Login Page</text>
+
+  <line x1="430" y1="809" x2="430" y2="834" stroke="#000" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- END -->
+  <rect x="355" y="834" width="150" height="30" rx="15" fill="#000"/>
+  <text x="430" y="854" text-anchor="middle" fill="#fff" font-size="12" font-weight="bold">END</text>
+
+  <!-- Admin END line connects here -->
+  <line x1="510" y1="849" x2="505" y2="849" stroke="#000" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+
+
+</svg>
+
+</body>
+</html>

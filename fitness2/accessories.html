@@ -1,0 +1,1106 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Accessories Store</title>
+<link rel="stylesheet" href="style.css">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family:'Poppins',sans-serif; background:#0a0a0a; color:white; min-height:100vh; }
+
+/* ── HEADER ── */
+.page-header { text-align:center; padding:40px 20px 10px; background:linear-gradient(180deg,#111 0%,#0a0a0a 100%); }
+.page-header h1 { font-size:34px; font-weight:700; color:#f39c12; }
+.page-header p  { color:rgba(255,255,255,0.5); font-size:14px; margin-top:6px; }
+
+/* ── TABS ── */
+.tabs { display:flex; justify-content:center; gap:10px; padding:20px; flex-wrap:wrap; }
+.tab-btn {
+    padding:10px 24px; border-radius:30px;
+    border:2px solid rgba(255,255,255,0.15);
+    background:transparent; color:rgba(255,255,255,0.6);
+    font-family:'Poppins',sans-serif; font-size:14px; font-weight:600;
+    cursor:pointer; transition:0.3s; transform:none;
+}
+.tab-btn:hover, .tab-btn.active { background:#f39c12; border-color:#f39c12; color:white; transform:none; box-shadow:none; }
+
+/* ── PANELS ── */
+.panel { display:none; padding:0 20px 60px; max-width:1300px; margin:0 auto; }
+.panel.active { display:block; }
+
+/* ── STORE CONTROLS ── */
+.store-controls {
+    display:flex; gap:12px; margin-bottom:24px; flex-wrap:wrap; align-items:center;
+}
+.store-controls select, .store-controls input {
+    padding:10px 14px; border-radius:8px;
+    border:1px solid rgba(255,255,255,0.15);
+    background:rgba(255,255,255,0.06); color:white;
+    font-family:'Poppins',sans-serif; font-size:14px; outline:none;
+    transition:border 0.3s;
+}
+.store-controls select { width:170px; }
+.store-controls input  { flex:1; min-width:200px; }
+.store-controls select option { background:#1a1a1a; }
+.store-controls select:focus, .store-controls input:focus { border-color:#f39c12; }
+
+/* ── PRODUCT GRID ── */
+.acc-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(250px,1fr)); gap:20px; }
+
+.acc-card {
+    background:#111; border:1px solid rgba(255,255,255,0.08);
+    border-radius:14px; overflow:hidden; transition:0.3s;
+    display:flex; flex-direction:column;
+}
+.acc-card:hover { transform:translateY(-5px); border-color:#f39c12; }
+
+.acc-card-img-wrap { position:relative; }
+.acc-card img { width:100%; height:180px; object-fit:cover; display:block; }
+.acc-badge {
+    position:absolute; top:10px; left:10px;
+    font-size:11px; font-weight:600; padding:3px 10px;
+    border-radius:20px; text-transform:uppercase; letter-spacing:0.5px;
+}
+.badge-new       { background:#2ecc71; color:#000; }
+.badge-popular   { background:#f39c12; color:#000; }
+.badge-essential { background:#e74c3c; color:#fff; }
+.badge-sale      { background:#9b59b6; color:#fff; }
+
+.acc-card-body { padding:16px; flex:1; display:flex; flex-direction:column; }
+.acc-category { font-size:11px; color:#f39c12; font-weight:600; text-transform:uppercase; letter-spacing:0.5px; margin-bottom:5px; }
+.acc-card-body h3 { font-size:15px; margin-bottom:5px; }
+.acc-short { font-size:12px; color:rgba(255,255,255,0.5); line-height:1.5; margin-bottom:10px; flex:1; }
+
+.acc-tags { display:flex; gap:5px; flex-wrap:wrap; margin-bottom:10px; }
+.acc-tag { font-size:11px; padding:3px 8px; border-radius:8px; background:rgba(255,255,255,0.07); color:rgba(255,255,255,0.6); }
+
+.star-row { display:flex; align-items:center; gap:6px; margin-bottom:10px; }
+.stars-display { color:#f39c12; font-size:13px; }
+.rating-num    { font-size:11px; color:rgba(255,255,255,0.4); }
+
+.acc-price { font-size:20px; font-weight:700; margin-bottom:14px; }
+.acc-price .original { font-size:13px; color:rgba(255,255,255,0.3); text-decoration:line-through; margin-left:6px; font-weight:400; }
+
+.card-btns { display:flex; gap:8px; }
+.btn-primary {
+    flex:1; padding:9px; background:#f39c12; color:white;
+    border:none; border-radius:8px; font-size:13px; font-weight:600;
+    font-family:'Poppins',sans-serif; cursor:pointer; transition:0.3s;
+}
+.btn-primary:hover { background:#e67e22; transform:none; }
+.btn-icon {
+    width:38px; height:38px; border:1px solid rgba(255,255,255,0.15);
+    background:transparent; color:white; border-radius:8px;
+    cursor:pointer; font-size:16px; display:flex; align-items:center;
+    justify-content:center; transition:0.3s; flex-shrink:0;
+}
+.btn-icon:hover { border-color:#f39c12; color:#f39c12; transform:none; }
+
+/* ── MODALS ── */
+.modal {
+    display:none; position:fixed; inset:0;
+    background:rgba(0,0,0,0.88); z-index:2000;
+    justify-content:center; align-items:center; padding:20px;
+}
+.modal.open { display:flex; }
+
+/* Detail modal */
+.modal-box {
+    background:#111; border:1px solid rgba(255,255,255,0.1);
+    border-radius:16px; width:100%; max-width:700px;
+    max-height:92vh; overflow-y:auto; position:relative;
+}
+.modal-img { width:100%; height:240px; object-fit:cover; border-radius:16px 16px 0 0; }
+.modal-body { padding:26px 30px 30px; }
+.modal-close {
+    position:absolute; top:14px; right:16px;
+    font-size:20px; cursor:pointer; color:white;
+    background:rgba(0,0,0,0.6); width:32px; height:32px;
+    border-radius:50%; display:flex; align-items:center; justify-content:center;
+}
+.modal-title    { font-size:22px; font-weight:700; margin-bottom:4px; }
+.modal-category { font-size:12px; color:#f39c12; font-weight:600; text-transform:uppercase; letter-spacing:0.5px; margin-bottom:14px; }
+
+.modal-tags { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px; }
+.m-tag { font-size:12px; padding:4px 10px; border-radius:20px; font-weight:500; }
+.m-tag-cat  { background:rgba(243,156,18,0.2); color:#f39c12; }
+.m-tag-mat  { background:rgba(52,152,219,0.2); color:#3498db; }
+.m-tag-use  { background:rgba(46,204,113,0.2); color:#2ecc71; }
+
+.info-grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:20px; }
+.info-box { background:rgba(255,255,255,0.05); border-radius:8px; padding:12px 14px; }
+.info-box .i-label { font-size:11px; color:rgba(255,255,255,0.4); text-transform:uppercase; letter-spacing:0.5px; }
+.info-box .i-val   { font-size:13px; font-weight:600; margin-top:4px; color:#f39c12; line-height:1.4; }
+
+.section-block { margin-bottom:20px; }
+.section-block h4 { font-size:14px; color:#f39c12; margin-bottom:10px; font-weight:600; }
+.feature-item, .pro-item, .con-item, .care-item {
+    display:flex; gap:10px; margin-bottom:8px;
+    font-size:13px; color:rgba(255,255,255,0.8); line-height:1.5;
+}
+.feat-icon { color:#f39c12; flex-shrink:0; font-size:15px; }
+.pro-icon  { color:#2ecc71; flex-shrink:0; }
+.con-icon  { color:#e74c3c; flex-shrink:0; }
+.care-icon { color:#3498db; flex-shrink:0; }
+
+.buying-box {
+    background:rgba(243,156,18,0.07); border:1px solid rgba(243,156,18,0.2);
+    border-radius:10px; padding:14px 16px; margin-bottom:20px;
+}
+.buying-box h4 { font-size:13px; color:#f39c12; margin-bottom:6px; }
+.buying-box p  { font-size:13px; color:rgba(255,255,255,0.75); line-height:1.6; }
+
+/* Cart option modal */
+.opt-box {
+    background:#111; border:1px solid rgba(255,255,255,0.1);
+    border-radius:16px; width:100%; max-width:400px; padding:28px; position:relative;
+}
+.opt-box h3 { font-size:18px; margin-bottom:20px; }
+.opt-group { margin-bottom:16px; }
+.opt-group label { font-size:12px; color:rgba(255,255,255,0.5); display:block; margin-bottom:6px; text-transform:uppercase; letter-spacing:0.5px; }
+.opt-group select, .opt-group input {
+    width:100%; padding:11px 14px; border-radius:8px;
+    border:1px solid rgba(255,255,255,0.15);
+    background:rgba(255,255,255,0.06); color:white;
+    font-family:'Poppins',sans-serif; font-size:14px; outline:none;
+}
+.opt-group select option { background:#1a1a1a; }
+
+/* ── FINDER ── */
+.finder-card {
+    background:#111; border:1px solid rgba(255,255,255,0.08);
+    border-radius:16px; padding:32px 36px; margin-bottom:30px;
+}
+.finder-card h2 { color:#f39c12; font-size:18px; margin-bottom:22px; }
+.finder-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:16px; margin-bottom:20px; }
+.form-group { display:flex; flex-direction:column; gap:6px; }
+.form-group label { font-size:12px; color:rgba(255,255,255,0.55); font-weight:500; text-transform:uppercase; letter-spacing:0.5px; }
+.form-group select {
+    padding:11px 14px; border-radius:8px;
+    border:1px solid rgba(255,255,255,0.15);
+    background:rgba(255,255,255,0.06); color:white;
+    font-family:'Poppins',sans-serif; font-size:14px; outline:none; transition:border 0.3s;
+}
+.form-group select:focus { border-color:#f39c12; }
+.form-group select option { background:#1a1a1a; }
+.find-btn {
+    width:100%; padding:14px; background:#f39c12; color:white;
+    border:none; border-radius:10px; font-size:16px; font-weight:600;
+    font-family:'Poppins',sans-serif; cursor:pointer; transition:0.3s;
+}
+.find-btn:hover { background:#e67e22; }
+
+#recResults { display:none; margin-top:24px; }
+.rec-heading { color:#f39c12; font-size:16px; font-weight:600; margin-bottom:16px; }
+.rec-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(220px,1fr)); gap:14px; }
+.rec-card {
+    background:rgba(255,255,255,0.04); border:1px solid rgba(243,156,18,0.3);
+    border-radius:12px; padding:16px; cursor:pointer; transition:0.3s;
+}
+.rec-card:hover { border-color:#f39c12; background:rgba(243,156,18,0.06); }
+.rec-card h4 { font-size:14px; color:#f39c12; margin-bottom:4px; }
+.rec-card p  { font-size:12px; color:rgba(255,255,255,0.55); line-height:1.5; }
+.priority-badge {
+    display:inline-block; font-size:11px; padding:2px 8px;
+    border-radius:10px; margin-bottom:8px; font-weight:600;
+}
+.p-must     { background:rgba(231,76,60,0.2);  color:#e74c3c; }
+.p-good     { background:rgba(243,156,18,0.2); color:#f39c12; }
+.p-optional { background:rgba(52,152,219,0.2); color:#3498db; }
+
+/* ── GUIDE ── */
+.guide-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(290px,1fr)); gap:20px; }
+.guide-card {
+    background:#111; border:1px solid rgba(255,255,255,0.08);
+    border-radius:14px; padding:22px; transition:0.3s;
+}
+.guide-card:hover { border-color:#f39c12; }
+.guide-card h3 { font-size:16px; color:#f39c12; margin-bottom:10px; }
+.guide-card p  { font-size:13px; color:rgba(255,255,255,0.55); line-height:1.5; margin-bottom:14px; }
+.guide-list    { list-style:none; }
+.guide-list li {
+    font-size:13px; color:rgba(255,255,255,0.75);
+    padding:6px 0; border-bottom:1px solid rgba(255,255,255,0.05);
+    display:flex; gap:8px; line-height:1.5; align-items:flex-start;
+}
+.guide-list li:last-child { border-bottom:none; }
+.guide-list li::before { content:"→"; color:#f39c12; flex-shrink:0; margin-top:1px; }
+
+@media(max-width:600px) {
+    .info-grid { grid-template-columns:1fr; }
+    .modal-body, .finder-card { padding:18px 16px; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav>
+    <h2 class="logo">FITNESS</h2>
+    <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="diet.html">Diet</a></li>
+        <li><a href="exercise.html">Exercise</a></li>
+        <li><a href="supplements.html">Supplements</a></li>
+        <li><a href="accessories.html">Accessories</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="login.html">Login</a></li>
+        <li><a href="signup.html">Signup</a></li>
+        <li><a href="wishlist.html">❤️ <span id="wishCount">0</span></a></li>
+        <li><a href="cart.html">🛒 <span id="cartCount">0</span></a></li>
+    </ul>
+</nav>
+
+<div class="page-header">
+    <h1>🏋️ Fitness Accessories Store</h1>
+    <p>Professional-grade equipment with full specs, buying guides, and personalised recommendations</p>
+</div>
+
+<!-- TABS -->
+<div class="tabs">
+    <button class="tab-btn active" onclick="switchTab('store',this)">🛒 Store</button>
+    <button class="tab-btn"        onclick="switchTab('finder',this)">🎯 Equipment Finder</button>
+    <button class="tab-btn"        onclick="switchTab('guide',this)">📖 Buying Guide</button>
+</div>
+
+<!-- ══════════════ TAB 1 — STORE ══════════════ -->
+<div id="tab-store" class="panel active">
+    <div class="store-controls">
+        <select id="filterCat" onchange="renderStore()">
+            <option value="all">All Categories</option>
+            <option value="Equipment">Equipment</option>
+            <option value="Clothing">Clothing</option>
+            <option value="Protection">Protection & Support</option>
+            <option value="Cardio">Cardio</option>
+            <option value="Recovery">Recovery</option>
+        </select>
+        <select id="filterGoal" onchange="renderStore()">
+            <option value="all">All Goals</option>
+            <option value="strength">Strength Training</option>
+            <option value="cardio">Cardio & Endurance</option>
+            <option value="yoga">Yoga & Flexibility</option>
+            <option value="general">General Fitness</option>
+        </select>
+        <select id="sortBy" onchange="renderStore()">
+            <option value="default">Sort: Default</option>
+            <option value="low">Price: Low to High</option>
+            <option value="high">Price: High to Low</option>
+            <option value="rating">Top Rated</option>
+        </select>
+        <input type="text" id="searchAcc" placeholder="🔍 Search accessories..." oninput="renderStore()">
+    </div>
+    <div class="acc-grid" id="accGrid"></div>
+</div>
+
+<!-- ══════════════ TAB 2 — FINDER ══════════════ -->
+<div id="tab-finder" class="panel">
+    <div class="finder-card">
+        <h2>🎯 Find the Right Equipment for You</h2>
+        <div class="finder-grid">
+            <div class="form-group">
+                <label>Training Goal</label>
+                <select id="fGoal">
+                    <option value="muscle">Muscle Gain</option>
+                    <option value="fat_loss">Fat Loss</option>
+                    <option value="strength">Strength & Power</option>
+                    <option value="cardio">Cardio & Endurance</option>
+                    <option value="yoga">Yoga & Flexibility</option>
+                    <option value="general">General Fitness</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Training Location</label>
+                <select id="fLocation">
+                    <option value="gym">Commercial Gym</option>
+                    <option value="home">Home Gym</option>
+                    <option value="outdoor">Outdoor / Park</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Experience Level</label>
+                <select id="fLevel">
+                    <option value="beginner">Beginner</option>
+                    <option value="intermediate">Intermediate</option>
+                    <option value="advanced">Advanced</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Budget</label>
+                <select id="fBudget">
+                    <option value="1000">Under ₹1,000</option>
+                    <option value="3000">₹1,000 – ₹3,000</option>
+                    <option value="6000">₹3,000 – ₹6,000</option>
+                    <option value="99999">₹6,000+</option>
+                </select>
+            </div>
+        </div>
+        <button class="find-btn" onclick="runFinder()">🔍 Find My Equipment</button>
+    </div>
+    <div id="recResults">
+        <div class="rec-heading" id="recHeading"></div>
+        <div class="rec-grid"    id="recGrid"></div>
+    </div>
+</div>
+
+<!-- ══════════════ TAB 3 — GUIDE ══════════════ -->
+<div id="tab-guide" class="panel">
+    <div class="guide-grid" id="guideGrid"></div>
+</div>
+
+<!-- ══════════════ DETAIL MODAL ══════════════ -->
+<div id="detailModal" class="modal" onclick="closeDModalBg(event)">
+    <div class="modal-box">
+        <span class="modal-close" onclick="closeDetailModal()">✕</span>
+        <img id="dImg" class="modal-img" src="" alt="">
+        <div class="modal-body">
+            <div class="modal-title"    id="dTitle"></div>
+            <div class="modal-category" id="dCat"></div>
+            <div class="modal-tags"     id="dTags"></div>
+            <div class="buying-box">
+                <h4>💡 Why You Need This</h4>
+                <p id="dWhy"></p>
+            </div>
+            <div class="info-grid">
+                <div class="info-box"><div class="i-label">Material</div><div class="i-val" id="dMaterial"></div></div>
+                <div class="info-box"><div class="i-label">Available Sizes</div><div class="i-val" id="dSizes"></div></div>
+                <div class="info-box"><div class="i-label">Available Colours</div><div class="i-val" id="dColors"></div></div>
+                <div class="info-box"><div class="i-label">Best For</div><div class="i-val" id="dBest"></div></div>
+                <div class="info-box"><div class="i-label">Durability</div><div class="i-val" id="dDurability"></div></div>
+                <div class="info-box"><div class="i-label">Skill Level</div><div class="i-val" id="dLevel"></div></div>
+            </div>
+            <div class="section-block">
+                <h4>✅ Key Features</h4>
+                <div id="dFeatures"></div>
+            </div>
+            <div class="section-block">
+                <h4>👍 Pros</h4>
+                <div id="dPros"></div>
+            </div>
+            <div class="section-block">
+                <h4>👎 Cons & Limitations</h4>
+                <div id="dCons"></div>
+            </div>
+            <div class="section-block">
+                <h4>🧹 Care & Maintenance</h4>
+                <div id="dCare"></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ══════════════ CART OPTION MODAL ══════════════ -->
+<div id="optModal" class="modal" onclick="closeOptBg(event)">
+    <div class="opt-box">
+        <span class="modal-close" onclick="closeOptModal()">✕</span>
+        <h3 id="optTitle">Add to Cart</h3>
+        <div class="opt-group" id="optColorGroup">
+            <label>Colour</label>
+            <select id="optColor"></select>
+        </div>
+        <div class="opt-group" id="optSizeGroup">
+            <label>Size</label>
+            <select id="optSize"></select>
+        </div>
+        <div class="opt-group">
+            <label>Quantity</label>
+            <input type="number" id="optQty" value="1" min="1" max="10">
+        </div>
+        <button class="btn-primary" style="width:100%;padding:13px;font-size:15px;margin-top:4px;" onclick="confirmCart()">Add to Cart 🛒</button>
+    </div>
+</div>
+
+<script>
+// ══════════════════════════════════════════
+//  ACCESSORIES DATABASE
+// ══════════════════════════════════════════
+const accessories = [
+  {
+    id:"dumbbell", name:"Adjustable Hex Dumbbells", category:"Equipment",
+    img:"images/dumbell.jpg", price:1500, originalPrice:null,
+    goals:["strength","muscle","general"], badge:"popular",
+    rating:4.8, reviews:2340,
+    short:"Cast iron hex dumbbells with knurled grip. Essential for home and gym strength training.",
+    tags:["Home Gym","Strength","Versatile"],
+    material:"Cast Iron with Rubber Coating", sizes:"2kg, 5kg, 8kg, 10kg, 12kg, 15kg", colors:"Black, Chrome",
+    best:"Strength Training, Home Gym, Rehabilitation", durability:"8-10 years with proper care", level:"All Levels",
+    why:"Dumbbells are the single most versatile piece of gym equipment. Unlike barbells, they allow unilateral training, greater range of motion, and correct left-right imbalances. Every serious home gym starts here.",
+    features:[
+        "Hex shape prevents rolling — critical safety feature on hard floors",
+        "Knurled grip pattern provides secure hold even with sweaty palms",
+        "Rubber coating protects floors and reduces noise vs bare iron",
+        "Flat ends allow for push-up variations directly on the dumbbell handles"
+    ],
+    pros:[
+        "Unilateral training corrects muscle imbalances that barbells mask",
+        "Greater ROM than barbell on press and fly movements — deeper stretch = more muscle activation",
+        "Space-efficient — a pair of dumbbells replaces dozens of machine stations",
+        "Safe to use alone — can be dropped without a spotter risk"
+    ],
+    cons:[
+        "Need multiple pairs for progressive overload — cost adds up. Consider adjustable dumbbells (PowerBlock style) for home use",
+        "Rubber coating can deteriorate and smell over time — store in cool, dry area",
+        "Heavy dumbbells (20kg+) are expensive — a barbell set is more cost-effective above 20kg"
+    ],
+    care:[
+        "Wipe down with a dry cloth after every session — sweat accelerates rubber deterioration",
+        "Store off the floor on a rack — prevents flat-spot deformation of rubber coating",
+        "Never drop from height — cracks the rubber and dents the floor",
+        "Re-tighten any loose end caps periodically"
+    ]
+  },
+  {
+    id:"yogamat", name:"Premium Non-Slip Yoga Mat", category:"Equipment",
+    img:"images/yogamat.jpg", price:800, originalPrice:1200,
+    goals:["yoga","general","cardio"], badge:"sale",
+    rating:4.6, reviews:1870,
+    short:"6mm TPE foam mat with double-sided non-slip texture. Ideal for yoga, stretching, and floor work.",
+    tags:["Yoga","Stretching","Floor Work"],
+    material:"TPE (Thermoplastic Elastomer) Foam", sizes:"6mm, 8mm thickness", colors:"Blue, Purple, Green, Black",
+    best:"Yoga, Pilates, Stretching, Bodyweight Training, Meditation", durability:"3-5 years with proper care", level:"All Levels",
+    why:"A good mat is not optional for floor work — an inadequate surface causes wrist and knee pain, reduces grip in key poses, and shortens sessions due to discomfort. TPE is superior to PVC for eco-friendliness and grip.",
+    features:[
+        "Double-sided texture — one side for grip on the mat, other for grip against the floor",
+        "Closed-cell surface prevents sweat and bacteria absorption",
+        "Alignment lines printed on the surface for consistent foot and hand positioning",
+        "Lightweight (1.2kg) with carrying strap — easy to transport to class"
+    ],
+    pros:[
+        "TPE is non-toxic, eco-friendly, and latex-free — suitable for sensitive skin",
+        "Superior cushioning for joint protection during kneeling and lying exercises",
+        "Easy to clean — wipe or rinse, dries quickly",
+        "Significantly reduces impact on wrists during push-up and plank variations"
+    ],
+    cons:[
+        "TPE mats can become slippery when excessively wet — use a yoga towel for hot yoga",
+        "Thicker mats (8mm) reduce proprioceptive feedback for balance poses",
+        "Not suitable as a weightlifting platform — compresses under barbell loads"
+    ],
+    care:[
+        "Clean with a 1:20 tea tree oil to water solution after sweaty sessions",
+        "Air dry completely before rolling — moisture trapped inside causes odour and mould",
+        "Store rolled (not folded) to prevent permanent crease lines",
+        "Keep away from direct sunlight — UV degrades TPE over time"
+    ]
+  },
+  {
+    id:"shirt", name:"Dri-Fit Training T-Shirt", category:"Clothing",
+    img:"images/shirt.jpg", price:700, originalPrice:null,
+    goals:["general","strength","cardio"], badge:"new",
+    rating:4.4, reviews:980,
+    short:"Moisture-wicking polyester blend. Keeps you dry and comfortable through the most intense sessions.",
+    tags:["Moisture-Wicking","Breathable","Training"],
+    material:"88% Polyester, 12% Elastane", sizes:"XS, S, M, L, XL, XXL", colors:"Black, White, Navy, Grey, Red",
+    best:"Weight Training, HIIT, Cardio, Outdoor Sports", durability:"2-3 years with proper washing", level:"All Levels",
+    why:"Cotton retains sweat, becomes heavy, and chafes during intense workouts. A proper moisture-wicking shirt is not vanity — it directly affects performance and prevents skin irritation during long sessions.",
+    features:[
+        "Moisture-wicking technology pulls sweat away from skin to outer layer where it evaporates",
+        "4-way stretch elastane allows full range of motion — no restriction during overhead movements",
+        "Flatlock seams reduce chafing on shoulders and underarms during repetitive movements",
+        "Anti-odour treatment (silver ion) inhibits bacteria growth during long sessions"
+    ],
+    pros:[
+        "Stays lightweight throughout the workout — cotton can double in weight from sweat absorption",
+        "Quick-dry fabric — usable immediately after washing and air drying (1-2 hours)",
+        "Elastane content means one size fits a range of body types without bunching",
+        "UV protection rating (UPF 30) — suitable for outdoor training"
+    ],
+    cons:[
+        "Polyester retains odour over long term more than cotton — requires thorough washing after each use",
+        "Not suitable as a casual everyday shirt — not breathable enough for sedentary use",
+        "Pilling can occur over time, especially with rough gym surfaces"
+    ],
+    care:[
+        "Machine wash cold (30°C) — heat damages elastic fibres and moisture-wicking treatment",
+        "Never use fabric softener — clogs the moisture-wicking pores in the fabric",
+        "Air dry or tumble dry low — high heat melts polyester fibres permanently",
+        "Turn inside out before washing to protect the outer surface and reduce pilling"
+    ]
+  },
+  {
+    id:"shoes", name:"Cross-Training Gym Shoes", category:"Clothing",
+    img:"images/gymshoes.jpg", price:2500, originalPrice:3500,
+    goals:["strength","cardio","general"], badge:"popular",
+    rating:4.9, reviews:3120,
+    short:"Flat, stable sole for lifting. Breathable mesh upper with lateral support for multi-directional movements.",
+    tags:["Lifting","HIIT","Lateral Support"],
+    material:"Breathable Mesh Upper, Rubber Outsole, EVA Midsole", sizes:"UK 5-12 (Men), UK 3-9 (Women)", colors:"Black/White, Grey/Orange, Navy/Volt",
+    best:"Weight Training, HIIT, Cross-Training, Gym Cardio", durability:"1-2 years (300-500km equivalent)", level:"All Levels",
+    why:"Running shoes have a cushioned, unstable heel — this is dangerous under heavy squat or deadlift loads as it creates energy loss and ankle instability. A flat, stiff-soled cross-trainer is essential for anyone lifting over 60kg.",
+    features:[
+        "Flat 4mm heel-to-toe drop — maximises ground contact and stability under barbell loads",
+        "Lateral reinforcement straps prevent foot rolling during side-to-side movements",
+        "Wide toe box allows natural toe splay for balance during squats and deadlifts",
+        "Rope-climb wrap zone on medial side — grippy rubber extends up the shoe for rope climbing"
+    ],
+    pros:[
+        "Flat sole transfers force directly to the floor — no energy wasted compressing cushion during heavy lifts",
+        "Versatile enough for lifting, HIIT, light cardio, and sports — true cross-trainer",
+        "Mesh upper provides far better ventilation than leather or synthetic panels",
+        "More durable than running shoes for gym use — running shoes wear out in months on treadmills"
+    ],
+    cons:[
+        "Not suitable for long-distance running (5km+) — insufficient cushioning for repetitive impact",
+        "Flat sole means less comfort for prolonged standing compared to cushioned shoes",
+        "Wide toe box may feel loose initially — size down half a size if between sizes"
+    ],
+    care:[
+        "Remove insoles after use — allows both shoe and insole to dry separately, preventing bacteria",
+        "Clean mesh with a soft brush and mild soap — machine washing weakens adhesives",
+        "Stuff with newspaper when wet to maintain shape during drying",
+        "Rotate between two pairs if training daily — allows 24 hours for EVA foam to decompress"
+    ]
+  },
+  {
+    id:"gloves", name:"Gym Lifting Gloves", category:"Protection",
+    img:"images/dumbell.jpg", price:450, originalPrice:null,
+    goals:["strength","muscle","general"], badge:null,
+    rating:4.2, reviews:650,
+    short:"Half-finger leather-palm gloves with wrist wrap. Protects hands and improves grip on barbells.",
+    tags:["Grip","Protection","Wrist Support"],
+    material:"Leather palm, Neoprene back, Velcro wrist wrap", sizes:"S, M, L, XL", colors:"Black, Grey",
+    best:"Barbell Training, Dumbbell Work, Pull-Ups, Deadlifts", durability:"1-2 years", level:"Beginner to Intermediate",
+    why:"Calluses are unavoidable with serious barbell training, but tearing and blistering in the early stages reduces training frequency. Gloves bridge the gap while your hands toughen up. The wrist wrap provides meaningful support during pressing movements.",
+    features:[
+        "Reinforced leather palm distributes bar pressure across the full hand",
+        "Integrated wrist wrap provides 15-20% reduction in wrist joint stress during pressing",
+        "Open-finger design maintains fingertip sensitivity and grip feedback",
+        "Gel padding over metacarpal heads — the most pressure-prone area during pulling movements"
+    ],
+    pros:[
+        "Prevents blisters and torn calluses during the adaptation phase for beginners",
+        "Wrist wrap is surprisingly effective for overhead press and bench press stability",
+        "Improves grip on smooth bars (chrome barbells) in sweaty conditions",
+        "Extends the life of your hands for high-volume pulling sessions"
+    ],
+    cons:[
+        "Reduces proprioceptive grip feedback — many advanced lifters prefer chalk or bare hands",
+        "Gloves create a dependency — your grip strength develops more without them",
+        "Not suitable for deadlifts at serious weights — use chalk + straps instead",
+        "Can become sweaty and unhygienic quickly — require washing after every session"
+    ],
+    care:[
+        "Hand wash in cold water with mild soap after every 2-3 sessions",
+        "Air dry completely — heat from dryers damages leather and velcro adhesion",
+        "Open velcro before washing — prevents velcro from catching and damaging fabric",
+        "Apply leather conditioner to palm every few months to prevent cracking"
+    ]
+  },
+  {
+    id:"band", name:"Resistance Bands Set", category:"Equipment",
+    img:"images/yogamat.jpg", price:599, originalPrice:null,
+    goals:["general","yoga","cardio","strength"], badge:"essential",
+    rating:4.7, reviews:1540,
+    short:"Set of 5 latex resistance bands (5-40kg resistance). For warm-up, activation, rehab, and assisted exercises.",
+    tags:["Resistance","Warm-Up","Rehab","Portable"],
+    material:"100% Natural Latex", sizes:"5 bands: 5kg, 10kg, 15kg, 25kg, 40kg resistance", colors:"Yellow, Green, Red, Blue, Black",
+    best:"Warm-Up & Activation, Pull-Up Assistance, Rehab, Travel Workouts, Stretching", durability:"2-4 years", level:"All Levels",
+    why:"Resistance bands provide linear variable resistance — the band gets harder as it stretches, which matches strength curves better than free weights for some exercises. Essential for warm-up activation and unmatched for travel training.",
+    features:[
+        "Linear variable resistance — difficulty increases as the band stretches, matching natural strength curves",
+        "Can be combined (double up bands) for progressive resistance without buying more equipment",
+        "Loop design allows attachment to any anchor point — door frame, squat rack, pull-up bar",
+        "Latex provides better snap-back and durability than fabric or synthetic alternatives"
+    ],
+    pros:[
+        "Glute and hip activation bands are among the most evidence-backed warm-up tools before squats and deadlifts",
+        "Assisted pull-ups allow beginners to perform the movement pattern before they have the strength",
+        "Completely portable — entire set fits in a small bag for travel",
+        "Cost-effective full-body workout option — squats, rows, presses, pulls all achievable"
+    ],
+    cons:[
+        "Cannot provide the same progressive overload stimulus as barbells for advanced lifters",
+        "Latex bands snap without warning under excessive load — always inspect before use",
+        "Not suitable as the primary strength training tool for intermediate and advanced lifters"
+    ],
+    care:[
+        "Inspect for cracks, nicks, or discolouration before every session — snapped bands cause injury",
+        "Store in a cool, dry place away from direct sunlight — UV and ozone degrade latex rapidly",
+        "Avoid storing stretched — keep in natural resting position to prevent permanent deformation",
+        "Apply a small amount of talcum powder to prevent bands from sticking together in storage"
+    ]
+  },
+  {
+    id:"skipping", name:"Speed Jump Rope", category:"Cardio",
+    img:"images/cardio.jpg", price:350, originalPrice:null,
+    goals:["cardio","fat_loss","general"], badge:null,
+    rating:4.5, reviews:890,
+    short:"Adjustable steel cable rope with ball-bearing handles. Burns 10-16 kcal/minute — more efficient than jogging.",
+    tags:["Cardio","Fat Burn","Coordination","Portable"],
+    material:"PVC-coated steel cable, Aluminium handles, sealed ball bearings", sizes:"Adjustable 2.5m (fits heights 140-200cm)", colors:"Black/Red, Black/Blue",
+    best:"HIIT Cardio, Warm-Up, Fat Loss, Coordination Training, Boxing Prep", durability:"3-5 years", level:"Beginner to Advanced",
+    why:"Jump rope burns more calories per minute than running at 8km/h, requires zero space, costs under ₹500, and improves coordination, rhythm, and footwork simultaneously. It is the most cost-effective cardio tool in existence.",
+    features:[
+        "Sealed ball-bearing system in handles — allows rope to rotate freely without wrist rotation, reducing fatigue",
+        "Steel cable is 3× faster than PVC rope — enables double-unders and speed training",
+        "Adjustable length with screw-lock mechanism — set once, stays set",
+        "Ergonomic foam grip handles — prevents slipping and reduces hand fatigue during long sessions"
+    ],
+    pros:[
+        "10-16 kcal/minute — higher calorie burn than jogging (8-11 kcal/min) in a fraction of the space",
+        "Footwork, timing, rhythm, and coordination improvements transfer to all athletic activities",
+        "Fits in a pocket — no excuse to skip cardio while travelling",
+        "Zero impact on joints when compared to running (landing on toes vs heel striking)"
+    ],
+    cons:[
+        "Hard surface requirement — grass or uneven surfaces cause inconsistent rope bounce",
+        "Takes 1-2 weeks to develop consistent rhythm for beginners — frustrating initial period",
+        "High ankle and calf fatigue — build up duration gradually over 2-3 weeks"
+    ],
+    care:[
+        "Wipe cable with a dry cloth after use — sweat contains salt which corrodes steel over time",
+        "Store coiled loosely — tight coiling creates kinks that cause uneven rotation",
+        "Check cable attachment points monthly — fraying at the connection point is a safety risk",
+        "Replace cable if any kink or fray is visible — steel cable snap is dangerous"
+    ]
+  },
+  {
+    id:"foam", name:"High-Density Foam Roller", category:"Recovery",
+    img:"images/posture.jpg", price:650, originalPrice:null,
+    goals:["general","yoga","cardio","strength"], badge:"essential",
+    rating:4.6, reviews:1120,
+    short:"45cm high-density EVA foam roller for myofascial release. Reduces DOMS and improves flexibility.",
+    tags:["Recovery","Myofascial Release","Flexibility"],
+    material:"High-density EVA foam over hollow ABS core", sizes:"30cm, 45cm, 90cm", colors:"Black, Blue, Grid pattern",
+    best:"Post-Workout Recovery, Warm-Up Activation, Myofascial Release, Back Pain Relief", durability:"5-7 years", level:"All Levels",
+    why:"Foam rolling (self-myofascial release) reduces DOMS by 20-40%, improves short-term flexibility before sessions, and addresses trigger points that limit movement. It is the most practical recovery tool that does not require a physiotherapist.",
+    features:[
+        "High-density foam maintains shape under full body weight — cheap foam rollers collapse within months",
+        "Textured grid surface creates varied pressure points, targeting trigger points more effectively than smooth rollers",
+        "Hollow core allows some flex, preventing bone-on-roller discomfort on bony areas",
+        "36cm diameter provides stable rolling surface for thoracic spine and IT band"
+    ],
+    pros:[
+        "Reduces DOMS (delayed onset muscle soreness) by 20-40% — allows training more frequently",
+        "Improves acute flexibility before training without the strength loss of static stretching",
+        "Addresses thoracic (upper back) stiffness — the most common postural issue in desk workers",
+        "Replaces expensive sports massage for routine maintenance between sessions"
+    ],
+    cons:[
+        "Cannot replace deep tissue massage by a physiotherapist for serious injuries",
+        "Incorrect technique can bruise tissue — never roll directly over joints or the lower lumbar spine",
+        "High-density rollers are painful initially — this is normal and reduces as tissue quality improves"
+    ],
+    care:[
+        "Wipe with mild soap and water after use — sweat and skin oils degrade foam surface",
+        "Store horizontally — storing vertically creates flat spots over time",
+        "Do not use as a seat or step — concentrated point load cracks the core",
+        "Check for flat spots or cracks regularly — a deformed roller creates uneven pressure"
+    ]
+  },
+  {
+    id:"belt", name:"Leather Weightlifting Belt", category:"Protection",
+    img:"images/dumbell.jpg", price:1800, originalPrice:null,
+    goals:["strength","muscle"], badge:null,
+    rating:4.8, reviews:760,
+    short:"10cm wide genuine leather belt with single-prong buckle. Increases intra-abdominal pressure for heavy compound lifts.",
+    tags:["Powerlifting","Core Support","Safety"],
+    material:"4mm genuine leather, steel single-prong buckle", sizes:"S (68-78cm), M (80-90cm), L (92-102cm), XL (104-114cm)", colors:"Black, Brown",
+    best:"Squats, Deadlifts, Overhead Press above 80% 1RM. NOT for all exercises.", durability:"10-15 years", level:"Intermediate to Advanced",
+    why:"A weightlifting belt increases intra-abdominal pressure by 15-40%, reducing spinal compressive forces during maximal lifts. It is a performance and safety tool — not a crutch — when used correctly on sets above 80% 1RM.",
+    features:[
+        "Uniform 10cm width front and back — unlike tapered belts, provides equal support to entire lumbar region",
+        "Single-prong lever buckle allows rapid adjustment and release between sets",
+        "4mm thickness provides rigidity to brace against — thinner belts compress and lose support",
+        "Suede inner lining prevents slipping under load"
+    ],
+    pros:[
+        "15-40% increase in intra-abdominal pressure — directly reduces spinal compressive forces at maximal loads",
+        "Provides tactile feedback — you can feel when your brace is correct against the belt",
+        "Leather outlasts nylon belts by a decade — cost-per-use is much lower long-term",
+        "Required for competition powerlifting (IPF-approved specification)"
+    ],
+    cons:[
+        "Should NOT be used on every exercise — over-reliance prevents core strength development",
+        "Requires a 2-4 week break-in period — new leather belts cause bruising on the hip bones",
+        "Incorrect sizing is useless — measure waist at navel level, not trouser waist size",
+        "No benefit below ~80% 1RM — save it for the heavy work sets"
+    ],
+    care:[
+        "Apply leather conditioner (Leather Honey or similar) every 3-6 months to prevent cracking",
+        "Wipe sweat off after every session — salt from sweat dries and cracks leather",
+        "Store flat or hanging — never folded, which creates permanent crease weaknesses",
+        "Oil the buckle mechanism annually to prevent rust and ensure smooth operation"
+    ]
+  },
+  {
+    id:"wristwrap", name:"Wrist Wraps (Pair)", category:"Protection",
+    img:"images/bench.jpg", price:380, originalPrice:null,
+    goals:["strength","muscle"], badge:null,
+    rating:4.5, reviews:540,
+    short:"45cm cotton/elastic wrist wraps. Prevents wrist hyperextension during heavy pressing and reduces injury risk.",
+    tags:["Wrist Support","Pressing","Safety"],
+    material:"Cotton/Elastic blend, Velcro closure, thumb loop", sizes:"30cm (lighter support), 45cm (moderate), 60cm (maximum support)", colors:"Black, Grey, Red",
+    best:"Bench Press, Overhead Press, Push-Ups with wrist discomfort, Clean & Jerk", durability:"2-3 years", level:"Intermediate to Advanced",
+    why:"The wrist joint has minimal inherent stability for lateral forces. Under heavy barbell pressing loads, the wrist can hyperextend, causing acute injury or chronic tendinopathy. Wraps are preventive and allow training through minor wrist irritation.",
+    features:[
+        "Hook-and-loop velcro allows precise tension adjustment mid-workout",
+        "Thumb loop positions the wrap correctly and prevents slipping during the set",
+        "45cm length provides optimal coverage of wrist joint without restricting forearm rotation",
+        "Elastic content provides dynamic support — firm when bracing, releases naturally"
+    ],
+    pros:[
+        "Prevents wrist hyperextension under heavy barbell loads — the primary wrist injury mechanism in pressing",
+        "Allows continuation of training through minor wrist irritation without aggravating the injury",
+        "Very short learning curve — wrap and go in 30 seconds",
+        "More effective than gloves for wrist support as they're specifically designed for the purpose"
+    ],
+    cons:[
+        "Prolonged daily use can reduce proprioceptive wrist stability — use only on heavy sets",
+        "Incorrect wrapping (too tight) can restrict blood flow and cause numbness",
+        "Addresses symptoms not causes — if wrist pain is persistent, assess pressing technique and bar path"
+    ],
+    care:[
+        "Machine wash in a mesh laundry bag — velcro destroys other fabrics in the wash",
+        "Air dry only — heat degrades elastic fibres and reduces support",
+        "Re-wrap in a loose coil after each session — prevents permanent creasing",
+        "Replace when elastic loses springiness — worn wraps provide false security"
+    ]
+  }
+];
+
+// ══════════════════════════════════════════
+//  TABS
+// ══════════════════════════════════════════
+function switchTab(tab, btn) {
+    document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById('tab-' + tab).classList.add('active');
+    if (btn) btn.classList.add('active');
+    if (tab === 'guide') renderGuide();
+}
+
+// ══════════════════════════════════════════
+//  STORE
+// ══════════════════════════════════════════
+function renderStore() {
+    const cat    = document.getElementById("filterCat").value;
+    const goal   = document.getElementById("filterGoal").value;
+    const sort   = document.getElementById("sortBy").value;
+    const search = document.getElementById("searchAcc").value.toLowerCase();
+
+    let list = accessories.filter(a =>
+        (cat  === "all" || a.category === cat) &&
+        (goal === "all" || a.goals.includes(goal)) &&
+        (a.name.toLowerCase().includes(search) || a.category.toLowerCase().includes(search) || a.tags.some(t => t.toLowerCase().includes(search)))
+    );
+
+    if (sort === "low")    list.sort((a,b) => a.price - b.price);
+    if (sort === "high")   list.sort((a,b) => b.price - a.price);
+    if (sort === "rating") list.sort((a,b) => b.rating - a.rating);
+
+    document.getElementById("accGrid").innerHTML = list.map(a => `
+        <div class="acc-card">
+            <div class="acc-card-img-wrap">
+                <img src="${a.img}" alt="${a.name}" loading="lazy">
+                ${a.badge ? `<span class="acc-badge badge-${a.badge}">${a.badge}</span>` : ""}
+            </div>
+            <div class="acc-card-body">
+                <div class="acc-category">${a.category}</div>
+                <h3>${a.name}</h3>
+                <p class="acc-short">${a.short}</p>
+                <div class="acc-tags">${a.tags.map(t => `<span class="acc-tag">${t}</span>`).join("")}</div>
+                <div class="star-row">
+                    <span class="stars-display">${'★'.repeat(Math.floor(a.rating))}${'☆'.repeat(5-Math.floor(a.rating))}</span>
+                    <span class="rating-num">${a.rating} (${a.reviews.toLocaleString()})</span>
+                </div>
+                <div class="acc-price">
+                    ₹${a.price.toLocaleString()}
+                    ${a.originalPrice ? `<span class="original">₹${a.originalPrice.toLocaleString()}</span>` : ""}
+                </div>
+                <div class="card-btns">
+                    <button class="btn-primary" onclick="openOptModal('${a.id}')">Add 🛒</button>
+                    <button class="btn-icon"    onclick="addWishlist('${a.id}')" title="Wishlist">❤️</button>
+                    <button class="btn-icon"    onclick="openDetail('${a.id}')"  title="Details">🔍</button>
+                </div>
+            </div>
+        </div>`).join("");
+}
+
+// ══════════════════════════════════════════
+//  DETAIL MODAL
+// ══════════════════════════════════════════
+function openDetail(id) {
+    const a = accessories.find(x => x.id === id);
+    if (!a) return;
+
+    document.getElementById("dImg").src    = a.img;
+    document.getElementById("dTitle").innerText    = a.name;
+    document.getElementById("dCat").innerText      = a.category;
+    document.getElementById("dWhy").innerText      = a.why;
+    document.getElementById("dMaterial").innerText = a.material;
+    document.getElementById("dSizes").innerText    = a.sizes;
+    document.getElementById("dColors").innerText   = a.colors;
+    document.getElementById("dBest").innerText     = a.best;
+    document.getElementById("dDurability").innerText = a.durability;
+    document.getElementById("dLevel").innerText    = a.level;
+
+    document.getElementById("dTags").innerHTML = a.tags.map(t =>
+        `<span class="m-tag m-tag-use">${t}</span>`).join("") +
+        `<span class="m-tag m-tag-mat">${a.material.split(',')[0]}</span>`;
+
+    document.getElementById("dFeatures").innerHTML = a.features.map(f =>
+        `<div class="feature-item"><span class="feat-icon">⚡</span><span>${f}</span></div>`).join("");
+
+    document.getElementById("dPros").innerHTML = a.pros.map(p =>
+        `<div class="pro-item"><span class="pro-icon">✓</span><span>${p}</span></div>`).join("");
+
+    document.getElementById("dCons").innerHTML = a.cons.map(c =>
+        `<div class="con-item"><span class="con-icon">✗</span><span>${c}</span></div>`).join("");
+
+    document.getElementById("dCare").innerHTML = a.care.map(c =>
+        `<div class="care-item"><span class="care-icon">🧹</span><span>${c}</span></div>`).join("");
+
+    document.getElementById("detailModal").classList.add("open");
+    document.body.style.overflow = "hidden";
+}
+
+function closeDetailModal() {
+    document.getElementById("detailModal").classList.remove("open");
+    document.body.style.overflow = "";
+}
+function closeDModalBg(e) { if (e.target === document.getElementById("detailModal")) closeDetailModal(); }
+
+// ══════════════════════════════════════════
+//  CART OPTION MODAL
+// ══════════════════════════════════════════
+let selectedAcc = null;
+
+function openOptModal(id) {
+    selectedAcc = accessories.find(x => x.id === id);
+    if (!selectedAcc) return;
+
+    document.getElementById("optTitle").innerText = selectedAcc.name;
+    document.getElementById("optQty").value = 1;
+
+    // Colors
+    const colorSel = document.getElementById("optColor");
+    colorSel.innerHTML = selectedAcc.colors.split(",").map(c => `<option>${c.trim()}</option>`).join("");
+
+    // Sizes
+    const sizeSel = document.getElementById("optSize");
+    // Extract sizes — take first variant group only for clothing; for equipment use weight/size
+    const rawSizes = selectedAcc.sizes.split(",").slice(0,6);
+    sizeSel.innerHTML = rawSizes.map(s => `<option>${s.trim()}</option>`).join("");
+
+    document.getElementById("optModal").classList.add("open");
+    document.body.style.overflow = "hidden";
+}
+
+function confirmCart() {
+    if (!selectedAcc) return;
+    const cart  = JSON.parse(localStorage.getItem("cart")) || [];
+    const qty   = parseInt(document.getElementById("optQty").value) || 1;
+    const color = document.getElementById("optColor").value;
+    const size  = document.getElementById("optSize").value;
+
+    const existing = cart.find(i => i.name === selectedAcc.name && i.color === color && i.size === size);
+    if (existing) {
+        existing.qty += qty;
+    } else {
+        cart.push({ name:selectedAcc.name, price:selectedAcc.price, img:selectedAcc.img, qty, color, size });
+    }
+    localStorage.setItem("cart", JSON.stringify(cart));
+    updateCounts();
+    closeOptModal();
+    alert(`✅ ${selectedAcc.name} added to cart!`);
+}
+
+function closeOptModal() { document.getElementById("optModal").classList.remove("open"); document.body.style.overflow = ""; }
+function closeOptBg(e)   { if (e.target === document.getElementById("optModal")) closeOptModal(); }
+
+// ══════════════════════════════════════════
+//  WISHLIST
+// ══════════════════════════════════════════
+function addWishlist(id) {
+    const a    = accessories.find(x => x.id === id);
+    if (!a) return;
+    const wish = JSON.parse(localStorage.getItem("wishlist")) || [];
+    if (!wish.find(i => i.name === a.name)) {
+        wish.push({ name:a.name, price:a.price, img:a.img });
+        localStorage.setItem("wishlist", JSON.stringify(wish));
+        alert(`❤️ ${a.name} added to wishlist!`);
+    } else {
+        alert("Already in your wishlist ❤️");
+    }
+    updateCounts();
+}
+
+function updateCounts() {
+    const cart = JSON.parse(localStorage.getItem("cart")) || [];
+    const wish = JSON.parse(localStorage.getItem("wishlist")) || [];
+    document.getElementById("cartCount").innerText = cart.length;
+    document.getElementById("wishCount").innerText = wish.length;
+}
+
+// ══════════════════════════════════════════
+//  EQUIPMENT FINDER
+// ══════════════════════════════════════════
+const recommendations = {
+    muscle:   {
+        beginner:     [{id:"dumbbell",p:"must"},{id:"band",p:"must"},{id:"gloves",p:"good"},{id:"yogamat",p:"good"}],
+        intermediate: [{id:"dumbbell",p:"must"},{id:"belt",p:"good"},{id:"wristwrap",p:"good"},{id:"gloves",p:"optional"}],
+        advanced:     [{id:"dumbbell",p:"must"},{id:"belt",p:"must"},{id:"wristwrap",p:"must"},{id:"foam",p:"good"}]
+    },
+    fat_loss: {
+        beginner:     [{id:"skipping",p:"must"},{id:"band",p:"must"},{id:"yogamat",p:"good"},{id:"shoes",p:"good"}],
+        intermediate: [{id:"skipping",p:"must"},{id:"shoes",p:"must"},{id:"band",p:"good"},{id:"foam",p:"good"}],
+        advanced:     [{id:"skipping",p:"must"},{id:"shoes",p:"must"},{id:"foam",p:"good"},{id:"band",p:"good"}]
+    },
+    strength: {
+        beginner:     [{id:"dumbbell",p:"must"},{id:"shoes",p:"must"},{id:"gloves",p:"good"},{id:"band",p:"good"}],
+        intermediate: [{id:"dumbbell",p:"must"},{id:"belt",p:"must"},{id:"shoes",p:"must"},{id:"wristwrap",p:"good"}],
+        advanced:     [{id:"belt",p:"must"},{id:"wristwrap",p:"must"},{id:"shoes",p:"must"},{id:"foam",p:"good"}]
+    },
+    cardio:   {
+        beginner:     [{id:"skipping",p:"must"},{id:"shoes",p:"must"},{id:"yogamat",p:"good"}],
+        intermediate: [{id:"skipping",p:"must"},{id:"shoes",p:"must"},{id:"band",p:"good"},{id:"foam",p:"good"}],
+        advanced:     [{id:"skipping",p:"must"},{id:"shoes",p:"must"},{id:"foam",p:"must"},{id:"band",p:"optional"}]
+    },
+    yoga:     {
+        beginner:     [{id:"yogamat",p:"must"},{id:"band",p:"good"}],
+        intermediate: [{id:"yogamat",p:"must"},{id:"band",p:"good"},{id:"foam",p:"good"}],
+        advanced:     [{id:"yogamat",p:"must"},{id:"foam",p:"must"},{id:"band",p:"good"}]
+    },
+    general:  {
+        beginner:     [{id:"dumbbell",p:"must"},{id:"yogamat",p:"must"},{id:"band",p:"good"},{id:"skipping",p:"good"}],
+        intermediate: [{id:"dumbbell",p:"must"},{id:"shoes",p:"must"},{id:"band",p:"good"},{id:"foam",p:"good"}],
+        advanced:     [{id:"dumbbell",p:"must"},{id:"shoes",p:"must"},{id:"belt",p:"good"},{id:"foam",p:"good"},{id:"skipping",p:"optional"}]
+    }
+};
+
+function runFinder() {
+    const goal   = document.getElementById("fGoal").value;
+    const level  = document.getElementById("fLevel").value;
+    const budget = +document.getElementById("fBudget").value;
+
+    let recs = recommendations[goal]?.[level] || [];
+
+    // Filter by budget
+    let total = 0;
+    const result = [];
+    recs.filter(r => r.p === "must").forEach(r => {
+        const a = accessories.find(x => x.id === r.id);
+        if (a && total + a.price <= budget) { total += a.price; result.push(r); }
+    });
+    recs.filter(r => r.p !== "must").forEach(r => {
+        const a = accessories.find(x => x.id === r.id);
+        if (a && total + a.price <= budget) { total += a.price; result.push(r); }
+    });
+
+    const goalLabels = {muscle:"Muscle Gain",fat_loss:"Fat Loss",strength:"Strength",cardio:"Cardio",yoga:"Yoga",general:"General Fitness"};
+    document.getElementById("recHeading").innerText =
+        `Recommended gear for ${goalLabels[goal]} · ${level.charAt(0).toUpperCase()+level.slice(1)} · Est. ₹${total.toLocaleString()} total`;
+
+    document.getElementById("recGrid").innerHTML = result.map(r => {
+        const a = accessories.find(x => x.id === r.id);
+        const pClass = r.p === "must" ? "p-must" : r.p === "good" ? "p-good" : "p-optional";
+        const pLabel = r.p === "must" ? "Essential" : r.p === "good" ? "Recommended" : "Optional";
+        return `<div class="rec-card" onclick="openDetail('${a.id}')">
+            <span class="priority-badge ${pClass}">${pLabel}</span>
+            <h4>${a.name}</h4>
+            <p>${a.short}</p>
+            <p style="margin-top:8px;color:#f39c12;font-weight:600;">₹${a.price.toLocaleString()}</p>
+        </div>`;
+    }).join("");
+
+    document.getElementById("recResults").style.display = "block";
+    document.getElementById("recResults").scrollIntoView({ behavior:"smooth" });
+}
+
+// ══════════════════════════════════════════
+//  BUYING GUIDE
+// ══════════════════════════════════════════
+const guideContent = [
+    {
+        title:"🏆 Equipment Priority — What to Buy First",
+        desc:"Build your kit in this order for maximum return on investment.",
+        items:[
+            "Priority 1 — Shoes: Training with running shoes under a barbell is dangerous. Flat-soled cross-trainers are non-negotiable for lifting.",
+            "Priority 2 — Dumbbells: The most versatile piece of equipment. A pair of 10kg + 20kg dumbbells covers 80% of training needs.",
+            "Priority 3 — Resistance Bands: Cheap, portable, and essential for warm-up activation and assisted exercises.",
+            "Priority 4 — Foam Roller: Recovery is half the training. Daily foam rolling reduces DOMS by up to 40%.",
+            "Priority 5 — Weightlifting Belt: Only necessary above 80% 1RM on squats and deadlifts. Buy quality leather, once."
+        ]
+    },
+    {
+        title:"👟 How to Choose the Right Gym Shoes",
+        desc:"Shoe selection is the most important equipment decision for safety and performance.",
+        items:[
+            "Lifting (squats, deadlifts): flat sole with 0-4mm heel-to-toe drop. Running shoes are dangerous — the cushioned heel compresses under load.",
+            "Olympic lifting: elevated heel (12-20mm) assists ankle mobility in the bottom of a squat. Chuck Taylors work as a cheap alternative.",
+            "HIIT / Cross-training: lateral reinforcement and flexibility are priority over cushioning.",
+            "Running: needs proper cushioning and heel support — the opposite of lifting shoes. Never run in lifting shoes.",
+            "Measure your feet in the afternoon (feet swell during the day) and in the socks you train in."
+        ]
+    },
+    {
+        title:"🏋️ Home Gym Setup — ₹5,000 Budget",
+        desc:"The minimum viable home gym that covers full-body training.",
+        items:[
+            "₹350 — Speed Jump Rope: best calorie/₹ tool. Use for warm-up and cardio.",
+            "₹599 — Resistance Bands Set: glute activation, assisted pull-ups, upper body work.",
+            "₹650 — Foam Roller: daily recovery tool, more important than most equipment.",
+            "₹800 — Yoga Mat: essential for all floor work.",
+            "₹1,500 — Pair of 10kg Dumbbells: foundational strength tool.",
+            "Total: ₹3,899. Add ₹1,100 for a 5kg + 2.5kg dumbbell pair for variety."
+        ]
+    },
+    {
+        title:"🛡️ Protective Gear — When You Actually Need It",
+        desc:"Most gym accessories are optional. These are the situations where protection matters.",
+        items:[
+            "Weightlifting Belt: use ONLY on sets above 80% 1RM for squat and deadlift. Not for curls, rows, or light work.",
+            "Wrist Wraps: use if you experience wrist pain during pressing. Also useful for heavy overhead press.",
+            "Lifting Straps: use for deadlifts and rows when grip fails before the target muscles. NOT for curls.",
+            "Gym Gloves: useful for beginners to prevent blisters. Advanced lifters prefer chalk — better grip with less feedback loss.",
+            "Knee Sleeves: 7mm neoprene sleeves provide warmth and proprioceptive feedback on heavy squats. Not a substitute for technique."
+        ]
+    },
+    {
+        title:"🧹 Equipment Care — Make It Last",
+        desc:"Proper maintenance extends equipment life by years and prevents injury from failure.",
+        items:[
+            "Wipe all equipment after every session — sweat corrodes metal and degrades rubber and foam.",
+            "Resistance bands: inspect before every session. Snap from a band under tension causes injury.",
+            "Leather belts: condition every 3-6 months. Dry leather cracks and fails suddenly under load.",
+            "Shoes: rotate between two pairs if training daily. 24 hours lets EVA foam fully decompress.",
+            "Foam roller: check for flat spots — an uneven roller creates pressure imbalances during rolling."
+        ]
+    },
+    {
+        title:"❌ Accessories That Are Mostly Hype",
+        desc:"Save your money — the evidence for these is weak or they address symptoms not causes.",
+        items:[
+            "Sauna suits: cause dangerous dehydration. Any weight lost is water, returned the moment you drink.",
+            "Waist trainers: provide no fat loss, no core strengthening, and compress internal organs under load.",
+            "Vibrating foam rollers: marginal improvement over standard foam rollers at 5× the cost.",
+            "Compression shorts (for hypertrophy): no evidence of muscle gain benefit. Fine for comfort.",
+            "Most 'sweat-activating' creams: diuretics at best, irritants at worst. No evidence of localised fat loss."
+        ]
+    }
+];
+
+function renderGuide() {
+    document.getElementById("guideGrid").innerHTML = guideContent.map(g => `
+        <div class="guide-card">
+            <h3>${g.title}</h3>
+            <p>${g.desc}</p>
+            <ul class="guide-list">
+                ${g.items.map(i => `<li>${i}</li>`).join("")}
+            </ul>
+        </div>`).join("");
+}
+
+// ══════════════════════════════════════════
+//  INIT
+// ══════════════════════════════════════════
+updateCounts();
+renderStore();
+</script>
+
+</body>
+</html>

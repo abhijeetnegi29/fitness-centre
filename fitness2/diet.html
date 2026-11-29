@@ -1,0 +1,772 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Diet Plan Maker</title>
+<link rel="stylesheet" href="style.css">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(rgba(0,0,0,0.78), rgba(0,0,0,0.88)), url("images/diet.jpg");
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    color: white;
+    min-height: 100vh;
+}
+
+/* ── PAGE HEADER ── */
+.page-header {
+    text-align: center;
+    padding: 40px 20px 10px;
+}
+
+.page-header h1 {
+    font-size: 36px;
+    font-weight: 700;
+    color: #f39c12;
+}
+
+.page-header p {
+    color: rgba(255,255,255,0.65);
+    font-size: 15px;
+    margin-top: 6px;
+}
+
+/* ── FORM CARD ── */
+.form-card {
+    max-width: 820px;
+    margin: 30px auto;
+    background: rgba(255,255,255,0.05);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 16px;
+    padding: 35px 40px;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 16px;
+    margin-bottom: 20px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.form-group label {
+    font-size: 13px;
+    color: rgba(255,255,255,0.7);
+    font-weight: 500;
+}
+
+.form-group input,
+.form-group select {
+    padding: 11px 14px;
+    border-radius: 8px;
+    border: 1px solid rgba(255,255,255,0.2);
+    background: rgba(255,255,255,0.08);
+    color: white;
+    font-family: 'Poppins', sans-serif;
+    font-size: 14px;
+    outline: none;
+    transition: border 0.3s;
+    width: 100%;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    border-color: #f39c12;
+}
+
+.form-group select option {
+    background: #1a1a1a;
+    color: white;
+}
+
+.generate-btn {
+    display: block;
+    width: 100%;
+    padding: 14px;
+    background: #f39c12;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: 600;
+    font-family: 'Poppins', sans-serif;
+    cursor: pointer;
+    transition: background 0.3s, transform 0.2s;
+    margin-top: 5px;
+}
+
+.generate-btn:hover {
+    background: #e67e22;
+    transform: scale(1.02);
+}
+
+/* ── RESULTS ── */
+#results { display: none; max-width: 900px; margin: 0 auto 60px; padding: 0 20px; }
+
+/* Stats row */
+.stats-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 14px;
+    margin-bottom: 24px;
+}
+
+.stat-box {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 12px;
+    padding: 18px 14px;
+    text-align: center;
+}
+
+.stat-box .stat-value {
+    font-size: 26px;
+    font-weight: 700;
+    color: #f39c12;
+}
+
+.stat-box .stat-label {
+    font-size: 12px;
+    color: rgba(255,255,255,0.6);
+    margin-top: 4px;
+}
+
+/* Macro bars */
+.macro-section {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 12px;
+    padding: 24px 28px;
+    margin-bottom: 24px;
+}
+
+.macro-section h3 {
+    color: #f39c12;
+    margin-bottom: 18px;
+    font-size: 17px;
+}
+
+.macro-row {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 14px;
+}
+
+.macro-label {
+    width: 110px;
+    font-size: 13px;
+    color: rgba(255,255,255,0.8);
+    flex-shrink: 0;
+}
+
+.macro-bar-bg {
+    flex: 1;
+    height: 10px;
+    background: rgba(255,255,255,0.1);
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.macro-bar {
+    height: 100%;
+    border-radius: 10px;
+    transition: width 1s ease;
+}
+
+.bar-protein { background: #e74c3c; }
+.bar-carbs   { background: #3498db; }
+.bar-fat     { background: #f39c12; }
+
+.macro-val {
+    width: 80px;
+    text-align: right;
+    font-size: 13px;
+    color: white;
+}
+
+/* Meal plan */
+.meals-section {
+    margin-bottom: 24px;
+}
+
+.meals-section h3 {
+    color: #f39c12;
+    font-size: 17px;
+    margin-bottom: 16px;
+}
+
+.meal-card {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-left: 4px solid #f39c12;
+    border-radius: 10px;
+    padding: 16px 20px;
+    margin-bottom: 12px;
+}
+
+.meal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.meal-name {
+    font-weight: 600;
+    font-size: 15px;
+    color: #f39c12;
+}
+
+.meal-cal {
+    font-size: 13px;
+    color: rgba(255,255,255,0.6);
+    background: rgba(243,156,18,0.15);
+    padding: 3px 10px;
+    border-radius: 20px;
+}
+
+.meal-items {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.food-item {
+    background: rgba(255,255,255,0.08);
+    border-radius: 20px;
+    padding: 5px 12px;
+    font-size: 13px;
+    color: rgba(255,255,255,0.85);
+}
+
+/* Tips */
+.tips-section {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 12px;
+    padding: 22px 28px;
+    margin-bottom: 24px;
+}
+
+.tips-section h3 {
+    color: #f39c12;
+    font-size: 17px;
+    margin-bottom: 14px;
+}
+
+.tip-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 10px;
+    font-size: 14px;
+    color: rgba(255,255,255,0.8);
+    line-height: 1.5;
+}
+
+.tip-icon { font-size: 16px; flex-shrink: 0; margin-top: 1px; }
+
+/* BMI badge */
+.bmi-badge {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 600;
+    margin-top: 4px;
+}
+
+.bmi-under   { background: #3498db33; color: #3498db; }
+.bmi-normal  { background: #2ecc7133; color: #2ecc71; }
+.bmi-over    { background: #f39c1233; color: #f39c12; }
+.bmi-obese   { background: #e74c3c33; color: #e74c3c; }
+
+/* Print btn */
+.print-btn {
+    display: block;
+    width: 200px;
+    margin: 0 auto 20px;
+    padding: 11px;
+    background: transparent;
+    border: 2px solid #f39c12;
+    color: #f39c12;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    font-family: 'Poppins', sans-serif;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.print-btn:hover {
+    background: #f39c12;
+    color: white;
+}
+
+@media (max-width: 600px) {
+    .form-card { padding: 24px 18px; }
+    .page-header h1 { font-size: 26px; }
+    .stat-box .stat-value { font-size: 20px; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav>
+    <h2 class="logo">FITNESS</h2>
+    <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="diet.html">Diet</a></li>
+        <li><a href="exercise.html">Exercise</a></li>
+        <li><a href="supplements.html">Supplements</a></li>
+        <li><a href="accessories.html">Accessories</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="login.html">Login</a></li>
+        <li><a href="signup.html">Signup</a></li>
+    </ul>
+</nav>
+
+<!-- HEADER -->
+<div class="page-header">
+    <h1>🥗 Advanced Diet Plan Maker</h1>
+    <p>Personalised calorie & macro targets with a full 5-meal daily plan</p>
+</div>
+
+<!-- FORM -->
+<div class="form-card">
+    <form id="dietForm">
+        <div class="form-grid">
+
+            <div class="form-group">
+                <label>Gender</label>
+                <select id="gender" required>
+                    <option value="">Select</option>
+                    <option value="male">Male</option>
+                    <option value="female">Female</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Age (years)</label>
+                <input type="number" id="age" placeholder="e.g. 25" min="10" max="100" required>
+            </div>
+
+            <div class="form-group">
+                <label>Height (cm)</label>
+                <input type="number" id="height" placeholder="e.g. 175" min="100" max="250" required>
+            </div>
+
+            <div class="form-group">
+                <label>Weight (kg)</label>
+                <input type="number" id="weight" placeholder="e.g. 70" min="30" max="300" required>
+            </div>
+
+            <div class="form-group">
+                <label>Activity Level</label>
+                <select id="activity" required>
+                    <option value="">Select</option>
+                    <option value="1.2">Sedentary (desk job, no exercise)</option>
+                    <option value="1.375">Lightly Active (1–3 days/week)</option>
+                    <option value="1.55">Moderately Active (3–5 days/week)</option>
+                    <option value="1.725">Very Active (6–7 days/week)</option>
+                    <option value="1.9">Athlete (2× training/day)</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Goal</label>
+                <select id="goal" required>
+                    <option value="">Select</option>
+                    <option value="loss">Weight Loss</option>
+                    <option value="maintain">Maintain Weight</option>
+                    <option value="gain">Muscle Gain</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Diet Type</label>
+                <select id="dietType" required>
+                    <option value="">Select</option>
+                    <option value="veg">Vegetarian</option>
+                    <option value="nonveg">Non-Vegetarian</option>
+                    <option value="vegan">Vegan</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Meals Per Day</label>
+                <select id="mealsPerDay">
+                    <option value="3">3 Meals</option>
+                    <option value="4">4 Meals</option>
+                    <option value="5" selected>5 Meals</option>
+                </select>
+            </div>
+
+        </div>
+
+        <button type="submit" class="generate-btn">🔥 Generate My Diet Plan</button>
+    </form>
+</div>
+
+<!-- RESULTS -->
+<div id="results">
+
+    <!-- Stats -->
+    <div class="stats-row">
+        <div class="stat-box">
+            <div class="stat-value" id="statBMR"></div>
+            <div class="stat-label">BMR (kcal/day)</div>
+        </div>
+        <div class="stat-box">
+            <div class="stat-value" id="statTDEE"></div>
+            <div class="stat-label">TDEE (kcal/day)</div>
+        </div>
+        <div class="stat-box">
+            <div class="stat-value" id="statTarget"></div>
+            <div class="stat-label">Daily Target (kcal)</div>
+        </div>
+        <div class="stat-box">
+            <div class="stat-value" id="statBMI"></div>
+            <div class="stat-label">BMI</div>
+            <div id="bmiLabel"></div>
+        </div>
+        <div class="stat-box">
+            <div class="stat-value" id="statWater"></div>
+            <div class="stat-label">Water (litres/day)</div>
+        </div>
+        <div class="stat-box">
+            <div class="stat-value" id="statIdeal"></div>
+            <div class="stat-label">Ideal Weight (kg)</div>
+        </div>
+    </div>
+
+    <!-- Macros -->
+    <div class="macro-section">
+        <h3>📊 Daily Macro Targets</h3>
+        <div class="macro-row">
+            <div class="macro-label">🥩 Protein</div>
+            <div class="macro-bar-bg"><div class="macro-bar bar-protein" id="barProtein"></div></div>
+            <div class="macro-val" id="valProtein"></div>
+        </div>
+        <div class="macro-row">
+            <div class="macro-label">🍚 Carbohydrates</div>
+            <div class="macro-bar-bg"><div class="macro-bar bar-carbs" id="barCarbs"></div></div>
+            <div class="macro-val" id="valCarbs"></div>
+        </div>
+        <div class="macro-row">
+            <div class="macro-label">🥑 Healthy Fats</div>
+            <div class="macro-bar-bg"><div class="macro-bar bar-fat" id="barFat"></div></div>
+            <div class="macro-val" id="valFat"></div>
+        </div>
+    </div>
+
+    <!-- Meals -->
+    <div class="meals-section">
+        <h3>🍽️ Your Daily Meal Plan</h3>
+        <div id="mealPlan"></div>
+    </div>
+
+    <!-- Tips -->
+    <div class="tips-section">
+        <h3>💡 Personalised Tips</h3>
+        <div id="tipsList"></div>
+    </div>
+
+    <button class="print-btn" onclick="window.print()">🖨️ Print / Save PDF</button>
+
+</div>
+
+<script>
+
+document.getElementById("dietForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    const gender      = document.getElementById("gender").value;
+    const age         = +document.getElementById("age").value;
+    const height      = +document.getElementById("height").value;
+    const weight      = +document.getElementById("weight").value;
+    const activity    = +document.getElementById("activity").value;
+    const goal        = document.getElementById("goal").value;
+    const dietType    = document.getElementById("dietType").value;
+    const mealsPerDay = +document.getElementById("mealsPerDay").value;
+
+    // ── Mifflin-St Jeor BMR ──
+    const bmr = gender === "male"
+        ? (10 * weight) + (6.25 * height) - (5 * age) + 5
+        : (10 * weight) + (6.25 * height) - (5 * age) - 161;
+
+    const tdee = Math.round(bmr * activity);
+
+    // ── Calorie target by goal ──
+    let targetCal;
+    if      (goal === "loss")     targetCal = tdee - 500;   // -500 kcal deficit → ~0.5kg/week loss
+    else if (goal === "gain")     targetCal = tdee + 300;   // +300 kcal surplus → lean bulk
+    else                          targetCal = tdee;          // maintain
+
+    targetCal = Math.max(1200, targetCal); // safety floor
+
+    // ── Macros ──
+    // Protein: 2.0g/kg for gain, 1.8g/kg for loss, 1.6g/kg maintain
+    const proteinPerKg = goal === "gain" ? 2.0 : goal === "loss" ? 1.8 : 1.6;
+    const proteinG  = Math.round(weight * proteinPerKg);
+    const proteinCal = proteinG * 4;
+
+    // Fat: 25% of total calories
+    const fatCal = Math.round(targetCal * 0.25);
+    const fatG   = Math.round(fatCal / 9);
+
+    // Carbs: remaining calories
+    const carbCal = targetCal - proteinCal - fatCal;
+    const carbG   = Math.round(carbCal / 4);
+
+    // ── BMI ──
+    const heightM = height / 100;
+    const bmi = (weight / (heightM * heightM)).toFixed(1);
+    let bmiCategory, bmiClass;
+    if      (bmi < 18.5) { bmiCategory = "Underweight"; bmiClass = "bmi-under"; }
+    else if (bmi < 25)   { bmiCategory = "Normal";       bmiClass = "bmi-normal"; }
+    else if (bmi < 30)   { bmiCategory = "Overweight";   bmiClass = "bmi-over"; }
+    else                 { bmiCategory = "Obese";         bmiClass = "bmi-obese"; }
+
+    // ── Ideal weight (Devine formula) ──
+    const idealWeight = gender === "male"
+        ? (50 + 2.3 * ((height - 152.4) / 2.54)).toFixed(1)
+        : (45.5 + 2.3 * ((height - 152.4) / 2.54)).toFixed(1);
+
+    // ── Water intake: 35ml per kg ──
+    const waterL = (weight * 35 / 1000).toFixed(1);
+
+    // ── Populate stats ──
+    document.getElementById("statBMR").innerText    = Math.round(bmr);
+    document.getElementById("statTDEE").innerText   = tdee;
+    document.getElementById("statTarget").innerText = targetCal;
+    document.getElementById("statBMI").innerText    = bmi;
+    document.getElementById("bmiLabel").innerHTML   = `<span class="bmi-badge ${bmiClass}">${bmiCategory}</span>`;
+    document.getElementById("statWater").innerText  = waterL;
+    document.getElementById("statIdeal").innerText  = idealWeight;
+
+    // ── Macro bars (% of total calories) ──
+    document.getElementById("barProtein").style.width = Math.round((proteinCal / targetCal) * 100) + "%";
+    document.getElementById("barCarbs").style.width   = Math.round((carbCal   / targetCal) * 100) + "%";
+    document.getElementById("barFat").style.width     = Math.round((fatCal    / targetCal) * 100) + "%";
+    document.getElementById("valProtein").innerText   = `${proteinG}g  (${Math.round(proteinCal / targetCal * 100)}%)`;
+    document.getElementById("valCarbs").innerText     = `${carbG}g  (${Math.round(carbCal   / targetCal * 100)}%)`;
+    document.getElementById("valFat").innerText       = `${fatG}g  (${Math.round(fatCal    / targetCal * 100)}%)`;
+
+    // ── Meal plan ──
+    document.getElementById("mealPlan").innerHTML = buildMealPlan(dietType, goal, targetCal, mealsPerDay);
+
+    // ── Tips ──
+    document.getElementById("tipsList").innerHTML = buildTips(goal, bmi, dietType, waterL);
+
+    // Show results
+    document.getElementById("results").style.display = "block";
+    document.getElementById("results").scrollIntoView({ behavior: "smooth" });
+});
+
+// ─────────────────────────────────────────────
+//  MEAL PLANS  (5-meal templates, scaled to cal)
+// ─────────────────────────────────────────────
+function buildMealPlan(type, goal, totalCal, numMeals) {
+
+    // Distribution by meal slot (must sum to 1.0)
+    const dist5 = [0.20, 0.10, 0.30, 0.10, 0.30]; // B, MS, L, ES, D
+    const dist4 = [0.25, 0.10, 0.35, 0.30];
+    const dist3 = [0.30, 0.40, 0.30];
+    const dist  = numMeals === 5 ? dist5 : numMeals === 4 ? dist4 : dist3;
+
+    const mealNames5 = ["🌅 Breakfast", "🍏 Mid-Morning Snack", "☀️ Lunch", "🍊 Evening Snack", "🌙 Dinner"];
+    const mealNames4 = ["🌅 Breakfast", "🍏 Mid-Morning Snack", "☀️ Lunch", "🌙 Dinner"];
+    const mealNames3 = ["🌅 Breakfast", "☀️ Lunch", "🌙 Dinner"];
+    const mealNames  = numMeals === 5 ? mealNames5 : numMeals === 4 ? mealNames4 : mealNames3;
+
+    // Food options per slot [type][goal]
+    const foods = {
+
+        "🌅 Breakfast": {
+            veg: {
+                loss:     ["Oats porridge 60g", "Banana ½", "Low-fat milk 200ml", "Green tea"],
+                maintain: ["Whole wheat toast 2 slices", "Peanut butter 1 tbsp", "Boiled egg 2", "Orange juice 150ml"],
+                gain:     ["Oats 80g", "Full-fat milk 300ml", "Banana 1", "Honey 1 tsp", "Mixed nuts 20g"]
+            },
+            nonveg: {
+                loss:     ["Boiled eggs 3", "Whole wheat toast 1 slice", "Black coffee", "Apple 1"],
+                maintain: ["Omelette 3 eggs", "Whole wheat toast 2 slices", "Orange juice 150ml"],
+                gain:     ["Omelette 4 eggs", "Whole wheat toast 2 slices", "Full-fat milk 250ml", "Banana 1"]
+            },
+            vegan: {
+                loss:     ["Oats 60g with almond milk", "Chia seeds 1 tbsp", "Mixed berries 80g", "Green tea"],
+                maintain: ["Tofu scramble 150g", "Whole wheat toast 2 slices", "Avocado ¼", "Fruit juice 150ml"],
+                gain:     ["Oats 80g with soy milk", "Peanut butter 2 tbsp", "Banana 1", "Flaxseeds 1 tbsp"]
+            }
+        },
+
+        "🍏 Mid-Morning Snack": {
+            veg: {
+                loss:     ["Greek yoghurt 100g", "Apple 1"],
+                maintain: ["Paneer 50g", "Fruits 1 serving"],
+                gain:     ["Paneer 100g", "Nuts 30g", "Banana 1"]
+            },
+            nonveg: {
+                loss:     ["Greek yoghurt 150g", "Boiled egg 1"],
+                maintain: ["Chicken strips 80g", "Fruits 1 serving"],
+                gain:     ["Boiled eggs 2", "Nuts 30g", "Banana 1"]
+            },
+            vegan: {
+                loss:     ["Fruit salad 150g", "Pumpkin seeds 15g"],
+                maintain: ["Hummus 60g", "Veggie sticks"],
+                gain:     ["Nuts & seeds mix 40g", "Banana 1", "Soy milk 200ml"]
+            }
+        },
+
+        "☀️ Lunch": {
+            veg: {
+                loss:     ["Brown rice 150g (cooked)", "Moong dal 1 cup", "Mixed veg sabzi 1 cup", "Salad 1 bowl", "Buttermilk 200ml"],
+                maintain: ["Brown rice 200g", "Rajma 1 cup", "Paneer 80g", "Salad 1 bowl", "Curd 100g"],
+                gain:     ["Brown rice 250g", "Dal makhani 1 cup", "Paneer 150g", "Roti 2", "Curd 150g", "Salad 1 bowl"]
+            },
+            nonveg: {
+                loss:     ["Brown rice 150g", "Grilled chicken 150g", "Mixed veg 1 cup", "Salad 1 bowl"],
+                maintain: ["Brown rice 200g", "Chicken curry 150g", "Dal 1 cup", "Salad 1 bowl", "Curd 100g"],
+                gain:     ["Brown rice 250g", "Chicken breast 200g", "Dal 1 cup", "Roti 2", "Curd 150g", "Salad 1 bowl"]
+            },
+            vegan: {
+                loss:     ["Brown rice 150g", "Chickpea curry 1 cup", "Steamed broccoli 100g", "Salad 1 bowl"],
+                maintain: ["Brown rice 200g", "Lentil soup 1 cup", "Tofu stir-fry 150g", "Salad 1 bowl"],
+                gain:     ["Brown rice 250g", "Tofu curry 200g", "Black beans 1 cup", "Roti 2", "Avocado ½"]
+            }
+        },
+
+        "🍊 Evening Snack": {
+            veg: {
+                loss:     ["Sprouts salad 100g", "Green tea"],
+                maintain: ["Roasted chana 40g", "Fruit 1 serving"],
+                gain:     ["Peanut butter sandwich 1", "Banana 1", "Milk 200ml"]
+            },
+            nonveg: {
+                loss:     ["Boiled egg whites 3", "Green tea"],
+                maintain: ["Tuna on crackers", "Fruit 1 serving"],
+                gain:     ["Boiled eggs 2", "Peanut butter 1 tbsp", "Banana 1"]
+            },
+            vegan: {
+                loss:     ["Sprouts 80g", "Lemon water"],
+                maintain: ["Roasted chickpeas 40g", "Fruit 1"],
+                gain:     ["Peanut butter on toast 2 slices", "Soy milk 200ml"]
+            }
+        },
+
+        "🌙 Dinner": {
+            veg: {
+                loss:     ["Roti 2 (whole wheat)", "Palak paneer ½ cup", "Cucumber raita 100g", "Salad 1 bowl"],
+                maintain: ["Roti 3", "Mixed dal 1 cup", "Paneer 80g", "Salad 1 bowl"],
+                gain:     ["Roti 4", "Dal tadka 1.5 cup", "Paneer bhurji 150g", "Curd 150g", "Salad 1 bowl"]
+            },
+            nonveg: {
+                loss:     ["Roti 2 (whole wheat)", "Grilled fish 150g", "Stir-fried veggies 1 cup", "Salad 1 bowl"],
+                maintain: ["Roti 3", "Chicken curry 150g", "Dal 1 cup", "Salad 1 bowl"],
+                gain:     ["Roti 4", "Mutton curry 200g", "Dal 1.5 cup", "Curd 150g", "Salad 1 bowl"]
+            },
+            vegan: {
+                loss:     ["Roti 2", "Tofu stir-fry 150g", "Steamed veggies 1 cup", "Salad 1 bowl"],
+                maintain: ["Roti 3", "Lentil curry 1 cup", "Tempeh 100g", "Salad 1 bowl"],
+                gain:     ["Roti 4", "Kidney bean curry 1.5 cup", "Tofu 200g", "Brown rice 150g", "Salad 1 bowl"]
+            }
+        }
+    };
+
+    let html = "";
+
+    for (let i = 0; i < numMeals; i++) {
+        const slot    = mealNames[i];
+        const calSlot = Math.round(totalCal * dist[i]);
+        const slotFoods = (foods[slot] && foods[slot][type] && foods[slot][type][goal])
+            ? foods[slot][type][goal]
+            : ["Balanced meal to meet calorie target"];
+
+        html += `
+        <div class="meal-card">
+            <div class="meal-header">
+                <span class="meal-name">${slot}</span>
+                <span class="meal-cal">~${calSlot} kcal</span>
+            </div>
+            <div class="meal-items">
+                ${slotFoods.map(f => `<span class="food-item">${f}</span>`).join("")}
+            </div>
+        </div>`;
+    }
+
+    return html;
+}
+
+// ─────────────────────────────────────────────
+//  PERSONALISED TIPS
+// ─────────────────────────────────────────────
+function buildTips(goal, bmi, dietType, waterL) {
+
+    const tips = [];
+
+    // Goal-based
+    if (goal === "loss") {
+        tips.push({ icon: "🔥", text: "You are on a 500 kcal/day deficit — expect to lose approximately 0.5 kg per week safely." });
+        tips.push({ icon: "🚶", text: "Add 30–45 minutes of cardio (brisk walk, cycling, or swimming) 5 days a week to accelerate fat loss." });
+        tips.push({ icon: "🕗", text: "Avoid eating within 2 hours before bedtime to prevent fat storage." });
+        tips.push({ icon: "🥦", text: "Fill half your plate with non-starchy vegetables — they are high in fibre and very low in calories." });
+    } else if (goal === "gain") {
+        tips.push({ icon: "💪", text: "You are on a 300 kcal/day surplus for a lean bulk — this minimises fat gain while supporting muscle growth." });
+        tips.push({ icon: "🏋️", text: "Train with progressive overload 4–5 days a week. Muscles only grow when consistently challenged." });
+        tips.push({ icon: "🕐", text: "Eat a protein-rich meal within 30–60 minutes after your workout to maximise muscle protein synthesis." });
+        tips.push({ icon: "😴", text: "Sleep 7–9 hours. 70% of muscle repair and growth hormone release happens during deep sleep." });
+    } else {
+        tips.push({ icon: "⚖️", text: "You are eating at maintenance — keep tracking to stay consistent over weeks and months." });
+        tips.push({ icon: "🏃", text: "Exercise 3–4 days a week to maintain muscle mass and cardiovascular health." });
+    }
+
+    // BMI-based
+    if (bmi < 18.5) {
+        tips.push({ icon: "⚠️", text: "Your BMI is below normal. Focus on calorie-dense whole foods and strength training to build healthy weight." });
+    } else if (bmi >= 25 && bmi < 30) {
+        tips.push({ icon: "⚠️", text: "Your BMI is in the overweight range. Reducing processed food and refined sugar will make a significant difference." });
+    } else if (bmi >= 30) {
+        tips.push({ icon: "🩺", text: "Your BMI indicates obesity. Consider consulting a dietitian or doctor for a supervised plan." });
+    }
+
+    // Diet-type tips
+    if (dietType === "veg" || dietType === "vegan") {
+        tips.push({ icon: "🌱", text: "Plant-based diets can be low in Vitamin B12, Iron, and Zinc. Consider supplementing or eating fortified foods." });
+    }
+    if (dietType === "vegan") {
+        tips.push({ icon: "💊", text: "Vegans should supplement Vitamin B12 and Vitamin D3 — these are almost impossible to get adequately from plants alone." });
+    }
+
+    // Universal
+    tips.push({ icon: "💧", text: `Drink at least ${waterL} litres of water daily. Dehydration reduces performance and slows metabolism.` });
+    tips.push({ icon: "🍽️", text: "Eat slowly and chew thoroughly — it takes 20 minutes for your brain to register fullness." });
+    tips.push({ icon: "🚫", text: "Avoid ultra-processed foods, sugary drinks, and alcohol — they add empty calories and spike insulin." });
+
+    return tips.map(t => `
+        <div class="tip-item">
+            <span class="tip-icon">${t.icon}</span>
+            <span>${t.text}</span>
+        </div>`).join("");
+}
+
+</script>
+
+</body>
+</html>

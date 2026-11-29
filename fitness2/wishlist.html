@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Wishlist — Fitness Center</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family:'Poppins',sans-serif; background:#0a0a0a; color:white; min-height:100vh; }
+
+/* ── NAVBAR ── */
+nav {
+    display:flex; justify-content:space-between; align-items:center;
+    padding:15px 40px; background:#111;
+    position:sticky; top:0; z-index:1000;
+}
+nav .logo { font-size:24px; font-weight:600; color:white; }
+nav ul { list-style:none; display:flex; margin:0; padding:0; }
+nav ul li { margin-left:25px; }
+nav ul li a { color:white; text-decoration:none; font-weight:500; transition:color 0.3s; font-family:'Poppins',sans-serif; }
+nav ul li a:hover { color:#f39c12; }
+
+/* ── PAGE HEADER ── */
+.page-header {
+    background:linear-gradient(180deg,#111 0%,#0a0a0a 100%);
+    padding:40px 6% 30px;
+    display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px;
+}
+.page-header-left h1 { font-size:30px; font-weight:700; color:white; margin-bottom:4px; }
+.page-header-left p  { font-size:14px; color:rgba(255,255,255,0.45); }
+.page-header-right   { display:flex; gap:12px; align-items:center; }
+
+/* ── SUMMARY BAR ── */
+.summary-bar {
+    background:#111; border-top:1px solid rgba(255,255,255,0.06);
+    border-bottom:1px solid rgba(255,255,255,0.06);
+    padding:16px 6%;
+    display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px;
+}
+.summary-bar .s-info { font-size:14px; color:rgba(255,255,255,0.5); }
+.summary-bar .s-info strong { color:white; }
+.summary-bar-actions { display:flex; gap:10px; }
+
+/* ── BUTTONS ── */
+.btn-primary {
+    padding:10px 20px; background:#f39c12; color:white; border:none;
+    border-radius:8px; font-size:13px; font-weight:600;
+    font-family:'Poppins',sans-serif; cursor:pointer; transition:0.3s; text-decoration:none;
+    display:inline-flex; align-items:center; gap:6px;
+}
+.btn-primary:hover { background:#e67e22; }
+.btn-outline {
+    padding:10px 20px; background:transparent; color:rgba(255,255,255,0.6);
+    border:1px solid rgba(255,255,255,0.15); border-radius:8px; font-size:13px; font-weight:500;
+    font-family:'Poppins',sans-serif; cursor:pointer; transition:0.3s;
+    display:inline-flex; align-items:center; gap:6px;
+}
+.btn-outline:hover { border-color:#e74c3c; color:#e74c3c; }
+.btn-ghost {
+    padding:10px 20px; background:transparent; color:rgba(255,255,255,0.5);
+    border:1px solid rgba(255,255,255,0.1); border-radius:8px; font-size:13px;
+    font-family:'Poppins',sans-serif; cursor:pointer; transition:0.3s;
+}
+.btn-ghost:hover { border-color:#f39c12; color:#f39c12; }
+
+/* ── MAIN LAYOUT ── */
+.main-wrap { display:grid; grid-template-columns:1fr 320px; gap:30px; padding:30px 6% 60px; align-items:start; }
+
+/* ── FILTER / SORT BAR ── */
+.filter-bar {
+    display:flex; gap:10px; margin-bottom:20px; flex-wrap:wrap; align-items:center;
+}
+.filter-bar select {
+    padding:9px 14px; border-radius:8px;
+    border:1px solid rgba(255,255,255,0.12);
+    background:rgba(255,255,255,0.06); color:white;
+    font-family:'Poppins',sans-serif; font-size:13px; outline:none; transition:border 0.3s;
+}
+.filter-bar select:focus { border-color:#f39c12; }
+.filter-bar select option { background:#1a1a1a; }
+.filter-bar input {
+    flex:1; min-width:180px; padding:9px 14px; border-radius:8px;
+    border:1px solid rgba(255,255,255,0.12);
+    background:rgba(255,255,255,0.06); color:white;
+    font-family:'Poppins',sans-serif; font-size:13px; outline:none; transition:border 0.3s;
+}
+.filter-bar input::placeholder { color:rgba(255,255,255,0.3); }
+.filter-bar input:focus { border-color:#f39c12; }
+
+/* ── WISHLIST GRID ── */
+.wish-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(220px,1fr)); gap:16px; }
+
+/* ── PRODUCT CARD ── */
+.wish-card {
+    background:#111; border:1px solid rgba(255,255,255,0.08);
+    border-radius:14px; overflow:hidden; transition:0.3s; display:flex; flex-direction:column;
+    position:relative;
+}
+.wish-card:hover { transform:translateY(-4px); border-color:rgba(243,156,18,0.3); }
+
+.wish-card-img { position:relative; }
+.wish-card img { width:100%; height:160px; object-fit:cover; display:block; }
+.wish-card-remove {
+    position:absolute; top:8px; right:8px;
+    width:28px; height:28px; border-radius:50%;
+    background:rgba(0,0,0,0.6); border:none; color:rgba(255,255,255,0.7);
+    font-size:14px; cursor:pointer; display:flex; align-items:center; justify-content:center;
+    transition:0.3s;
+}
+.wish-card-remove:hover { background:#e74c3c; color:white; }
+
+.wish-card-category {
+    position:absolute; bottom:8px; left:8px;
+    font-size:10px; font-weight:600; color:#000;
+    background:#f39c12; padding:2px 8px; border-radius:10px; text-transform:uppercase;
+}
+
+.wish-card-body { padding:14px; flex:1; display:flex; flex-direction:column; }
+.wish-card-body h3 { font-size:14px; font-weight:600; color:white; margin-bottom:4px; line-height:1.4; }
+.wish-card-price { font-size:18px; font-weight:700; color:white; margin-bottom:4px; }
+.wish-card-price .original { font-size:12px; color:rgba(255,255,255,0.3); text-decoration:line-through; margin-left:6px; font-weight:400; }
+.wish-card-savings { font-size:11px; color:#2ecc71; margin-bottom:10px; }
+
+.wish-card-meta { display:flex; gap:6px; flex-wrap:wrap; margin-bottom:12px; }
+.wish-meta-tag { font-size:11px; padding:3px 8px; border-radius:6px; background:rgba(255,255,255,0.07); color:rgba(255,255,255,0.55); }
+
+.wish-card-btn {
+    width:100%; padding:9px; background:#f39c12; color:white; border:none;
+    border-radius:8px; font-size:13px; font-weight:600;
+    font-family:'Poppins',sans-serif; cursor:pointer; transition:0.3s; margin-top:auto;
+}
+.wish-card-btn:hover { background:#e67e22; }
+
+/* ── EMPTY STATE ── */
+.empty-state {
+    grid-column:1/-1; text-align:center; padding:80px 20px;
+}
+.empty-state .e-icon { font-size:60px; margin-bottom:20px; display:block; }
+.empty-state h3 { font-size:22px; font-weight:600; color:white; margin-bottom:8px; }
+.empty-state p  { font-size:14px; color:rgba(255,255,255,0.45); margin-bottom:28px; line-height:1.6; }
+
+/* ── SIDE PANEL ── */
+.side-panel {}
+
+.side-card {
+    background:#111; border:1px solid rgba(255,255,255,0.08);
+    border-radius:14px; padding:22px; margin-bottom:16px;
+}
+.side-card h3 { font-size:15px; font-weight:600; color:white; margin-bottom:16px; }
+
+/* Total summary */
+.total-row {
+    display:flex; justify-content:space-between; align-items:center;
+    padding:8px 0; border-bottom:1px solid rgba(255,255,255,0.05);
+    font-size:13px; color:rgba(255,255,255,0.6);
+}
+.total-row:last-of-type { border-bottom:none; }
+.total-row .val { color:white; font-weight:500; }
+.total-row.grand { font-size:16px; font-weight:700; padding-top:14px; margin-top:4px; border-top:1px solid rgba(255,255,255,0.1); }
+.total-row.grand .val { color:#f39c12; font-size:20px; }
+
+.move-all-btn {
+    width:100%; padding:12px; background:#f39c12; color:white; border:none;
+    border-radius:10px; font-size:14px; font-weight:600;
+    font-family:'Poppins',sans-serif; cursor:pointer; transition:0.3s; margin-top:16px;
+}
+.move-all-btn:hover { background:#e67e22; }
+
+/* Recently removed */
+.removed-list { display:flex; flex-direction:column; gap:10px; }
+.removed-item {
+    display:flex; align-items:center; gap:10px;
+    padding:10px; background:rgba(255,255,255,0.03);
+    border-radius:8px; border:1px solid rgba(255,255,255,0.06);
+}
+.removed-item img { width:44px; height:44px; border-radius:6px; object-fit:cover; flex-shrink:0; }
+.removed-item-info { flex:1; }
+.removed-item-info .ri-name  { font-size:13px; color:white; margin-bottom:2px; }
+.removed-item-info .ri-price { font-size:12px; color:rgba(255,255,255,0.4); }
+.undo-btn {
+    font-size:11px; padding:4px 10px; background:transparent;
+    border:1px solid rgba(243,156,18,0.4); color:#f39c12;
+    border-radius:6px; cursor:pointer; font-family:'Poppins',sans-serif;
+    transition:0.3s; white-space:nowrap;
+}
+.undo-btn:hover { background:rgba(243,156,18,0.1); }
+
+/* Shop recs */
+.shop-links { display:flex; flex-direction:column; gap:8px; }
+.shop-link {
+    display:flex; align-items:center; gap:10px; padding:10px 12px;
+    background:rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.07);
+    border-radius:8px; text-decoration:none; color:white; font-size:13px; transition:0.3s;
+}
+.shop-link:hover { border-color:#f39c12; color:#f39c12; }
+.shop-link-icon { font-size:18px; }
+
+/* ── TOAST ── */
+.toast {
+    position:fixed; bottom:28px; left:50%; transform:translateX(-50%) translateY(80px);
+    background:#1a1a1a; border:1px solid rgba(255,255,255,0.1);
+    border-radius:10px; padding:12px 20px;
+    display:flex; align-items:center; gap:10px;
+    font-size:14px; color:white; z-index:5000;
+    transition:transform 0.3s ease; white-space:nowrap; box-shadow:0 8px 30px rgba(0,0,0,0.5);
+}
+.toast.show { transform:translateX(-50%) translateY(0); }
+.toast-icon { font-size:18px; }
+
+/* ── RESPONSIVE ── */
+@media(max-width:900px) {
+    .main-wrap { grid-template-columns:1fr; }
+    .page-header { flex-direction:column; align-items:flex-start; }
+}
+@media(max-width:600px) {
+    nav { padding:15px 20px; }
+    nav ul li { margin-left:14px; }
+    .page-header { padding:28px 20px 20px; }
+    .summary-bar { padding:14px 20px; }
+    .main-wrap { padding:20px 20px 50px; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav>
+    <h2 class="logo">FITNESS</h2>
+    <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="diet.html">Diet</a></li>
+        <li><a href="exercise.html">Exercise</a></li>
+        <li><a href="supplements.html">Supplements</a></li>
+        <li><a href="accessories.html">Accessories</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="login.html">Login</a></li>
+        <li><a href="signup.html">Signup</a></li>
+        <li><a href="wishlist.html">❤️ <span id="wishCount">0</span></a></li>
+        <li><a href="cart.html">🛒 <span id="cartCount">0</span></a></li>
+    </ul>
+</nav>
+
+<!-- PAGE HEADER -->
+<div class="page-header">
+    <div class="page-header-left">
+        <h1>❤️ My Wishlist</h1>
+        <p id="headerSub">Save items you love and move them to cart when you're ready.</p>
+    </div>
+    <div class="page-header-right">
+        <a href="supplements.html" class="btn-ghost">+ Add Supplements</a>
+        <a href="accessories.html" class="btn-ghost">+ Add Accessories</a>
+    </div>
+</div>
+
+<!-- SUMMARY BAR -->
+<div class="summary-bar">
+    <div class="s-info"><strong id="itemCountLabel">0 items</strong> saved · Total value: <strong id="totalValueLabel">₹0</strong></div>
+    <div class="summary-bar-actions">
+        <button class="btn-primary" onclick="moveAllToCart()">🛒 Move All to Cart</button>
+        <button class="btn-outline" onclick="confirmClear()">🗑️ Clear All</button>
+    </div>
+</div>
+
+<!-- MAIN -->
+<div class="main-wrap">
+
+    <!-- LEFT — WISHLIST GRID -->
+    <div>
+        <div class="filter-bar">
+            <select id="filterCat" onchange="renderWishlist()">
+                <option value="all">All Categories</option>
+                <option value="supplement">Supplements</option>
+                <option value="accessory">Accessories</option>
+            </select>
+            <select id="sortWish" onchange="renderWishlist()">
+                <option value="default">Sort: Date Added</option>
+                <option value="low">Price: Low to High</option>
+                <option value="high">Price: High to Low</option>
+                <option value="name">Name A–Z</option>
+            </select>
+            <input type="text" id="searchWish" placeholder="🔍 Search wishlist..." oninput="renderWishlist()">
+        </div>
+
+        <div class="wish-grid" id="wishGrid"></div>
+    </div>
+
+    <!-- RIGHT — SIDE PANEL -->
+    <div class="side-panel">
+
+        <!-- Order Summary -->
+        <div class="side-card">
+            <h3>📋 Summary</h3>
+            <div class="total-row"><span>Items</span>          <span class="val" id="summaryItems">0</span></div>
+            <div class="total-row"><span>Total Value</span>    <span class="val" id="summaryTotal">₹0</span></div>
+            <div class="total-row"><span>Potential Savings</span><span class="val" id="summarySavings" style="color:#2ecc71;">₹0</span></div>
+            <div class="total-row grand"><span>If Purchased</span><span class="val" id="summaryGrand">₹0</span></div>
+            <button class="move-all-btn" onclick="moveAllToCart()">Move All to Cart 🛒</button>
+        </div>
+
+        <!-- Recently Removed -->
+        <div class="side-card" id="removedCard" style="display:none;">
+            <h3>↩️ Recently Removed</h3>
+            <div class="removed-list" id="removedList"></div>
+        </div>
+
+        <!-- Continue Shopping -->
+        <div class="side-card">
+            <h3>🛍️ Continue Shopping</h3>
+            <div class="shop-links">
+                <a href="supplements.html" class="shop-link"><span class="shop-link-icon">💊</span> Supplements Store</a>
+                <a href="accessories.html" class="shop-link"><span class="shop-link-icon">🏋️</span> Accessories Store</a>
+                <a href="diet.html"        class="shop-link"><span class="shop-link-icon">🥗</span> Diet Planner</a>
+                <a href="exercise.html"    class="shop-link"><span class="shop-link-icon">💪</span> Workout Planner</a>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast">
+    <span class="toast-icon" id="toastIcon"></span>
+    <span id="toastMsg"></span>
+</div>
+
+<script>
+
+// ── RECENTLY REMOVED STACK ──
+let recentlyRemoved = [];
+
+// ── RENDER WISHLIST ──
+function renderWishlist() {
+    const list   = JSON.parse(localStorage.getItem("wishlist")) || [];
+    const cat    = document.getElementById("filterCat").value;
+    const sort   = document.getElementById("sortWish").value;
+    const search = document.getElementById("searchWish").value.toLowerCase();
+
+    let filtered = list.filter(item =>
+        (cat === "all" || (item.category || guessCategory(item.name)) === cat) &&
+        item.name.toLowerCase().includes(search)
+    );
+
+    if (sort === "low")  filtered.sort((a,b) => a.price - b.price);
+    if (sort === "high") filtered.sort((a,b) => b.price - a.price);
+    if (sort === "name") filtered.sort((a,b) => a.name.localeCompare(b.name));
+
+    const grid = document.getElementById("wishGrid");
+
+    if (filtered.length === 0 && list.length === 0) {
+        grid.innerHTML = `
+            <div class="empty-state">
+                <span class="e-icon">❤️</span>
+                <h3>Your wishlist is empty</h3>
+                <p>Browse our supplements and accessories stores<br>and tap ❤️ to save items you love.</p>
+                <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
+                    <a href="supplements.html" class="btn-primary">Shop Supplements 💊</a>
+                    <a href="accessories.html" class="btn-primary" style="background:#111;border:1px solid rgba(255,255,255,0.2);">Shop Accessories 🏋️</a>
+                </div>
+            </div>`;
+        document.getElementById("headerSub").innerText = "Save items you love and move them to cart when you're ready.";
+        updateSummary([]);
+        updateCounts();
+        return;
+    }
+
+    if (filtered.length === 0 && list.length > 0) {
+        grid.innerHTML = `
+            <div class="empty-state">
+                <span class="e-icon">🔍</span>
+                <h3>No items match your filter</h3>
+                <p>Try a different category or search term.</p>
+            </div>`;
+        return;
+    }
+
+    grid.innerHTML = filtered.map((item, i) => {
+        const realIdx  = list.indexOf(item);
+        const cat      = item.category || guessCategory(item.name);
+        const original = item.originalPrice || null;
+        const savings  = original ? original - item.price : 0;
+        const imgSrc   = item.img || "images/wheyprotein.jpg";
+
+        return `
+        <div class="wish-card">
+            <div class="wish-card-img">
+                <img src="${imgSrc}" alt="${item.name}" loading="lazy"
+                     onerror="this.src='images/wheyprotein.jpg'">
+                <button class="wish-card-remove" onclick="removeItem(${realIdx})" title="Remove">✕</button>
+                <span class="wish-card-category">${cat}</span>
+            </div>
+            <div class="wish-card-body">
+                <h3>${item.name}</h3>
+                <div class="wish-card-price">
+                    ₹${item.price.toLocaleString()}
+                    ${original ? `<span class="original">₹${original.toLocaleString()}</span>` : ""}
+                </div>
+                ${savings > 0 ? `<div class="wish-card-savings">You save ₹${savings.toLocaleString()}</div>` : ""}
+                <div class="wish-card-meta">
+                    ${item.flavor ? `<span class="wish-meta-tag">🍫 ${item.flavor}</span>` : ""}
+                    ${item.size   ? `<span class="wish-meta-tag">📦 ${item.size}</span>` : ""}
+                    ${item.color  ? `<span class="wish-meta-tag">🎨 ${item.color}</span>` : ""}
+                </div>
+                <button class="wish-card-btn" onclick="moveToCart(${realIdx})">Add to Cart 🛒</button>
+            </div>
+        </div>`;
+    }).join("");
+
+    document.getElementById("headerSub").innerText = `${list.length} item${list.length !== 1 ? 's' : ''} saved`;
+    updateSummary(list);
+    updateCounts();
+}
+
+// ── GUESS CATEGORY ──
+function guessCategory(name) {
+    const n = name.toLowerCase();
+    if (n.includes("protein") || n.includes("creatine") || n.includes("vitamin") ||
+        n.includes("mass") || n.includes("pre") || n.includes("fish") ||
+        n.includes("bcaa") || n.includes("supplement")) return "supplement";
+    return "accessory";
+}
+
+// ── UPDATE SUMMARY PANEL ──
+function updateSummary(list) {
+    const total    = list.reduce((s,i) => s + i.price, 0);
+    const savings  = list.reduce((s,i) => s + (i.originalPrice ? i.originalPrice - i.price : 0), 0);
+    document.getElementById("summaryItems").innerText   = list.length;
+    document.getElementById("summaryTotal").innerText   = "₹" + total.toLocaleString();
+    document.getElementById("summarySavings").innerText = savings > 0 ? "-₹" + savings.toLocaleString() : "₹0";
+    document.getElementById("summaryGrand").innerText   = "₹" + total.toLocaleString();
+    document.getElementById("itemCountLabel").innerText  = `${list.length} item${list.length !== 1 ? 's' : ''}`;
+    document.getElementById("totalValueLabel").innerText = "₹" + total.toLocaleString();
+}
+
+// ── MOVE SINGLE ITEM TO CART ──
+function moveToCart(index) {
+    const list = JSON.parse(localStorage.getItem("wishlist")) || [];
+    const cart = JSON.parse(localStorage.getItem("cart"))     || [];
+    const item = list[index];
+    if (!item) return;
+
+    const existing = cart.find(c => c.name === item.name);
+    if (existing) { existing.qty += 1; }
+    else { cart.push({ ...item, qty: 1 }); }
+
+    localStorage.setItem("cart", JSON.stringify(cart));
+    showToast("🛒", `${item.name} added to cart!`);
+    updateCounts();
+}
+
+// ── MOVE ALL TO CART ──
+function moveAllToCart() {
+    const list = JSON.parse(localStorage.getItem("wishlist")) || [];
+    if (list.length === 0) { showToast("❤️", "Your wishlist is empty."); return; }
+
+    const cart = JSON.parse(localStorage.getItem("cart")) || [];
+    list.forEach(item => {
+        const existing = cart.find(c => c.name === item.name);
+        if (existing) { existing.qty += 1; }
+        else { cart.push({ ...item, qty: 1 }); }
+    });
+
+    localStorage.setItem("cart", JSON.stringify(cart));
+    showToast("🛒", `${list.length} item${list.length !== 1 ? 's' : ''} moved to cart!`);
+    updateCounts();
+}
+
+// ── REMOVE ITEM ──
+function removeItem(index) {
+    const list = JSON.parse(localStorage.getItem("wishlist")) || [];
+    const removed = list.splice(index, 1)[0];
+    localStorage.setItem("wishlist", JSON.stringify(list));
+
+    // Store for undo
+    recentlyRemoved.unshift(removed);
+    if (recentlyRemoved.length > 3) recentlyRemoved.pop();
+    renderRemoved();
+
+    showToast("🗑️", `${removed.name} removed.`, true, index, removed);
+    renderWishlist();
+}
+
+// ── UNDO REMOVE ──
+function undoRemove(item) {
+    const list = JSON.parse(localStorage.getItem("wishlist")) || [];
+    list.push(item);
+    localStorage.setItem("wishlist", JSON.stringify(list));
+    recentlyRemoved = recentlyRemoved.filter(r => r.name !== item.name);
+    renderRemoved();
+    renderWishlist();
+    showToast("❤️", `${item.name} restored to wishlist!`);
+}
+
+// ── RENDER RECENTLY REMOVED ──
+function renderRemoved() {
+    const card = document.getElementById("removedCard");
+    const list = document.getElementById("removedList");
+    if (recentlyRemoved.length === 0) { card.style.display = "none"; return; }
+    card.style.display = "block";
+    list.innerHTML = recentlyRemoved.map(item => `
+        <div class="removed-item">
+            <img src="${item.img || 'images/wheyprotein.jpg'}" alt="${item.name}"
+                 onerror="this.src='images/wheyprotein.jpg'">
+            <div class="removed-item-info">
+                <div class="ri-name">${item.name}</div>
+                <div class="ri-price">₹${item.price.toLocaleString()}</div>
+            </div>
+            <button class="undo-btn" onclick="undoRemove(${JSON.stringify(item).replace(/"/g,'&quot;')})">Undo</button>
+        </div>`).join("");
+}
+
+// ── CONFIRM CLEAR ──
+function confirmClear() {
+    const list = JSON.parse(localStorage.getItem("wishlist")) || [];
+    if (list.length === 0) { showToast("❤️", "Wishlist is already empty."); return; }
+    if (confirm(`Remove all ${list.length} items from your wishlist?`)) {
+        recentlyRemoved = [...list.slice(0, 3), ...recentlyRemoved].slice(0, 3);
+        localStorage.removeItem("wishlist");
+        renderRemoved();
+        renderWishlist();
+        showToast("🗑️", "Wishlist cleared.");
+    }
+}
+
+// ── UPDATE COUNTS ──
+function updateCounts() {
+    const cart = JSON.parse(localStorage.getItem("cart"))     || [];
+    const wish = JSON.parse(localStorage.getItem("wishlist")) || [];
+    document.getElementById("cartCount").innerText = cart.length;
+    document.getElementById("wishCount").innerText = wish.length;
+}
+
+// ── TOAST ──
+let toastTimer;
+function showToast(icon, msg) {
+    const t = document.getElementById("toast");
+    document.getElementById("toastIcon").innerText = icon;
+    document.getElementById("toastMsg").innerText  = msg;
+    t.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => t.classList.remove("show"), 3000);
+}
+
+// ── INIT ──
+renderWishlist();
+
+</script>
+
+</body>
+</html>

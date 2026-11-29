@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>ERD - Fitness Center</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Segoe UI', sans-serif;
+    background: #fff;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px;
+  }
+  h1 {
+    font-size: 18px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 4px;
+  }
+  .subtitle { font-size: 11px; color: #555; margin-bottom: 16px; }
+  svg { max-width: 100%; }
+</style>
+</head>
+<body>
+
+<h1>Entity Relationship Diagram</h1>
+<p class="subtitle">Fitness Center Web Application — Chen Notation</p>
+
+<svg width="900" height="780" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, sans-serif">
+
+  <defs>
+    <marker id="arrow" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L6,3 z" fill="#000"/>
+    </marker>
+  </defs>
+
+  <!-- ============================================================
+       ENTITY: USERS  (center-left, y=220)
+  ============================================================ -->
+  <rect x="160" y="205" width="120" height="40" fill="#fff" stroke="#000" stroke-width="2"/>
+  <text x="220" y="230" text-anchor="middle" font-size="13" font-weight="bold">USERS</text>
+
+  <!-- USERS attributes -->
+  <!-- id (PK - underlined) -->
+  <ellipse cx="100" cy="100" rx="35" ry="18" fill="#fff" stroke="#000" stroke-width="1.5"/>
+  <text x="100" y="105" text-anchor="middle" font-size="11" text-decoration="underline">id</text>
+  <line x1="100" y1="118" x2="180" y2="205" stroke="#000" stroke-width="1.2"/>
+
+  <!-- name -->
+  <ellipse cx="200" cy="100" rx="35" ry="18" fill="#fff" stroke="#000" stroke-width="1.5"/>
+  <text x="200" y="105" text-anchor="middle" font-size="11">name</text>
+  <line x1="200" y1="118" x2="210" y2="205" stroke="#000" stroke-width="1.2"/>
+
+  <!-- email -->
+  <ellipse cx="300" cy="100" rx="35" ry="18" fill="#fff" stroke="#000" stroke-width="1.5"/>
+  <text x="300" y="105" text-anchor="middle" font-size="11">email</text>
+  <line x1="300" y1="118" x2="260" y2="205" stroke="#000" stroke-width="1.2"/>
+
+  <!-- password -->
+  <ellipse cx="80" cy="160" rx="40" ry="18" fill="#fff" stroke="#000" stroke-width="1.5"/>
+  <text x="80" y="165" text-anchor="middle" font-size="11">password</text>
+  <line x1="110" y1="165" x2="165" y2="215" stroke="#000" stroke-width="1.2"/>
+
+  <!-- role -->
+  <ellipse cx="80" cy="260" rx="30" ry="18" fill="#fff" stroke="#000" stroke-width="1.5"/>
+  <text x="80" y="265" text-anchor="middle" font-size="11">role</text>
+  <line x1="110" y1="260" x2="160" y2="240" stroke="#000" stroke-width="1.2"/>
+
+  <!-- created_at -->
+  <ellipse cx="80" cy="320" rx="42" ry="18" fill="#fff" stroke="#000" stroke-width="1.5"/>
+  <text x="80" y="325" text-anchor="middle" font-size="11">created_at</text>
+  <line x1="122" y1="320" x2="160" y2="255" stroke="#000" stroke-width="1.2"/>
+
+  <!-- ============================================================
+       RELATIONSHIP: places  (USERS → ORDERS)
+  ============================================================ -->
+  <!-- line from USERS right to diamond -->
+  <line x1="280" y1="225" x2="370" y2="225" stroke="#000" stroke-width="1.5"/>
+  <text x="320" y="218" text-anchor="middle" font-size="10" font-weight="bold">1</text>
+
+  <!-- diamond -->
+  <polygon points="420,205 470,225 420,245 370,225" fill="#fff" stroke="#000" stroke-width="1.8"/>
+  <text x="420" y="229" text-anchor="middle" font-size="11" font-weight="bold">places</text>
+
+  <!-- line from diamond to ORDERS -->
+  <line x1="470" y1="225" x2="560" y2="225" stroke="#000" stroke-width="1.5"/>
+  <text x="520" y="218" text-anchor="middle" font-size="10" font-weight="bold">Many</text>
+
+  <!-- ============================================================
+       ENTITY: ORDERS  (right, y=205)
+  ============================================================ -->
+  <rect x="560" y="205" width="120" height="40" fill="#fff" stroke="#000" stroke-width="2"/>
+  <text x="620" y="230" text-anchor="middle" font-size="13" font-weight="bold">ORDERS</text>
+
+  <!-- ORDERS attributes -->
+  <!-- id -->
+  <ellipse cx="580" cy="110" rx="30" ry="18" fill="#fff" stroke="#000" stroke-width="1.5"/>
+  <text x="580" y="115" text-anchor="middle" font-size="11" text-decoration="underline">id</text>
+  <line x1="580" y1="128" x2="590" y2="205" stroke="#000" stroke-width="1.2"/>
+
+  <!-- user_id -->
+  <ellipse cx="660" cy="110" rx="35" ry="18" fill="#fff" stroke="#000" stroke-width="1.5"/>
+  <text x="660" y="115" text-anchor="middle" font-size="11">user_id</text>
+  <line x1="660" y1="128" x2="640" y2="205" stroke="#000" stroke-width="1.2"/>
+
+  <!-- items -->
+  <ellipse cx="750" cy="130" rx="30" ry="18" fill="#fff" stroke="#000" stroke-width="1.5"/>
+  <text x="750" y="135" text-anchor="middle" font-size="11">items</text>
+  <line x1="730" y1="138" x2="680" y2="205" stroke="#000" stroke-width="1.2"/>
+
+  <!-- total -->
+  <ellipse cx="820" cy="200" rx="30" ry="18" fill="#fff" stroke="#000" stroke-width="1.5"/>
+  <text x="820" y="205" text-anchor="middle" font-size="11">total</text>
+  <line x1="790" y1="205" x2="680" y2="220" stroke="#000" stroke-width="1.2"/>
+
+  <!-- created_at -->
+  <ellipse cx="820" cy="260" rx="42" ry="18" fill="#fff" stroke="#000" stroke-width="1.5"/>
+  <text x="820" y="265" text-anchor="middle" font-size="11">created_at</text>
+  <line x1="778" y1="260" x2="680" y2="240" stroke="#000" stroke-width="1.2"/>
+
+  <!-- ============================================================
+       RELATIONSHIP: submits  (USERS → FEEDBACKS)
+  ============================================================ -->
+  <!-- line from USERS down to diamond -->
+  <line x1="220" y1="245" x2="220" y2="360" stroke="#000" stroke-width="1.5"/>
+  <text x="230" y="310" font-size="10" font-weight="bold">1</text>
+
+  <!-- diamond -->
+  <polygon points="220,360 270,385 220,410 170,385" fill="#fff" stroke="#000" stroke-width="1.8"/>
+  <text x="220" y="389" text-anchor="middle" font-size="11" font-weight="bold">submits</text>
+
+  <!-- line from diamond to FEEDBACKS -->
+  <line x1="220" y1="410" x2="220" y2="480" stroke="#000" stroke-width="1.5"/>
+  <text x="230" y="450" font-size="10" font-weight="bold">Many</text>
+
+  <!-- ============================================================
+       ENTITY: FEEDBACKS  (center, y=480)
+  ============================================================ -->
+  <rect x="150" y="480" width="140" height="40" fill="#fff" stroke="#000" stroke-width="2"/>
+  <text x="220" y="505" text-anchor="middle" font-size="13" font-weight="bold">FEEDBACKS</text>
+
+  <!-- FEEDBACKS attributes -->
+  <!-- id -->
+  <ellipse cx="80" cy="460" rx="30" ry="18" fill="#fff" stroke="#000" stroke-width="1.5"/>
+  <text x="80" y="465" text-anchor="middle" font-size="11" text-decoration="underline">id</text>
+  <line x1="110" y1="463" x2="155" y2="490" stroke="#000" stroke-width="1.2"/>
+
+  <!-- trainer -->
+  <ellipse cx="80" cy="530" rx="35" ry="18" fill="#fff" stroke="#000" stroke-width="1.5"/>
+  <text x="80" y="535" text-anchor="middle" font-size="11">trainer</text>
+  <line x1="115" y1="530" x2="150" y2="510" stroke="#000" stroke-width="1.2"/>
+
+  <!-- rating -->
+  <ellipse cx="130" cy="600" rx="32" ry="18" fill="#fff" stroke="#000" stroke-width="1.5"/>
+  <text x="130" y="605" text-anchor="middle" font-size="11">rating</text>
+  <line x1="148" y1="590" x2="185" y2="520" stroke="#000" stroke-width="1.2"/>
+
+  <!-- feedback -->
+  <ellipse cx="250" cy="600" rx="38" ry="18" fill="#fff" stroke="#000" stroke-width="1.5"/>
+  <text x="250" y="605" text-anchor="middle" font-size="11">feedback</text>
+  <line x1="240" y1="590" x2="230" y2="520" stroke="#000" stroke-width="1.2"/>
+
+  <!-- created_at -->
+  <ellipse cx="360" cy="560" rx="42" ry="18" fill="#fff" stroke="#000" stroke-width="1.5"/>
+  <text x="360" y="565" text-anchor="middle" font-size="11">created_at</text>
+  <line x1="318" y1="558" x2="290" y2="510" stroke="#000" stroke-width="1.2"/>
+
+  <!-- ============================================================
+       RELATIONSHIP: sends  (USERS → CONTACTS)
+  ============================================================ -->
+  <!-- line from USERS down-right to diamond -->
+  <line x1="280" y1="245" x2="530" y2="385" stroke="#000" stroke-width="1.5"/>
+  <text x="420" y="300" text-anchor="middle" font-size="10" font-weight="bold">1</text>
+
+  <!-- diamond -->
+  <polygon points="530,385 580,410 530,435 480,410" fill="#fff" stroke="#000" stroke-width="1.8"/>
+  <text x="530" y="414" text-anchor="middle" font-size="11" font-weight="bold">sends</text>
+
+  <!-- line from diamond to CONTACTS -->
+  <line x1="530" y1="435" x2="530" y2="480" stroke="#000" stroke-width="1.5"/>
+  <text x="540" y="462" font-size="10" font-weight="bold">Many</text>
+
+  <!-- ============================================================
+       ENTITY: CONTACTS  (right-center, y=480)
+  ============================================================ -->
+  <rect x="460" y="480" width="140" height="40" fill="#fff" stroke="#000" stroke-width="2"/>
+  <text x="530" y="505" text-anchor="middle" font-size="13" font-weight="bold">CONTACTS</text>
+
+  <!-- CONTACTS attributes -->
+  <!-- id -->
+  <ellipse cx="420" cy="440" rx="30" ry="18" fill="#fff" stroke="#000" stroke-width="1.5"/>
+  <text x="420" y="445" text-anchor="middle" font-size="11" text-decoration="underline">id</text>
+  <line x1="445" y1="447" x2="468" y2="480" stroke="#000" stroke-width="1.2"/>
+
+  <!-- name -->
+  <ellipse cx="460" cy="590" rx="30" ry="18" fill="#fff" stroke="#000" stroke-width="1.5"/>
+  <text x="460" y="595" text-anchor="middle" font-size="11">name</text>
+  <line x1="470" y1="578" x2="490" y2="520" stroke="#000" stroke-width="1.2"/>
+
+  <!-- email -->
+  <ellipse cx="560" cy="600" rx="30" ry="18" fill="#fff" stroke="#000" stroke-width="1.5"/>
+  <text x="560" y="605" text-anchor="middle" font-size="11">email</text>
+  <line x1="555" y1="588" x2="540" y2="520" stroke="#000" stroke-width="1.2"/>
+
+  <!-- message -->
+  <ellipse cx="650" cy="560" rx="36" ry="18" fill="#fff" stroke="#000" stroke-width="1.5"/>
+  <text x="650" y="565" text-anchor="middle" font-size="11">message</text>
+  <line x1="620" y1="555" x2="600" y2="510" stroke="#000" stroke-width="1.2"/>
+
+  <!-- created_at -->
+  <ellipse cx="680" cy="480" rx="42" ry="18" fill="#fff" stroke="#000" stroke-width="1.5"/>
+  <text x="680" y="485" text-anchor="middle" font-size="11">created_at</text>
+  <line x1="638" y1="483" x2="600" y2="495" stroke="#000" stroke-width="1.2"/>
+
+</svg>
+
+</body>
+</html>
+e

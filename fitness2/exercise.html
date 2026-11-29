@@ -1,0 +1,1100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Exercise & Workout Planner</title>
+<link rel="stylesheet" href="style.css">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: #0a0a0a;
+    color: white;
+    min-height: 100vh;
+}
+
+/* ── PAGE HEADER ── */
+.page-header {
+    text-align: center;
+    padding: 40px 20px 20px;
+    background: linear-gradient(180deg, #111 0%, #0a0a0a 100%);
+}
+.page-header h1 { font-size: 34px; font-weight: 700; color: #f39c12; }
+.page-header p  { color: rgba(255,255,255,0.55); font-size: 14px; margin-top: 6px; }
+
+/* ── TABS ── */
+.tabs {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    padding: 20px;
+    flex-wrap: wrap;
+}
+.tab-btn {
+    padding: 10px 24px;
+    border-radius: 30px;
+    border: 2px solid rgba(255,255,255,0.15);
+    background: transparent;
+    color: rgba(255,255,255,0.6);
+    font-family: 'Poppins', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+    transform: none;
+}
+.tab-btn:hover, .tab-btn.active {
+    background: #f39c12;
+    border-color: #f39c12;
+    color: white;
+    transform: none;
+    box-shadow: none;
+}
+
+/* ── SECTION PANELS ── */
+.panel { display: none; padding: 0 20px 60px; max-width: 1200px; margin: 0 auto; }
+.panel.active { display: block; }
+
+/* ── WORKOUT PLANNER ── */
+.planner-card {
+    background: #111;
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 16px;
+    padding: 32px 36px;
+    margin-bottom: 30px;
+}
+.planner-card h2 { color: #f39c12; font-size: 20px; margin-bottom: 24px; }
+
+.planner-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 16px;
+    margin-bottom: 20px;
+}
+.form-group { display: flex; flex-direction: column; gap: 6px; }
+.form-group label { font-size: 12px; color: rgba(255,255,255,0.6); font-weight: 500; text-transform: uppercase; letter-spacing: 0.5px; }
+.form-group select, .form-group input {
+    padding: 11px 14px;
+    border-radius: 8px;
+    border: 1px solid rgba(255,255,255,0.15);
+    background: rgba(255,255,255,0.06);
+    color: white;
+    font-family: 'Poppins', sans-serif;
+    font-size: 14px;
+    outline: none;
+    transition: border 0.3s;
+    width: 100%;
+}
+.form-group select:focus, .form-group input:focus { border-color: #f39c12; }
+.form-group select option { background: #1a1a1a; }
+
+.gen-btn {
+    width: 100%;
+    padding: 14px;
+    background: #f39c12;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: 600;
+    font-family: 'Poppins', sans-serif;
+    cursor: pointer;
+    transition: 0.3s;
+    margin-top: 6px;
+}
+.gen-btn:hover { background: #e67e22; transform: scale(1.01); }
+
+/* Week plan */
+#weekPlan { display: none; }
+
+.week-header {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 14px;
+    margin-bottom: 10px;
+}
+
+.day-card {
+    background: #111;
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 12px;
+    overflow: hidden;
+}
+.day-card.rest-day { border-color: rgba(243,156,18,0.2); }
+
+.day-title {
+    background: rgba(243,156,18,0.12);
+    padding: 10px 16px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #f39c12;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.day-badge {
+    font-size: 11px;
+    padding: 2px 8px;
+    border-radius: 10px;
+    background: rgba(243,156,18,0.2);
+    color: #f39c12;
+}
+.rest-day .day-title { background: rgba(255,255,255,0.03); color: rgba(255,255,255,0.4); }
+.rest-day .day-badge { background: rgba(255,255,255,0.08); color: rgba(255,255,255,0.4); }
+
+.day-exercises { padding: 12px 16px; }
+.day-exercise-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+    font-size: 13px;
+    color: rgba(255,255,255,0.8);
+}
+.day-exercise-item:last-child { border-bottom: none; }
+.ex-dot { width: 6px; height: 6px; border-radius: 50%; background: #f39c12; flex-shrink: 0; }
+.ex-sets { margin-left: auto; font-size: 12px; color: rgba(255,255,255,0.4); }
+
+/* Summary row */
+.plan-summary {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+    gap: 12px;
+    margin-bottom: 24px;
+}
+.summary-box {
+    background: #111;
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 10px;
+    padding: 14px;
+    text-align: center;
+}
+.summary-box .s-val { font-size: 22px; font-weight: 700; color: #f39c12; }
+.summary-box .s-label { font-size: 11px; color: rgba(255,255,255,0.5); margin-top: 3px; }
+
+/* ── EXERCISE LIBRARY ── */
+.lib-controls {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 24px;
+    flex-wrap: wrap;
+    align-items: center;
+}
+.lib-controls select, .lib-controls input {
+    padding: 10px 14px;
+    border-radius: 8px;
+    border: 1px solid rgba(255,255,255,0.15);
+    background: rgba(255,255,255,0.06);
+    color: white;
+    font-family: 'Poppins', sans-serif;
+    font-size: 14px;
+    outline: none;
+}
+.lib-controls select { width: 160px; }
+.lib-controls input  { flex: 1; min-width: 180px; }
+.lib-controls select option { background: #1a1a1a; }
+
+.exercise-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 16px;
+}
+
+.ex-card {
+    background: #111;
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 12px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: transform 0.25s, border-color 0.25s;
+}
+.ex-card:hover { transform: translateY(-5px); border-color: #f39c12; }
+
+.ex-card img {
+    width: 100%;
+    height: 155px;
+    object-fit: cover;
+    display: block;
+}
+.ex-card-body { padding: 14px; }
+.ex-card-body h3 { font-size: 15px; margin-bottom: 6px; }
+.ex-card-body p  { font-size: 12px; color: rgba(255,255,255,0.5); margin-bottom: 10px; }
+
+.ex-tags { display: flex; gap: 6px; flex-wrap: wrap; }
+.tag {
+    font-size: 11px;
+    padding: 3px 9px;
+    border-radius: 10px;
+    font-weight: 500;
+}
+.tag-muscle   { background: rgba(231,76,60,0.2);  color: #e74c3c; }
+.tag-level    { background: rgba(52,152,219,0.2);  color: #3498db; }
+.tag-equip    { background: rgba(243,156,18,0.2);  color: #f39c12; }
+
+/* ── MODAL ── */
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.85);
+    z-index: 2000;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+.modal.open { display: flex; }
+
+.modal-box {
+    background: #111;
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 16px;
+    width: 100%;
+    max-width: 640px;
+    max-height: 90vh;
+    overflow-y: auto;
+    position: relative;
+}
+.modal-img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    border-radius: 16px 16px 0 0;
+}
+.modal-body { padding: 24px 28px 28px; }
+.modal-close {
+    position: absolute;
+    top: 14px; right: 18px;
+    font-size: 22px;
+    cursor: pointer;
+    color: white;
+    background: rgba(0,0,0,0.5);
+    width: 32px; height: 32px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    line-height: 1;
+}
+.modal-title { font-size: 22px; font-weight: 700; margin-bottom: 6px; }
+.modal-desc  { font-size: 13px; color: rgba(255,255,255,0.55); margin-bottom: 18px; line-height: 1.6; }
+
+.modal-tags { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 20px; }
+
+.info-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+.info-box {
+    background: rgba(255,255,255,0.05);
+    border-radius: 8px;
+    padding: 12px 14px;
+}
+.info-box .i-label { font-size: 11px; color: rgba(255,255,255,0.45); text-transform: uppercase; letter-spacing: 0.5px; }
+.info-box .i-val   { font-size: 14px; font-weight: 600; margin-top: 3px; color: #f39c12; }
+
+.steps-list { margin-bottom: 20px; }
+.steps-list h4 { font-size: 14px; color: #f39c12; margin-bottom: 10px; }
+.step-item {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 10px;
+    font-size: 13px;
+    color: rgba(255,255,255,0.8);
+    line-height: 1.5;
+}
+.step-num {
+    background: #f39c12;
+    color: #000;
+    font-weight: 700;
+    font-size: 12px;
+    width: 22px; height: 22px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    margin-top: 1px;
+}
+
+.common-mistakes h4 { font-size: 14px; color: #e74c3c; margin-bottom: 10px; }
+.mistake-item {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 8px;
+    font-size: 13px;
+    color: rgba(255,255,255,0.75);
+    line-height: 1.5;
+}
+.mistake-icon { color: #e74c3c; flex-shrink: 0; }
+
+.variations-box {
+    background: rgba(255,255,255,0.04);
+    border-radius: 8px;
+    padding: 14px 16px;
+    margin-top: 16px;
+}
+.variations-box h4 { font-size: 13px; color: #f39c12; margin-bottom: 8px; }
+.variations-box ul { padding-left: 18px; }
+.variations-box li { font-size: 13px; color: rgba(255,255,255,0.7); margin-bottom: 4px; }
+
+/* difficulty badge */
+.diff-beginner { color: #2ecc71; }
+.diff-intermediate { color: #f39c12; }
+.diff-advanced { color: #e74c3c; }
+
+/* ── WEEKLY PROGRAMS ── */
+.program-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+}
+.prog-card {
+    background: #111;
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 14px;
+    overflow: hidden;
+    transition: 0.3s;
+}
+.prog-card:hover { border-color: #f39c12; transform: translateY(-4px); }
+.prog-banner {
+    height: 8px;
+}
+.prog-body { padding: 20px 22px; }
+.prog-body h3 { font-size: 17px; margin-bottom: 6px; }
+.prog-body p  { font-size: 13px; color: rgba(255,255,255,0.5); margin-bottom: 14px; line-height: 1.5; }
+.prog-meta { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 16px; }
+.prog-tag {
+    font-size: 12px;
+    padding: 3px 10px;
+    border-radius: 10px;
+    background: rgba(255,255,255,0.07);
+    color: rgba(255,255,255,0.65);
+}
+.prog-days { border-top: 1px solid rgba(255,255,255,0.07); padding-top: 14px; }
+.prog-day-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+    padding: 5px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+    color: rgba(255,255,255,0.75);
+}
+.prog-day-row:last-child { border-bottom: none; }
+.prog-day-name { color: #f39c12; font-weight: 600; }
+
+@media (max-width: 600px) {
+    .planner-card { padding: 20px 16px; }
+    .modal-body   { padding: 18px; }
+    .info-grid    { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav>
+    <h2 class="logo">FITNESS</h2>
+    <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="diet.html">Diet</a></li>
+        <li><a href="exercise.html">Exercise</a></li>
+        <li><a href="supplements.html">Supplements</a></li>
+        <li><a href="accessories.html">Accessories</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="login.html">Login</a></li>
+        <li><a href="signup.html">Signup</a></li>
+    </ul>
+</nav>
+
+<div class="page-header">
+    <h1>💪 Exercise & Workout Planner</h1>
+    <p>Build a personalised weekly program · Explore 20+ exercises with full form guides</p>
+</div>
+
+<!-- TABS -->
+<div class="tabs">
+    <button class="tab-btn active" onclick="switchTab('planner')">🗓️ Workout Planner</button>
+    <button class="tab-btn"        onclick="switchTab('library')">📚 Exercise Library</button>
+    <button class="tab-btn"        onclick="switchTab('programs')">🏆 Weekly Programs</button>
+</div>
+
+<!-- ══════════════════════════════════════════
+     TAB 1 — WORKOUT PLANNER
+══════════════════════════════════════════ -->
+<div id="tab-planner" class="panel active">
+
+    <div class="planner-card">
+        <h2>⚙️ Build Your Personalised Weekly Plan</h2>
+        <div class="planner-grid">
+
+            <div class="form-group">
+                <label>Fitness Goal</label>
+                <select id="pGoal">
+                    <option value="fat_loss">Fat Loss</option>
+                    <option value="muscle_gain">Muscle Gain</option>
+                    <option value="strength">Strength</option>
+                    <option value="endurance">Endurance</option>
+                    <option value="general">General Fitness</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Experience Level</label>
+                <select id="pLevel">
+                    <option value="beginner">Beginner (0–6 months)</option>
+                    <option value="intermediate">Intermediate (6m–2yr)</option>
+                    <option value="advanced">Advanced (2+ years)</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Days Per Week</label>
+                <select id="pDays">
+                    <option value="3">3 Days</option>
+                    <option value="4">4 Days</option>
+                    <option value="5" selected>5 Days</option>
+                    <option value="6">6 Days</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Session Duration</label>
+                <select id="pDuration">
+                    <option value="30">30 Minutes</option>
+                    <option value="45">45 Minutes</option>
+                    <option value="60" selected>60 Minutes</option>
+                    <option value="90">90 Minutes</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Equipment</label>
+                <select id="pEquip">
+                    <option value="full">Full Gym</option>
+                    <option value="dumbbells">Dumbbells Only</option>
+                    <option value="bodyweight">Bodyweight Only</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Split Type</label>
+                <select id="pSplit">
+                    <option value="ppl">Push / Pull / Legs</option>
+                    <option value="upper_lower">Upper / Lower</option>
+                    <option value="full_body">Full Body</option>
+                    <option value="bro">Bro Split (1 muscle/day)</option>
+                </select>
+            </div>
+
+        </div>
+        <button class="gen-btn" onclick="generatePlan()">🔥 Generate My Workout Plan</button>
+    </div>
+
+    <!-- Results -->
+    <div id="weekPlan">
+        <div class="plan-summary" id="planSummary"></div>
+        <div class="week-header" id="weekGrid"></div>
+    </div>
+
+</div>
+
+<!-- ══════════════════════════════════════════
+     TAB 2 — EXERCISE LIBRARY
+══════════════════════════════════════════ -->
+<div id="tab-library" class="panel">
+
+    <div class="lib-controls">
+        <select id="filterMuscle" onchange="filterLibrary()">
+            <option value="all">All Muscles</option>
+            <option value="chest">Chest</option>
+            <option value="back">Back</option>
+            <option value="shoulders">Shoulders</option>
+            <option value="biceps">Biceps</option>
+            <option value="triceps">Triceps</option>
+            <option value="legs">Legs</option>
+            <option value="glutes">Glutes</option>
+            <option value="core">Core</option>
+        </select>
+        <select id="filterLevel" onchange="filterLibrary()">
+            <option value="all">All Levels</option>
+            <option value="Beginner">Beginner</option>
+            <option value="Intermediate">Intermediate</option>
+            <option value="Advanced">Advanced</option>
+        </select>
+        <select id="filterEquip" onchange="filterLibrary()">
+            <option value="all">All Equipment</option>
+            <option value="None">Bodyweight</option>
+            <option value="Barbell">Barbell</option>
+            <option value="Dumbbells">Dumbbells</option>
+            <option value="Cable">Cable</option>
+        </select>
+        <input type="text" id="searchEx" placeholder="🔍 Search exercises..." oninput="filterLibrary()">
+    </div>
+
+    <div class="exercise-grid" id="exerciseGrid"></div>
+
+</div>
+
+<!-- ══════════════════════════════════════════
+     TAB 3 — WEEKLY PROGRAMS
+══════════════════════════════════════════ -->
+<div id="tab-programs" class="panel">
+    <div class="program-cards" id="programCards"></div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     EXERCISE DETAIL MODAL
+══════════════════════════════════════════ -->
+<div id="exModal" class="modal" onclick="closeModal(event)">
+    <div class="modal-box">
+        <span class="modal-close" onclick="closeModalBtn()">✕</span>
+        <img id="mImg" class="modal-img" src="" alt="">
+        <div class="modal-body">
+            <div class="modal-tags" id="mTags"></div>
+            <div class="modal-title" id="mTitle"></div>
+            <div class="modal-desc"  id="mDesc"></div>
+
+            <div class="info-grid">
+                <div class="info-box"><div class="i-label">Primary Muscles</div><div class="i-val" id="mPrimary"></div></div>
+                <div class="info-box"><div class="i-label">Secondary Muscles</div><div class="i-val" id="mSecondary"></div></div>
+                <div class="info-box"><div class="i-label">Sets × Reps</div><div class="i-val" id="mSets"></div></div>
+                <div class="info-box"><div class="i-label">Rest Period</div><div class="i-val" id="mRest"></div></div>
+                <div class="info-box"><div class="i-label">Calories Burned</div><div class="i-val" id="mCal"></div></div>
+                <div class="info-box"><div class="i-label">Equipment</div><div class="i-val" id="mEquip"></div></div>
+            </div>
+
+            <div class="steps-list">
+                <h4>📋 Step-by-Step Form</h4>
+                <div id="mSteps"></div>
+            </div>
+
+            <div class="common-mistakes">
+                <h4>⚠️ Common Mistakes</h4>
+                <div id="mMistakes"></div>
+            </div>
+
+            <div class="variations-box">
+                <h4>🔄 Variations & Progressions</h4>
+                <ul id="mVariations"></ul>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+// ══════════════════════════════════════════
+//  EXERCISE DATABASE
+// ══════════════════════════════════════════
+const exercises = [
+  {
+    id:"bench", name:"Barbell Bench Press", muscle:"chest", img:"images/bench.jpg",
+    primary:"Pectorals (Sternal head)", secondary:"Anterior Deltoid, Triceps",
+    level:"Intermediate", equipment:"Barbell", sets:"4×6-10 reps", rest:"90-120 sec", calories:"80-120 kcal",
+    desc:"The king of chest exercises. A horizontal push that maximises pectoral muscle fibre recruitment and builds raw pressing strength.",
+    steps:["Lie flat on bench, feet firmly on floor. Grip bar slightly wider than shoulder-width (about 1.5× shoulder width).","Unrack the bar, hold it directly above your chest with arms fully extended. Maintain a slight arch in lower back.","Take a deep breath, brace your core and lats. Slowly lower the bar in a slight arc to your lower chest (nipple line). Take 2-3 seconds.","Touch or slightly hover above the chest, then explosively press back up. Exhale as you push. Lock out at the top.","Keep shoulder blades retracted and depressed throughout — never let them shrug up."],
+    mistakes:["Bouncing bar off the chest — reduces control and risks injury","Flaring elbows to 90° — place excessive stress on shoulder joint. Keep elbows at 45-75°","Lifting hips off bench — reduces stability and shifts load away from chest","Not using leg drive — pressing your feet into the floor generates whole-body tension"],
+    variations:["Dumbbell Bench Press (greater range of motion)","Incline Bench Press (upper chest emphasis)","Decline Bench Press (lower chest emphasis)","Close-Grip Bench Press (triceps emphasis)","Paused Bench Press (strength development)"]
+  },
+  {
+    id:"push", name:"Push-Ups", muscle:"chest", img:"images/push.jpg",
+    primary:"Pectorals", secondary:"Anterior Deltoid, Triceps, Core",
+    level:"Beginner", equipment:"None", sets:"3×12-20 reps", rest:"45-60 sec", calories:"50-80 kcal",
+    desc:"The most accessible chest exercise. Builds pushing strength, core stability, and body control with zero equipment.",
+    steps:["Start in a high plank: hands slightly wider than shoulder-width, wrists directly under shoulders, body in a straight line from head to heels.","Engage your core, glutes, and quads. This is not just an upper-body exercise.","Slowly lower your chest toward the floor, elbows pointing back at roughly 45°. Take 2 seconds to descend.","Lower until your chest is 2-3cm from the floor. Do not let your hips sag or pike up.","Explosively push the floor away, fully extending your arms. Repeat without losing body alignment."],
+    mistakes:["Hips sagging — this compresses the lower back. Keep a rigid plank throughout","Partial range of motion — going only halfway down builds less muscle","Elbows flaring wide — rotates the shoulder dangerously; keep them at ~45°","Head drooping forward — keep neck neutral, eyes looking slightly ahead of hands"],
+    variations:["Knee Push-Ups (easier regression)","Diamond Push-Ups (triceps focus)","Wide-Grip Push-Ups (chest stretch)","Decline Push-Ups (upper chest)","Archer Push-Ups (unilateral progression)","One-Arm Push-Up (advanced)"]
+  },
+  {
+    id:"squat", name:"Barbell Back Squat", muscle:"legs", img:"images/squats.jpg",
+    primary:"Quadriceps, Glutes", secondary:"Hamstrings, Adductors, Erector Spinae, Core",
+    level:"Intermediate", equipment:"Barbell", sets:"4×5-8 reps", rest:"2-3 min", calories:"100-150 kcal",
+    desc:"The most effective lower-body compound movement. Builds quad and glute mass, improves athletic performance, and increases total-body strength.",
+    steps:["Set the bar at upper-chest height on the rack. Step under and position it on your upper traps (high bar) or rear delts (low bar). Grip slightly wider than shoulder-width.","Unrack the bar, take 2 steps back. Set feet shoulder-width apart, toes pointed 15-30° outward.","Take a deep breath into your belly (Valsalva manoeuvre), brace your core hard. Begin descent by pushing hips back and bending knees simultaneously.","Descend until hip crease is below the top of the knee ('below parallel'). Keep torso as upright as possible. Knees track over toes.","Drive through the whole foot (especially the heel), extend hips and knees simultaneously to stand up. Exhale at the top."],
+    mistakes:["Knee cave (valgus collapse) — push knees out actively throughout the movement","Forward lean — often caused by tight ankles or hips; work on mobility","Rising on toes — keep full foot contact; elevate heels if ankle mobility is limited","Squatting in a smith machine only — reduces glute and stabiliser muscle activation"],
+    variations:["Goblet Squat (beginner-friendly, teaches pattern)","Front Squat (greater quad emphasis)","Bulgarian Split Squat (unilateral, corrects imbalances)","Hack Squat","Pistol Squat (advanced bodyweight)","Box Squat (strength & depth control)"]
+  },
+  {
+    id:"lunge", name:"Dumbbell Lunges", muscle:"legs", img:"images/lunges.jpg",
+    primary:"Quadriceps, Glutes", secondary:"Hamstrings, Calves, Core",
+    level:"Beginner", equipment:"Dumbbells", sets:"3×10-12 reps each leg", rest:"60 sec", calories:"70-100 kcal",
+    desc:"An essential unilateral leg exercise that builds single-leg strength, corrects left-right imbalances, and improves balance and coordination.",
+    steps:["Stand tall holding dumbbells at your sides, feet hip-width apart.","Step forward with your right foot approximately 60-70cm. Keep torso upright throughout.","Lower your back knee toward the floor in a controlled manner. Front shin should be nearly vertical. Take 2 seconds to descend.","Hover back knee 2-3cm off the floor at the bottom. Front thigh should be parallel to floor.","Drive through the front heel to return to starting position. Alternate legs each rep."],
+    mistakes:["Front knee caving inward — push knee outward, tracking over second toe","Leaning forward excessively — keep chest up and core braced","Taking too short a step — causes front knee to shoot past the toes under load","Looking down — keep eyes forward to maintain an upright posture"],
+    variations:["Walking Lunges (increases metabolic demand)","Reverse Lunges (less knee stress, same muscle activation)","Lateral Lunges (frontal plane, groin and glute med)","Deficit Reverse Lunges (greater ROM)","Barbell Lunges (progressive overload)"]
+  },
+  {
+    id:"bicep", name:"Barbell Bicep Curl", muscle:"biceps", img:"images/Biceps.jpg",
+    primary:"Biceps Brachii (long & short head)", secondary:"Brachialis, Brachioradialis",
+    level:"Beginner", equipment:"Barbell", sets:"3×10-12 reps", rest:"60 sec", calories:"40-60 kcal",
+    desc:"The most direct bicep-building exercise. Allows maximal loading of the bicep through a full range of motion.",
+    steps:["Stand with feet shoulder-width apart, holding a barbell with an underhand grip (supinated), hands at hip width.","Press your elbows firmly against your sides. They should not move forward or flare out during the rep.","Curl the bar upward by contracting the biceps. Take 1-2 seconds to lift. Squeeze hard at the top.","At the top, the bar should be near your upper chest/chin level. Hold the contraction for 1 second.","Lower the bar slowly over 3 seconds back to full arm extension. Full extension is crucial for complete muscle recruitment."],
+    mistakes:["Swinging the torso back to initiate the curl — this uses momentum, not muscle. If you must swing, the weight is too heavy.","Partial reps — not fully extending at the bottom means the lower portion of the muscle is never trained","Elbows drifting forward at the top — changes the exercise to a front raise, reducing bicep tension","Wrist curling — keep wrists neutral throughout"],
+    variations:["EZ-Bar Curl (reduces wrist strain)","Dumbbell Alternating Curl (greater supination)","Hammer Curl (brachialis and brachioradialis)","Incline Dumbbell Curl (greater stretch on long head)","Concentration Curl (peak contraction)","Cable Curl (constant tension throughout ROM)"]
+  },
+  {
+    id:"tricep", name:"Tricep Dips", muscle:"triceps", img:"images/dips.jpg",
+    primary:"Triceps Brachii (all 3 heads)", secondary:"Anterior Deltoid, Pectorals",
+    level:"Intermediate", equipment:"Dip Bars / Bench", sets:"3×8-12 reps", rest:"60-90 sec", calories:"50-80 kcal",
+    desc:"One of the most effective tricep mass builders. The dip is to triceps what the curl is to biceps — a compound movement that hits all three heads.",
+    steps:["Grip the parallel bars with arms fully extended, body in a straight vertical line. Cross ankles behind you.","Lean your torso very slightly forward (10-15°). This shifts focus onto the triceps rather than the chest.","Lower your body by bending your elbows, keeping them pointing straight back (not flaring out). Descend until upper arms are parallel to the floor.","Pause at the bottom, then press explosively upward, squeezing the triceps, until arms are fully locked out.","For bench dips: place hands behind you on a bench, feet extended forward. Same elbow mechanics apply."],
+    mistakes:["Flaring elbows outward — shifts load to the chest and strains the shoulder joint","Leaning too far forward — turns the movement into a chest dip; stay more upright for triceps","Partial range of motion — go deep enough so upper arms reach parallel with the floor","Shrugging the shoulders — keep shoulders depressed throughout"],
+    variations:["Bench Dips (beginner-friendly)","Weighted Dips (belt with plates)","Machine Dip","Close-Grip Bench Press (alternative if shoulder issues exist)","Skull Crushers (isolates long head)"]
+  },
+  {
+    id:"pull", name:"Pull-Ups", muscle:"back", img:"images/pull.jpg",
+    primary:"Latissimus Dorsi", secondary:"Biceps, Rear Deltoid, Rhomboids, Core",
+    level:"Intermediate", equipment:"Pull-Up Bar", sets:"4×max reps (aim 6-10)", rest:"90-120 sec", calories:"80-110 kcal",
+    desc:"The upper-body compound exercise with the greatest lat activation. Builds a wide, V-tapered back while also developing impressive arm strength.",
+    steps:["Hang from the bar with an overhand grip (pronated), hands slightly wider than shoulder-width. Full dead hang to start.","Depress and retract your shoulder blades before you begin — imagine trying to put your shoulder blades in your back pockets.","Initiate the pull by driving your elbows down toward your hips, NOT by pulling with your arms. Think 'elbows to floor'.","Pull until your chin clears the bar or, ideally, your chest touches the bar. Squeeze the lats at the top.","Lower yourself under complete control over 2-3 seconds until arms are fully extended. Do not let go of lat engagement at the bottom."],
+    mistakes:["Kipping (swinging) — builds momentum, not muscle; reduces lat development","Half reps — not reaching full arm extension removes the lats' most stretched position","Pulling with the arms — focus on the lats driving the movement; arms are hooks","Shrugging at the top — keep shoulders packed throughout the entire set"],
+    variations:["Chin-Ups (supinated grip — greater bicep involvement)","Neutral-Grip Pull-Ups (easiest on the shoulder joint)","Band-Assisted Pull-Ups (progressive regression)","Lat Pulldown (machine alternative)","Weighted Pull-Ups (belt)","Typewriter Pull-Ups (lateral movement at top)"]
+  },
+  {
+    id:"row", name:"Barbell Bent-Over Row", muscle:"back", img:"images/pull.jpg",
+    primary:"Latissimus Dorsi, Rhomboids, Traps", secondary:"Biceps, Rear Deltoid, Erector Spinae",
+    level:"Intermediate", equipment:"Barbell", sets:"4×6-10 reps", rest:"90-120 sec", calories:"90-130 kcal",
+    desc:"The most effective horizontal back exercise. Builds thickness across the entire upper back and is essential for a balanced physique.",
+    steps:["Stand with feet hip-width apart, barbell over mid-foot. Hinge at the hips until torso is roughly 45° from horizontal (or more parallel for maximum lat stretch).","Grip the bar slightly wider than shoulder-width with an overhand grip. Keep lower back flat — not rounded.","Brace core hard. Pull the bar toward your lower abdomen (navel area) by driving elbows back and squeezing shoulder blades together.","At the top, hold for 1 second with a full back contraction. Bar should contact or hover near your navel.","Lower the bar under control. Maintain hip hinge position throughout the entire set."],
+    mistakes:["Rounding the lower back — creates serious injury risk; never row with a rounded spine","Jerking the bar up with momentum — reduce the weight; strict form builds more muscle","Pulling to the chest (like a pull-up) — shifts to the upper traps; pull to the navel for lats","Standing too upright — changes the movement to an upright row; maintain the hinge"],
+    variations:["Dumbbell Single-Arm Row (reduces lower back stress)","Pendlay Row (dead-stop each rep — builds power)","T-Bar Row","Seated Cable Row","Meadows Row","Yates Row (underhand grip, more bicep)"]
+  },
+  {
+    id:"dead", name:"Conventional Deadlift", muscle:"back", img:"images/dead.jpg",
+    primary:"Erector Spinae, Glutes, Hamstrings", secondary:"Traps, Lats, Core, Quadriceps, Forearms",
+    level:"Advanced", equipment:"Barbell", sets:"4×3-6 reps", rest:"3-5 min", calories:"120-180 kcal",
+    desc:"The most effective total-body strength exercise in existence. No other movement recruits as much muscle mass or allows as much progressive overload.",
+    steps:["Approach the bar with feet hip-width apart, bar over the mid-foot (about 2.5cm from your shins). Stand with toes slightly out.","Hinge at the hips and grip the bar just outside your legs (double overhand or mixed grip). Pull the slack out of the bar before lifting.","Take a deep breath, brace your core maximally (Valsalva). Push the floor away with your legs while simultaneously keeping the bar close to your body.","As the bar passes your knees, drive your hips forward to reach full lockout. Squeeze glutes at the top. Stand tall — do not hyperextend.","Hinge at the hips, push them back, and lower the bar in the same path. Maintain a flat back throughout the entire descent."],
+    mistakes:["Rounding the lower back — the most dangerous mistake; always maintain a neutral spine","Jerking the bar off the floor — creates spinal flexion under load; take the slack out slowly, then accelerate","Bar drifting away from the body — creates a longer moment arm and massive lower back strain; keep the bar dragging up your shins","Looking up excessively — strains the cervical spine; keep a neutral neck with eyes forward"],
+    variations:["Romanian Deadlift (hip hinge, hamstring emphasis)","Sumo Deadlift (wider stance, greater glute activation)","Trap Bar / Hex Bar Deadlift (easier on lower back — good for beginners)","Stiff-Leg Deadlift","Single-Leg RDL (unilateral balance and hamstring)","Deficit Deadlift (greater ROM, strength development)"]
+  },
+  {
+    id:"ohp", name:"Overhead Press (OHP)", muscle:"shoulders", img:"images/bench.jpg",
+    primary:"Anterior & Lateral Deltoid", secondary:"Triceps, Upper Traps, Serratus Anterior, Core",
+    level:"Intermediate", equipment:"Barbell", sets:"4×6-10 reps", rest:"90 sec", calories:"70-100 kcal",
+    desc:"The definitive shoulder builder. The OHP develops full, round deltoids and builds the pressing foundation for all upper-body work.",
+    steps:["Grip the bar just wider than shoulder-width, bar resting on your front delts. Elbows slightly in front of the bar (not pointing straight down).","Stand with feet shoulder-width, core and glutes braced hard. This is a full-body exercise — tense everything.","Press the bar straight up, moving your head back slightly to let the bar pass your face, then immediately move your head back under as the bar passes.","Lock the bar out directly over your ears, not in front of your head. Arms fully extended at the top.","Lower the bar under control back to your front delts. Reset your breath and brace for the next rep."],
+    mistakes:["Pressing in front of the head — creates a forward moment arm; press straight up and lock out over the ears","Leaning back excessively — turns it into an incline press; keep the torso vertical","Not bracing the core — leads to lower back hyperextension under load","Flaring elbows too wide at the bottom — take a grip slightly wider than shoulder-width, elbows at ~45°"],
+    variations:["Dumbbell Shoulder Press (greater ROM, corrects imbalances)","Arnold Press (hits all 3 heads)","Push Press (leg drive for heavier loads)","Seated DB Press (removes leg drive for stricter delts)","Lateral Raises (lateral head isolation)","Face Pulls (rear delt and external rotation)"]
+  },
+  {
+    id:"plank", name:"Plank", muscle:"core", img:"images/plank.jpg",
+    primary:"Transverse Abdominis, Rectus Abdominis", secondary:"Obliques, Erector Spinae, Glutes, Shoulder Stabilisers",
+    level:"Beginner", equipment:"None", sets:"3×30-90 sec", rest:"30-45 sec", calories:"30-50 kcal",
+    desc:"The most effective isometric core exercise. Builds deep core stability that directly transfers to every compound lift and athletic movement.",
+    steps:["Forearm plank: place forearms on the floor, elbows directly below shoulders, hands flat or clasped together.","Rise onto your toes, creating a straight rigid line from head to heels. Feet hip-width apart.","Engage your core by trying to 'pull your belly button toward your spine'. Squeeze your glutes and quads.","Push your forearms into the floor and think about trying to drag your elbows toward your toes (they don't move — this increases abdominal engagement).","Hold the position. Breathe normally. Do not let the hips drop or pike. Stop when form breaks down."],
+    mistakes:["Hips sagging — the most common mistake; drop to your knees before allowing a sag","Hips piking up — this takes the core out of the exercise","Holding your breath — breathe steadily throughout","Looking up — keep neck neutral, eyes looking at the floor just in front of your hands"],
+    variations:["High Plank (hands instead of forearms — wrist strength)","Side Plank (oblique focus)","Plank with Shoulder Taps (anti-rotation)","RKC Plank (maximally braced — harder than it looks)","Ab Wheel Rollout (dynamic progression)","Dragon Flag (advanced)"]
+  },
+  {
+    id:"crunch", name:"Ab Crunch", muscle:"core", img:"images/cru.jpg",
+    primary:"Rectus Abdominis", secondary:"Obliques, Hip Flexors",
+    level:"Beginner", equipment:"None", sets:"3×15-25 reps", rest:"30-45 sec", calories:"30-50 kcal",
+    desc:"A direct rectus abdominis exercise. Most effective when performed with full control and proper spine flexion rather than hip flexion.",
+    steps:["Lie on your back, knees bent at 90°, feet flat on floor. Place fingertips lightly at your temples — do not interlace fingers behind your head.","Flatten your lower back against the floor by tilting your pelvis slightly. This engages the abs before you even move.","Exhale and curl your ribcage toward your pelvis — the movement is SPINAL FLEXION, not sitting up. Your lower back stays on the floor.","Raise your shoulder blades off the floor. Hold for 1-2 seconds at the top, really squeezing the abs.","Inhale as you slowly lower back down. Do not relax completely between reps — maintain tension."],
+    mistakes:["Pulling the neck forward with the hands — this risks cervical strain; hands are only for light support","Using hip flexors to sit up — the lower back should stay on the ground; only the shoulder blades lift","Moving too fast — momentum removes tension from the abs; slow and controlled is always better","Not fully exhaling at the top — a full exhale maximises abdominal contraction"],
+    variations:["Decline Crunch (greater resistance from gravity)","Cable Crunch (progressive overload for abs)","Reverse Crunch (lower ab focus)","Bicycle Crunch (obliques)","Leg Raises (hip flexors + lower abs)","Hanging Leg Raises (advanced)"]
+  },
+  {
+    id:"rdl", name:"Romanian Deadlift (RDL)", muscle:"legs", img:"images/dead.jpg",
+    primary:"Hamstrings, Glutes", secondary:"Erector Spinae, Adductors",
+    level:"Intermediate", equipment:"Barbell", sets:"3×8-12 reps", rest:"90 sec", calories:"80-120 kcal",
+    desc:"The single best exercise for hamstring and glute development. The RDL teaches the hip hinge pattern and builds the posterior chain essential for athletic performance.",
+    steps:["Stand holding a barbell at hip level, overhand grip, feet hip-width apart. Bar rests against thighs.","Push your hips back while keeping a slight bend in the knees (not a squat). Lower the bar along your legs, maintaining close contact.","Keep your back flat and chest up. Lower until you feel a strong stretch in your hamstrings (usually just below the knee for most people).","Pause at the bottom for 1 second. Drive your hips forward to return to standing — think of squeezing your glutes to 'push your hips through'.","At the top, stand tall and squeeze glutes fully before beginning the next rep."],
+    mistakes:["Rounding the lower back — always maintain a neutral spine; reduce weight if you can't","Bending the knees too much — this turns it into a deadlift; keep the slight consistent bend","Lowering the bar away from the body — maintain bar contact with the legs throughout","Squatting down instead of hinging — the movement is entirely at the hip joint, not the knees"],
+    variations:["Single-Leg RDL (addresses imbalances, requires balance)","Dumbbell RDL (easier to learn)","Cable Pull-Through (hip hinge pattern teaching)","Glute Ham Raise","Nordic Hamstring Curl","Good Mornings (similar posterior chain loading)"]
+  },
+  {
+    id:"lat", name:"Lat Pulldown", muscle:"back", img:"images/pull.jpg",
+    primary:"Latissimus Dorsi", secondary:"Biceps, Rear Deltoid, Teres Major",
+    level:"Beginner", equipment:"Cable", sets:"3×10-12 reps", rest:"60-90 sec", calories:"60-90 kcal",
+    desc:"The machine-based alternative to pull-ups. Ideal for beginners building back width, or advanced lifters adding volume without fatigue accumulating as fast as bodyweight pull-ups.",
+    steps:["Sit at the lat pulldown machine, secure your thighs under the pad. Grip the bar wider than shoulder-width with an overhand grip.","Lean back slightly (about 10-15°) and depress your shoulder blades before pulling. This is crucial.","Pull the bar toward your upper chest by driving your elbows down and back — imagine cracking a walnut between your shoulder blades.","Touch the bar lightly to your upper chest/clavicle area. Hold for 1 second, squeezing the lats.","Slowly extend your arms back to the starting position over 2-3 seconds, allowing a full lat stretch at the top."],
+    mistakes:["Pulling behind the neck — places extreme stress on the cervical spine; always pull to the front","Using too much weight and leaning back excessively — turns it into a row","Not depressing the shoulder blades first — results in traps doing most of the work","Letting the bar fly up at the top — maintain control and get the full stretch"],
+    variations:["Close-Grip Lat Pulldown (longer ROM, more bicep)","Neutral-Grip Pulldown","Single-Arm Lat Pulldown","Straight-Arm Pulldown (isolates lats with no bicep help)","Pull-Ups (progression)"]
+  },
+  {
+    id:"calves", name:"Standing Calf Raise", muscle:"legs", img:"images/squats.jpg",
+    primary:"Gastrocnemius", secondary:"Soleus",
+    level:"Beginner", equipment:"None / Machine", sets:"4×15-20 reps", rest:"45-60 sec", calories:"30-50 kcal",
+    desc:"The only direct calf exercise. Calves require high volume and full range of motion to grow — they are worked heavily during walking and require a training stimulus beyond daily activity.",
+    steps:["Stand with the balls of your feet on a raised surface (step or calf raise platform), heels hanging off the edge.","Lower your heels as far below the platform as possible — this full stretch is non-negotiable for calf development.","Pause at the bottom for 1 second. Then push up onto your toes as high as possible, squeezing the calves maximally at the top.","Hold the top position for 1-2 seconds. The slowness and the full range of motion is what makes calf raises effective.","Lower under full control. Do not bounce — the stretch-shortening cycle makes calf raises too easy and reduces muscle stimulus."],
+    mistakes:["Partial range of motion — calves only grow with a full stretch at the bottom and a full contraction at the top","Bouncing — eliminates time under tension; the most common reason for poor calf development","Too fast — calves are endurance-dominant muscle fibres; slow, high-rep work is more effective","Doing seated and standing — gastrocnemius (standing) and soleus (seated) are both important; train both"],
+    variations:["Seated Calf Raise (soleus focus)","Single-Leg Calf Raise (doubles the load)","Leg Press Calf Raise (easy loading)","Donkey Calf Raise (classic bodybuilding variation)"]
+  }
+];
+
+// ══════════════════════════════════════════
+//  TAB SWITCHING
+// ══════════════════════════════════════════
+function switchTab(tab) {
+    document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById('tab-' + tab).classList.add('active');
+    event.target.classList.add('active');
+    if (tab === 'library')  renderLibrary(exercises);
+    if (tab === 'programs') renderPrograms();
+}
+
+// ══════════════════════════════════════════
+//  WORKOUT PLANNER
+// ══════════════════════════════════════════
+const splitTemplates = {
+    ppl: {
+        5: [
+            { name:"Push",       focus:"Chest · Shoulders · Triceps",  exIds:["bench","ohp","tricep"]   },
+            { name:"Pull",       focus:"Back · Biceps",                exIds:["pull","row","bicep","lat"] },
+            { name:"Legs",       focus:"Quads · Glutes · Hamstrings",  exIds:["squat","lunge","rdl","calves"] },
+            { name:"Push",       focus:"Chest · Shoulders · Triceps",  exIds:["bench","ohp","tricep"]   },
+            { name:"Pull",       focus:"Back · Biceps · Core",         exIds:["dead","pull","bicep","plank"] }
+        ],
+        6: [
+            { name:"Push",  focus:"Chest · Shoulders · Triceps", exIds:["bench","ohp","tricep"] },
+            { name:"Pull",  focus:"Back · Biceps",                exIds:["pull","row","bicep","lat"] },
+            { name:"Legs",  focus:"Quads · Glutes · Hamstrings",  exIds:["squat","lunge","rdl","calves"] },
+            { name:"Push",  focus:"Chest · Shoulders · Triceps",  exIds:["bench","ohp","tricep"] },
+            { name:"Pull",  focus:"Back · Biceps · Core",          exIds:["dead","pull","bicep","plank"] },
+            { name:"Legs",  focus:"Legs · Core",                   exIds:["squat","rdl","lunge","crunch","plank"] }
+        ],
+        4: [
+            { name:"Push", focus:"Chest · Shoulders · Triceps", exIds:["bench","ohp","tricep"] },
+            { name:"Pull", focus:"Back · Biceps",               exIds:["pull","row","bicep"] },
+            { name:"Legs", focus:"Quads · Glutes · Hamstrings", exIds:["squat","lunge","rdl"] },
+            { name:"Push+Pull", focus:"Upper Body",             exIds:["bench","pull","ohp","bicep","tricep"] }
+        ],
+        3: [
+            { name:"Push", focus:"Chest · Shoulders · Triceps", exIds:["bench","ohp","tricep"] },
+            { name:"Pull", focus:"Back · Biceps",               exIds:["pull","row","bicep"] },
+            { name:"Legs", focus:"Quads · Glutes · Hamstrings", exIds:["squat","lunge","rdl"] }
+        ]
+    },
+    upper_lower: {
+        4: [
+            { name:"Upper A", focus:"Chest · Back",            exIds:["bench","pull","ohp","row"] },
+            { name:"Lower A", focus:"Quads · Hamstrings",      exIds:["squat","rdl","lunge","calves"] },
+            { name:"Upper B", focus:"Shoulders · Arms",        exIds:["ohp","pull","bicep","tricep"] },
+            { name:"Lower B", focus:"Glutes · Core",           exIds:["dead","rdl","lunge","plank"] }
+        ],
+        3: [
+            { name:"Upper",   focus:"Chest · Back · Shoulders", exIds:["bench","pull","ohp","row"] },
+            { name:"Lower",   focus:"Quads · Hamstrings · Glutes", exIds:["squat","rdl","lunge","calves"] },
+            { name:"Full",    focus:"Full Body",                exIds:["dead","bench","pull","squat","plank"] }
+        ]
+    },
+    full_body: {
+        3: [
+            { name:"Full Body A", focus:"Strength Focus",    exIds:["squat","bench","dead","pull","plank"] },
+            { name:"Full Body B", focus:"Volume Focus",      exIds:["lunge","ohp","row","bicep","crunch"] },
+            { name:"Full Body C", focus:"Hypertrophy Focus", exIds:["rdl","bench","pull","tricep","plank"] }
+        ],
+        4: [
+            { name:"Full Body A", focus:"Lower Dominant",    exIds:["squat","dead","lunge","bench","pull"] },
+            { name:"Full Body B", focus:"Upper Dominant",    exIds:["bench","ohp","pull","row","squat"] },
+            { name:"Full Body C", focus:"Posterior Chain",   exIds:["dead","rdl","pull","row","plank"] },
+            { name:"Full Body D", focus:"Anterior Chain",    exIds:["squat","bench","ohp","bicep","crunch"] }
+        ]
+    },
+    bro: {
+        5: [
+            { name:"Chest",     focus:"Pectorals",          exIds:["bench","push"] },
+            { name:"Back",      focus:"Lats · Traps",       exIds:["pull","row","lat","dead"] },
+            { name:"Shoulders", focus:"Deltoids",           exIds:["ohp"] },
+            { name:"Arms",      focus:"Biceps · Triceps",   exIds:["bicep","tricep"] },
+            { name:"Legs",      focus:"Quads · Hams · Glutes", exIds:["squat","rdl","lunge","calves"] }
+        ],
+        6: [
+            { name:"Chest",     focus:"Pectorals",          exIds:["bench","push"] },
+            { name:"Back",      focus:"Lats · Traps",       exIds:["pull","row","lat","dead"] },
+            { name:"Shoulders", focus:"Deltoids",           exIds:["ohp"] },
+            { name:"Arms",      focus:"Biceps · Triceps",   exIds:["bicep","tricep"] },
+            { name:"Legs",      focus:"Quads · Hams · Glutes", exIds:["squat","rdl","lunge","calves"] },
+            { name:"Core",      focus:"Abs · Core",         exIds:["plank","crunch"] }
+        ]
+    }
+};
+
+const setsRepsByGoal = {
+    fat_loss:    { sets:"3", reps:"12-15", rest:"30-45 sec", note:"Short rest to keep heart rate elevated" },
+    muscle_gain: { sets:"4", reps:"8-12",  rest:"60-90 sec", note:"Moderate rest for hypertrophy" },
+    strength:    { sets:"5", reps:"3-6",   rest:"3-5 min",   note:"Long rest to fully recover for heavy loads" },
+    endurance:   { sets:"2-3", reps:"15-20", rest:"20-30 sec", note:"Minimal rest for muscular endurance" },
+    general:     { sets:"3", reps:"10-12", rest:"60 sec",    note:"Balanced protocol for general fitness" }
+};
+
+function generatePlan() {
+    const goal     = document.getElementById("pGoal").value;
+    const level    = document.getElementById("pLevel").value;
+    const days     = +document.getElementById("pDays").value;
+    const duration = +document.getElementById("pDuration").value;
+    const equip    = document.getElementById("pEquip").value;
+    const split    = document.getElementById("pSplit").value;
+
+    const sr = setsRepsByGoal[goal];
+
+    // Get template
+    let splitData = splitTemplates[split];
+    let template  = splitData[days] || splitData[Object.keys(splitData)[0]];
+
+    const allDays = ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"];
+    const workDays = [];
+    const restDays = [];
+
+    // Distribute training days evenly
+    const spacing = Math.floor(7 / days);
+    for (let i = 0; i < 7; i++) {
+        const idx = workDays.length;
+        if (idx < days && (i % spacing === 0 || (7 - i === days - idx))) {
+            workDays.push(allDays[i]);
+        } else {
+            restDays.push(allDays[i]);
+        }
+    }
+
+    // Summary
+    const totalExercises = template.reduce((s, d) => s + d.exIds.length, 0);
+    document.getElementById("planSummary").innerHTML = `
+        <div class="summary-box"><div class="s-val">${days}</div><div class="s-label">Training Days</div></div>
+        <div class="summary-box"><div class="s-val">${7 - days}</div><div class="s-label">Rest Days</div></div>
+        <div class="summary-box"><div class="s-val">${duration}m</div><div class="s-label">Per Session</div></div>
+        <div class="summary-box"><div class="s-val">${sr.sets}</div><div class="s-label">Sets Per Exercise</div></div>
+        <div class="summary-box"><div class="s-val">${sr.reps}</div><div class="s-label">Reps Range</div></div>
+        <div class="summary-box"><div class="s-val">${sr.rest}</div><div class="s-label">Rest Between Sets</div></div>
+    `;
+
+    // Week grid
+    let gridHtml = "";
+    let workIdx  = 0;
+
+    allDays.forEach(day => {
+        if (restDays.includes(day)) {
+            gridHtml += `
+            <div class="day-card rest-day">
+                <div class="day-title">${day} <span class="day-badge">Rest / Recovery</span></div>
+                <div class="day-exercises" style="color:rgba(255,255,255,0.3);font-size:13px;padding:14px 16px;">
+                    Active recovery: 20-30 min walk, stretching, or foam rolling
+                </div>
+            </div>`;
+        } else {
+            const session = template[workIdx % template.length];
+            const exList  = session.exIds.map(id => exercises.find(e => e.id === id)).filter(Boolean);
+            workIdx++;
+
+            const exHtml = exList.map(ex => `
+                <div class="day-exercise-item">
+                    <span class="ex-dot"></span>
+                    <span>${ex.name}</span>
+                    <span class="ex-sets">${sr.sets}×${sr.reps}</span>
+                </div>`).join("");
+
+            gridHtml += `
+            <div class="day-card">
+                <div class="day-title">${day} <span class="day-badge">${session.name}</span></div>
+                <div class="day-exercises">
+                    <div style="font-size:11px;color:rgba(255,255,255,0.4);margin-bottom:8px;">${session.focus}</div>
+                    ${exHtml}
+                    <div style="font-size:11px;color:rgba(255,255,255,0.3);margin-top:8px;padding-top:8px;border-top:1px solid rgba(255,255,255,0.05);">
+                        ⏱ ${duration} min · 🔁 ${sr.sets} sets · 💤 ${sr.rest} rest
+                    </div>
+                </div>
+            </div>`;
+        }
+    });
+
+    document.getElementById("weekGrid").innerHTML = gridHtml;
+    document.getElementById("weekPlan").style.display = "block";
+    document.getElementById("weekPlan").scrollIntoView({ behavior: "smooth" });
+}
+
+// ══════════════════════════════════════════
+//  EXERCISE LIBRARY
+// ══════════════════════════════════════════
+function renderLibrary(list) {
+    const grid = document.getElementById("exerciseGrid");
+    grid.innerHTML = list.map(ex => `
+        <div class="ex-card" onclick="openModal('${ex.id}')"
+             data-muscle="${ex.muscle}" data-level="${ex.level}" data-equip="${ex.equipment}">
+            <img src="${ex.img}" alt="${ex.name}" loading="lazy">
+            <div class="ex-card-body">
+                <h3>${ex.name}</h3>
+                <p>${ex.primary}</p>
+                <div class="ex-tags">
+                    <span class="tag tag-muscle">${ex.muscle}</span>
+                    <span class="tag tag-level ${ex.level === 'Beginner' ? 'diff-beginner' : ex.level === 'Intermediate' ? 'diff-intermediate' : 'diff-advanced'}">${ex.level}</span>
+                    <span class="tag tag-equip">${ex.equipment}</span>
+                </div>
+            </div>
+        </div>`).join("");
+}
+
+function filterLibrary() {
+    const muscle = document.getElementById("filterMuscle").value;
+    const level  = document.getElementById("filterLevel").value;
+    const equip  = document.getElementById("filterEquip").value;
+    const search = document.getElementById("searchEx").value.toLowerCase();
+
+    const filtered = exercises.filter(ex =>
+        (muscle === "all" || ex.muscle === muscle) &&
+        (level  === "all" || ex.level  === level)  &&
+        (equip  === "all" || ex.equipment.includes(equip)) &&
+        (ex.name.toLowerCase().includes(search) || ex.primary.toLowerCase().includes(search))
+    );
+    renderLibrary(filtered);
+}
+
+// ══════════════════════════════════════════
+//  EXERCISE MODAL
+// ══════════════════════════════════════════
+function openModal(id) {
+    const ex = exercises.find(e => e.id === id);
+    if (!ex) return;
+
+    document.getElementById("mImg").src       = ex.img;
+    document.getElementById("mTitle").innerText = ex.name;
+    document.getElementById("mDesc").innerText  = ex.desc;
+    document.getElementById("mPrimary").innerText   = ex.primary;
+    document.getElementById("mSecondary").innerText = ex.secondary;
+    document.getElementById("mSets").innerText      = ex.sets;
+    document.getElementById("mRest").innerText      = ex.rest;
+    document.getElementById("mCal").innerText       = ex.calories;
+    document.getElementById("mEquip").innerText     = ex.equipment;
+
+    const diffClass = ex.level === "Beginner" ? "diff-beginner" : ex.level === "Intermediate" ? "diff-intermediate" : "diff-advanced";
+    document.getElementById("mTags").innerHTML = `
+        <span class="tag tag-muscle">${ex.muscle}</span>
+        <span class="tag tag-level ${diffClass}">${ex.level}</span>
+        <span class="tag tag-equip">${ex.equipment}</span>`;
+
+    document.getElementById("mSteps").innerHTML = ex.steps
+        .map((s, i) => `<div class="step-item"><span class="step-num">${i+1}</span><span>${s}</span></div>`)
+        .join("");
+
+    document.getElementById("mMistakes").innerHTML = ex.mistakes
+        .map(m => `<div class="mistake-item"><span class="mistake-icon">✗</span><span>${m}</span></div>`)
+        .join("");
+
+    const varList = document.getElementById("mVariations");
+    varList.innerHTML = ex.variations.map(v => `<li>${v}</li>`).join("");
+
+    document.getElementById("exModal").classList.add("open");
+    document.body.style.overflow = "hidden";
+}
+
+function closeModalBtn() {
+    document.getElementById("exModal").classList.remove("open");
+    document.body.style.overflow = "";
+}
+
+function closeModal(e) {
+    if (e.target === document.getElementById("exModal")) closeModalBtn();
+}
+
+// ══════════════════════════════════════════
+//  WEEKLY PROGRAMS
+// ══════════════════════════════════════════
+const programs = [
+    {
+        name: "Beginner Full Body", level: "Beginner", goal: "General Fitness",
+        color: "#2ecc71", days: 3, duration: "45 min", weeks: 8,
+        desc: "Perfect starting point. 3 full-body sessions per week covering all major muscle groups with fundamental movement patterns.",
+        schedule: [
+            { day:"Mon", focus:"Full Body A — Squat, Push, Pull" },
+            { day:"Wed", focus:"Full Body B — Hinge, Press, Row" },
+            { day:"Fri", focus:"Full Body C — Legs, Core, Arms" },
+            { day:"Tue/Thu/Sat/Sun", focus:"Rest & Active Recovery" }
+        ]
+    },
+    {
+        name: "PPL — Hypertrophy", level: "Intermediate", goal: "Muscle Gain",
+        color: "#f39c12", days: 6, duration: "60 min", weeks: 12,
+        desc: "The most popular evidence-based muscle-building split. Each muscle group trained twice per week with dedicated push, pull, and leg days.",
+        schedule: [
+            { day:"Mon", focus:"Push — Chest, Shoulders, Triceps" },
+            { day:"Tue", focus:"Pull — Back, Biceps, Rear Delts" },
+            { day:"Wed", focus:"Legs — Quads, Hams, Glutes, Calves" },
+            { day:"Thu", focus:"Push (variation)" },
+            { day:"Fri", focus:"Pull (variation)" },
+            { day:"Sat", focus:"Legs + Core" }
+        ]
+    },
+    {
+        name: "Strength Program (5×5)", level: "Intermediate", goal: "Strength",
+        color: "#e74c3c", days: 3, duration: "60 min", weeks: 12,
+        desc: "Based on the proven StrongLifts 5×5 methodology. Focus on 5 compound lifts: Squat, Bench, Deadlift, OHP, and Row with progressive overload every session.",
+        schedule: [
+            { day:"Mon", focus:"Workout A — Squat, Bench, Row (5×5)" },
+            { day:"Wed", focus:"Workout B — Squat, OHP, Deadlift (5×5)" },
+            { day:"Fri", focus:"Workout A — Squat, Bench, Row (5×5)" },
+            { day:"Other Days", focus:"Rest — add 2.5kg per lift each session" }
+        ]
+    },
+    {
+        name: "Upper / Lower Split", level: "Intermediate", goal: "Strength + Size",
+        color: "#3498db", days: 4, duration: "55 min", weeks: 10,
+        desc: "A highly effective 4-day split training each muscle group twice per week. Upper days focus on horizontal and vertical pressing and pulling; lower days on quad and hip-hinge patterns.",
+        schedule: [
+            { day:"Mon", focus:"Upper A — Strength (4-6 reps)" },
+            { day:"Tue", focus:"Lower A — Strength (4-6 reps)" },
+            { day:"Thu", focus:"Upper B — Hypertrophy (8-12 reps)" },
+            { day:"Fri", focus:"Lower B — Hypertrophy (8-12 reps)" }
+        ]
+    },
+    {
+        name: "Fat Loss Circuit", level: "Beginner", goal: "Fat Loss",
+        color: "#9b59b6", days: 4, duration: "40 min", weeks: 8,
+        desc: "High-intensity circuit training combining compound lifts with minimal rest. Keeps heart rate elevated to maximise calorie burn while preserving muscle.",
+        schedule: [
+            { day:"Mon", focus:"Upper Body Circuit (3 rounds, 45 sec on/15 off)" },
+            { day:"Tue", focus:"Lower Body Circuit (3 rounds)" },
+            { day:"Thu", focus:"Full Body HIIT Circuit" },
+            { day:"Fri", focus:"Core + Cardio Finisher" }
+        ]
+    },
+    {
+        name: "Advanced 6-Day PPL", level: "Advanced", goal: "Muscle Gain",
+        color: "#e67e22", days: 6, duration: "75-90 min", weeks: 16,
+        desc: "High-volume program for experienced lifters. Each muscle group trained twice per week with high set counts, varied rep ranges, and advanced techniques like drop sets and supersets.",
+        schedule: [
+            { day:"Mon", focus:"Push A — Heavy (3-6 reps)" },
+            { day:"Tue", focus:"Pull A — Heavy (3-6 reps)" },
+            { day:"Wed", focus:"Legs A — Heavy Squat Focus" },
+            { day:"Thu", focus:"Push B — Volume (8-15 reps)" },
+            { day:"Fri", focus:"Pull B — Volume (8-15 reps)" },
+            { day:"Sat", focus:"Legs B — RDL / Hamstring Focus" }
+        ]
+    }
+];
+
+function renderPrograms() {
+    document.getElementById("programCards").innerHTML = programs.map(p => `
+        <div class="prog-card">
+            <div class="prog-banner" style="background:${p.color}"></div>
+            <div class="prog-body">
+                <h3>${p.name}</h3>
+                <p>${p.desc}</p>
+                <div class="prog-meta">
+                    <span class="prog-tag">📅 ${p.days} days/week</span>
+                    <span class="prog-tag">⏱ ${p.duration}</span>
+                    <span class="prog-tag">📆 ${p.weeks} weeks</span>
+                    <span class="prog-tag" style="color:${p.color}">${p.level}</span>
+                    <span class="prog-tag">🎯 ${p.goal}</span>
+                </div>
+                <div class="prog-days">
+                    ${p.schedule.map(s => `
+                        <div class="prog-day-row">
+                            <span class="prog-day-name">${s.day}</span>
+                            <span style="font-size:12px;color:rgba(255,255,255,0.55);">${s.focus}</span>
+                        </div>`).join("")}
+                </div>
+            </div>
+        </div>`).join("");
+}
+
+// Init library on load
+renderLibrary(exercises);
+</script>
+
+</body>
+</html>

@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Personal Trainer | Fitness Center</title>
+
+<link rel="stylesheet" href="style.css">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;600&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Poppins',sans-serif;background:#f5f5f5;color:#111;}
+
+/* NAVBAR styles handled by style.css */
+
+/* HERO */
+.hero{
+height:60vh;
+display:flex;
+justify-content:center;
+align-items:center;
+background:url('https://images.unsplash.com/photo-1599058917212-d750089bc07e?auto=format&fit=crop&w=1200&q=80') center/cover no-repeat;
+position:relative;
+}
+.hero::after{
+content:"";
+position:absolute;
+inset:0;
+background:rgba(0,0,0,0.6);
+}
+.hero-content{
+position:relative;
+text-align:center;
+color:white;
+}
+.hero-content h1{font-size:3rem;}
+.hero-content p{margin:10px 0;}
+.btn{
+padding:12px 25px;
+background:#f39c12;
+color:white;
+border-radius:8px;
+text-decoration:none;
+display:inline-block;
+margin-top:10px;
+}
+
+/* SECTION */
+section{
+padding:50px 20px;
+max-width:1200px;
+margin:auto;
+}
+.section-title{
+text-align:center;
+margin-bottom:40px;
+font-size:2rem;
+}
+
+/* CARDS */
+.card-container{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:25px;
+}
+.card{
+background:white;
+padding:20px;
+border-radius:12px;
+box-shadow:0 5px 15px rgba(0,0,0,0.1);
+text-align:center;
+transition:0.3s;
+}
+.card:hover{
+transform:translateY(-5px);
+}
+.card img{
+width:100%;
+height:180px;
+object-fit:cover;
+border-radius:10px;
+}
+
+/* FEEDBACK */
+.stars span{
+font-size:20px;
+cursor:pointer;
+color:#ccc;
+}
+.stars span.active{
+color:#f39c12;
+}
+textarea{
+width:100%;
+margin-top:10px;
+padding:8px;
+border-radius:6px;
+}
+button{
+margin-top:8px;
+padding:8px 15px;
+border:none;
+background:#f39c12;
+color:white;
+border-radius:6px;
+cursor:pointer;
+}
+
+/* FOOTER */
+footer{
+background:#111;
+color:white;
+text-align:center;
+padding:20px;
+margin-top:40px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav>
+    <h2 class="logo">FITNESS</h2>
+    <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="diet.html">Diet</a></li>
+        <li><a href="exercise.html">Exercise</a></li>
+        <li><a href="supplements.html">Supplements</a></li>
+        <li><a href="accessories.html">Accessories</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="login.html">Login</a></li>
+        <li><a href="signup.html">Signup</a></li>
+    </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+<div class="hero-content">
+<h1>Personal Trainer</h1>
+<p>Custom Plans • Personal Guidance • Fast Results</p>
+<a href="signup.html" class="btn">Join Now</a>
+</div>
+</section>
+
+<!-- PROGRAMS -->
+<section>
+<h2 class="section-title">Exclusive Training Programs</h2>
+
+<div class="card-container">
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1571019613914-85f342c8c6b9?auto=format&fit=crop&w=500&q=80">
+<h3>Fat Loss Coaching</h3>
+<p>Personalized diet + workout plan for fast fat loss.</p>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1594737625800-b0cf28998d64?auto=format&fit=crop&w=500&q=80">
+<h3>Muscle Gain Program</h3>
+<p>Build lean muscle with expert guidance and tracking.</p>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1605296867304-46d5465a13f1?auto=format&fit=crop&w=500&q=80">
+<h3>Home Workout Plan</h3>
+<p>No gym? Get full results with home-based training.</p>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1554284126-aa88f22d8b74?auto=format&fit=crop&w=500&q=80">
+<h3>Transformation Plan</h3>
+<p>Complete body transformation in 90 days.</p>
+</div>
+
+</div>
+</section>
+
+<!-- TRAINERS -->
+
+<!-- FOOTER -->
+<footer>
+<p>© 2026 Fitness Center</p>
+</footer>
+
+<script>
+// STAR RATING
+document.querySelectorAll(".stars").forEach(box=>{
+let stars=box.querySelectorAll("span");
+stars.forEach((star,i)=>{
+star.onclick=()=>{
+stars.forEach(s=>s.classList.remove("active"));
+for(let j=0;j<=i;j++) stars[j].classList.add("active");
+};
+});
+});
+
+// FEEDBACK
+function submitFeedback(btn){
+alert("Feedback submitted ✅");
+}
+</script>
+
+</body>
+</html>

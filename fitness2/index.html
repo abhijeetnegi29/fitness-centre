@@ -1,0 +1,939 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fitness Center — Rohini, Delhi</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family:'Poppins',sans-serif; background:#0a0a0a; color:white; }
+
+/* ══ NAVBAR ══ */
+nav {
+    display:flex; justify-content:space-between; align-items:center;
+    padding:15px 40px; background:#111;
+    position:sticky; top:0; z-index:1000;
+}
+nav .logo { font-size:24px; font-weight:600; color:white; font-family:'Poppins',sans-serif; }
+nav ul { list-style:none; display:flex; margin:0; padding:0; }
+nav ul li { margin-left:25px; }
+nav ul li a { color:white; text-decoration:none; font-weight:500; font-family:'Poppins',sans-serif; transition:color 0.3s; }
+nav ul li a:hover { color:#f39c12; }
+
+/* ══════════════════════════════════
+   HERO
+══════════════════════════════════ */
+.hero {
+    position:relative; min-height:100vh;
+    background:url('images/hero.jpg') center/cover no-repeat;
+    display:flex; flex-direction:column; justify-content:center; align-items:flex-start;
+    padding:0 8%;
+}
+.hero::before {
+    content:""; position:absolute; inset:0;
+    background:linear-gradient(90deg, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.4) 60%, rgba(0,0,0,0.1) 100%);
+}
+.hero-content { position:relative; z-index:1; max-width:620px; }
+
+.hero-badge {
+    display:inline-flex; align-items:center; gap:8px;
+    background:rgba(243,156,18,0.15); border:1px solid rgba(243,156,18,0.3);
+    padding:6px 16px; border-radius:30px; font-size:13px;
+    color:#f39c12; font-weight:500; margin-bottom:24px;
+}
+.hero-badge span { width:7px; height:7px; border-radius:50%; background:#f39c12; display:inline-block; animation:pulse 1.5s infinite; }
+
+@keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.3} }
+
+.hero h1 { font-size:58px; font-weight:700; line-height:1.1; margin-bottom:20px; }
+.hero h1 .accent { color:#f39c12; }
+.hero p { font-size:17px; color:rgba(255,255,255,0.7); line-height:1.7; margin-bottom:34px; max-width:500px; }
+
+.hero-btns { display:flex; gap:14px; flex-wrap:wrap; margin-bottom:50px; }
+.btn-primary {
+    padding:14px 30px; background:#f39c12; color:white; border:none;
+    border-radius:10px; font-size:15px; font-weight:600;
+    font-family:'Poppins',sans-serif; cursor:pointer; transition:0.3s;
+    text-decoration:none; display:inline-block;
+}
+.btn-primary:hover { background:#e67e22; transform:translateY(-2px); }
+.btn-outline {
+    padding:14px 30px; background:transparent; color:white;
+    border:2px solid rgba(255,255,255,0.3); border-radius:10px;
+    font-size:15px; font-weight:600; font-family:'Poppins',sans-serif;
+    cursor:pointer; transition:0.3s; text-decoration:none; display:inline-block;
+}
+.btn-outline:hover { border-color:#f39c12; color:#f39c12; transform:translateY(-2px); }
+
+.hero-stats { display:flex; gap:40px; }
+.hero-stat .h-num   { font-size:28px; font-weight:700; color:#f39c12; }
+.hero-stat .h-label { font-size:12px; color:rgba(255,255,255,0.45); margin-top:3px; }
+
+/* ══════════════════════════════════
+   SECTION UTILITY
+══════════════════════════════════ */
+.section { padding:80px 6%; }
+.section-dark  { background:#0a0a0a; }
+.section-mid   { background:#0f0f0f; }
+
+.section-head { text-align:center; margin-bottom:50px; }
+.section-head .eyebrow {
+    font-size:12px; font-weight:600; color:#f39c12; letter-spacing:2px;
+    text-transform:uppercase; margin-bottom:12px;
+}
+.section-head h2 { font-size:34px; font-weight:700; margin-bottom:12px; }
+.section-head p  { font-size:15px; color:rgba(255,255,255,0.5); max-width:540px; margin:0 auto; line-height:1.7; }
+
+/* ══════════════════════════════════
+   FEATURES STRIP
+══════════════════════════════════ */
+.features-strip {
+    background:#111; border-top:1px solid rgba(255,255,255,0.06);
+    border-bottom:1px solid rgba(255,255,255,0.06);
+    padding:0 6%;
+    display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+}
+.feat-strip-item {
+    padding:28px 20px; display:flex; align-items:center; gap:14px;
+    border-right:1px solid rgba(255,255,255,0.06);
+}
+.feat-strip-item:last-child { border-right:none; }
+.feat-strip-icon {
+    width:44px; height:44px; border-radius:10px; flex-shrink:0;
+    background:rgba(243,156,18,0.12);
+    display:flex; align-items:center; justify-content:center; font-size:20px;
+}
+.feat-strip-text .ft-title { font-size:14px; font-weight:600; margin-bottom:3px; }
+.feat-strip-text .ft-desc  { font-size:12px; color:rgba(255,255,255,0.4); line-height:1.4; }
+
+/* ══════════════════════════════════
+   PROGRAMS
+══════════════════════════════════ */
+.programs-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:24px; }
+
+.program-card {
+    border-radius:16px; overflow:hidden; position:relative; cursor:pointer;
+    transition:transform 0.3s; min-height:360px; display:flex; flex-direction:column; justify-content:flex-end;
+}
+.program-card:hover { transform:translateY(-6px); }
+.program-card img {
+    position:absolute; inset:0; width:100%; height:100%; object-fit:cover;
+    transition:transform 0.4s;
+}
+.program-card:hover img { transform:scale(1.06); }
+.program-card-overlay {
+    position:absolute; inset:0;
+    background:linear-gradient(to top, rgba(0,0,0,0.92) 0%, rgba(0,0,0,0.3) 60%, transparent 100%);
+}
+.program-card-body { position:relative; z-index:1; padding:24px; }
+.prog-category { font-size:11px; color:#f39c12; font-weight:600; text-transform:uppercase; letter-spacing:1px; margin-bottom:8px; }
+.prog-title { font-size:20px; font-weight:700; margin-bottom:8px; }
+.prog-desc  { font-size:13px; color:rgba(255,255,255,0.6); line-height:1.5; margin-bottom:16px; }
+.prog-tags  { display:flex; gap:6px; flex-wrap:wrap; margin-bottom:18px; }
+.prog-tag   { font-size:11px; padding:3px 9px; border-radius:20px; background:rgba(255,255,255,0.1); color:rgba(255,255,255,0.7); }
+.prog-btn {
+    display:inline-flex; align-items:center; gap:6px;
+    padding:9px 18px; background:#f39c12; color:white;
+    border:none; border-radius:8px; font-size:13px; font-weight:600;
+    font-family:'Poppins',sans-serif; cursor:pointer; transition:0.3s;
+}
+.prog-btn:hover { background:#e67e22; }
+
+/* ══════════════════════════════════
+   WHY CHOOSE US
+══════════════════════════════════ */
+.why-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:20px; }
+.why-card {
+    background:#111; border:1px solid rgba(255,255,255,0.07);
+    border-radius:14px; padding:28px 24px; transition:0.3s;
+}
+.why-card:hover { border-color:#f39c12; transform:translateY(-4px); }
+.why-icon { font-size:32px; margin-bottom:14px; }
+.why-card h3 { font-size:16px; font-weight:600; margin-bottom:8px; color:white; }
+.why-card p  { font-size:13px; color:rgba(255,255,255,0.55); line-height:1.6; }
+
+/* ══════════════════════════════════
+   TRAINERS
+══════════════════════════════════ */
+.trainers-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:24px; }
+
+.trainer-card {
+    background:#111; border:1px solid rgba(255,255,255,0.07);
+    border-radius:16px; overflow:hidden; transition:0.3s;
+}
+.trainer-card:hover { border-color:#f39c12; transform:translateY(-5px); }
+.trainer-card img { width:100%; height:220px; object-fit:cover; object-position:top; display:block; }
+
+.trainer-body { padding:20px; background:#111; color:white; }
+.trainer-name { font-size:18px; font-weight:700; margin-bottom:4px; color:white; }
+.trainer-spec { font-size:13px; color:#f39c12; font-weight:500; margin-bottom:10px; }
+.trainer-bio  { font-size:13px; color:rgba(255,255,255,0.65); line-height:1.6; margin-bottom:14px; }
+
+.trainer-meta { display:flex; gap:16px; margin-bottom:16px; }
+.trainer-meta-item { font-size:12px; color:rgba(255,255,255,0.45); }
+.trainer-meta-item strong { color:white; font-size:14px; display:block; margin-bottom:2px; }
+
+.trainer-rating { display:flex; align-items:center; gap:8px; margin-bottom:16px; }
+.t-stars { color:#f39c12; font-size:14px; }
+.t-rating-num { font-size:13px; color:rgba(255,255,255,0.4); }
+
+/* Feedback toggle */
+.feedback-toggle {
+    width:100%; padding:9px; background:rgba(255,255,255,0.05);
+    border:1px solid rgba(255,255,255,0.1); border-radius:8px; color:rgba(255,255,255,0.6);
+    font-family:'Poppins',sans-serif; font-size:13px; cursor:pointer; transition:0.3s; margin-bottom:12px;
+}
+.feedback-toggle:hover { border-color:#f39c12; color:#f39c12; transform:none; }
+
+.feedback-form { display:none; }
+.feedback-form .star-row { display:flex; gap:4px; margin-bottom:10px; }
+.feedback-form .star-row span { font-size:24px; cursor:pointer; color:rgba(255,255,255,0.2); transition:color 0.2s; }
+.feedback-form .star-row span.active { color:#f39c12; }
+.feedback-form textarea {
+    width:100%; padding:10px; background:rgba(255,255,255,0.05);
+    border:1px solid rgba(255,255,255,0.1); border-radius:8px; color:white;
+    font-family:'Poppins',sans-serif; font-size:13px; resize:none; min-height:80px;
+    margin-bottom:10px; outline:none; transition:border 0.3s;
+}
+.feedback-form textarea:focus { border-color:#f39c12; }
+.feedback-form textarea::placeholder { color:rgba(255,255,255,0.3); }
+.feedback-submit {
+    width:100%; padding:9px; background:#f39c12; color:white; border:none;
+    border-radius:8px; font-size:13px; font-weight:600;
+    font-family:'Poppins',sans-serif; cursor:pointer; transition:0.3s;
+}
+.feedback-submit:hover { background:#e67e22; transform:none; }
+
+/* ══════════════════════════════════
+   PRICING
+══════════════════════════════════ */
+.pricing-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:24px; max-width:950px; margin:0 auto; }
+
+.price-card {
+    background:#111; border:1px solid rgba(255,255,255,0.08);
+    border-radius:16px; padding:32px 28px; position:relative; transition:0.3s;
+}
+.price-card:hover { transform:translateY(-5px); }
+.price-card.popular {
+    border-color:#f39c12;
+    background:linear-gradient(135deg, #111 0%, rgba(243,156,18,0.06) 100%);
+}
+.popular-badge {
+    position:absolute; top:-12px; left:50%; transform:translateX(-50%);
+    background:#f39c12; color:#000; font-size:11px; font-weight:700;
+    padding:4px 16px; border-radius:20px; text-transform:uppercase; letter-spacing:0.5px;
+    white-space:nowrap;
+}
+.price-name { font-size:14px; color:rgba(255,255,255,0.5); text-transform:uppercase; letter-spacing:1px; margin-bottom:16px; }
+.price-amount { font-size:42px; font-weight:700; color:white; margin-bottom:4px; }
+.price-amount span { font-size:16px; font-weight:400; color:rgba(255,255,255,0.4); }
+.price-period { font-size:13px; color:rgba(255,255,255,0.4); margin-bottom:24px; }
+.price-features { list-style:none; margin-bottom:28px; }
+.price-features li {
+    font-size:13px; color:rgba(255,255,255,0.7);
+    padding:7px 0; border-bottom:1px solid rgba(255,255,255,0.05);
+    display:flex; align-items:center; gap:8px;
+}
+.price-features li:last-child { border-bottom:none; }
+.price-features li::before { content:"✓"; color:#f39c12; font-weight:700; flex-shrink:0; }
+.price-features li.no::before { content:"✗"; color:rgba(255,255,255,0.2); }
+.price-features li.no { color:rgba(255,255,255,0.3); }
+.price-btn {
+    width:100%; padding:12px; border-radius:10px;
+    font-size:14px; font-weight:600; font-family:'Poppins',sans-serif; cursor:pointer; transition:0.3s;
+    border:2px solid #f39c12; background:transparent; color:#f39c12;
+}
+.price-btn:hover, .price-card.popular .price-btn {
+    background:#f39c12; color:white; transform:none;
+}
+
+/* ══════════════════════════════════
+   TESTIMONIALS
+══════════════════════════════════ */
+.testimonials-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:20px; }
+.testimonial-card {
+    background:#111; border:1px solid rgba(255,255,255,0.07);
+    border-radius:14px; padding:24px; transition:0.3s;
+}
+.testimonial-card:hover { border-color:rgba(243,156,18,0.3); }
+.t-stars  { color:#f39c12; font-size:14px; letter-spacing:2px; margin-bottom:14px; }
+.t-quote  { font-size:14px; color:rgba(255,255,255,0.75); line-height:1.7; margin-bottom:18px; font-style:italic; }
+.t-author { display:flex; align-items:center; gap:12px; }
+.t-avatar {
+    width:40px; height:40px; border-radius:50%;
+    background:rgba(243,156,18,0.2); display:flex; align-items:center;
+    justify-content:center; font-size:16px; font-weight:700; color:#f39c12; flex-shrink:0;
+}
+.t-name   { font-size:14px; font-weight:600; }
+.t-detail { font-size:12px; color:rgba(255,255,255,0.4); margin-top:2px; }
+
+/* ══════════════════════════════════
+   CTA BANNER
+══════════════════════════════════ */
+.cta-banner {
+    background:linear-gradient(135deg, #f39c12 0%, #e67e22 100%);
+    padding:70px 6%; text-align:center;
+}
+.cta-banner h2 { font-size:36px; font-weight:700; color:white; margin-bottom:12px; }
+.cta-banner p  { font-size:16px; color:rgba(255,255,255,0.85); margin-bottom:30px; max-width:520px; margin-left:auto; margin-right:auto; line-height:1.6; }
+.cta-banner .cta-btn {
+    display:inline-block; padding:14px 36px;
+    background:white; color:#f39c12; border-radius:10px;
+    font-size:16px; font-weight:700; text-decoration:none; transition:0.3s;
+    font-family:'Poppins',sans-serif;
+}
+.cta-banner .cta-btn:hover { background:#0a0a0a; color:#f39c12; }
+
+/* ══════════════════════════════════
+   PROGRAM MODAL
+══════════════════════════════════ */
+.modal {
+    display:none; position:fixed; inset:0;
+    background:rgba(0,0,0,0.85); z-index:3000;
+    justify-content:center; align-items:center; padding:20px;
+}
+.modal.open { display:flex; }
+.modal-box {
+    background:#111; border:1px solid rgba(255,255,255,0.1);
+    border-radius:16px; width:100%; max-width:520px;
+    padding:36px; position:relative; text-align:center;
+}
+.modal-close {
+    position:absolute; top:14px; right:18px; font-size:22px;
+    cursor:pointer; color:rgba(255,255,255,0.5);
+}
+.modal-close:hover { color:white; }
+.modal-box h2 { font-size:24px; font-weight:700; margin-bottom:8px; }
+.modal-box .modal-desc { font-size:14px; color:rgba(255,255,255,0.55); margin-bottom:28px; line-height:1.6; }
+
+.plans-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin-bottom:20px; }
+.plan-card {
+    background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.1);
+    border-radius:12px; padding:18px 12px; cursor:pointer; transition:0.3s;
+}
+.plan-card:hover, .plan-card.selected { border-color:#f39c12; background:rgba(243,156,18,0.08); }
+.plan-name   { font-size:12px; color:rgba(255,255,255,0.5); margin-bottom:6px; }
+.plan-price  { font-size:22px; font-weight:700; color:#f39c12; margin-bottom:4px; }
+.plan-period { font-size:11px; color:rgba(255,255,255,0.3); }
+.modal-book-btn {
+    width:100%; padding:13px; background:#f39c12; color:white; border:none;
+    border-radius:10px; font-size:15px; font-weight:600;
+    font-family:'Poppins',sans-serif; cursor:pointer; transition:0.3s;
+}
+.modal-book-btn:hover { background:#e67e22; transform:none; }
+
+/* ══════════════════════════════════
+   FOOTER
+══════════════════════════════════ */
+.footer {
+    background:#060606; border-top:1px solid rgba(255,255,255,0.06);
+    padding:50px 6% 30px;
+}
+.footer-grid { display:grid; grid-template-columns:2fr 1fr 1fr 1fr; gap:40px; margin-bottom:40px; }
+.footer-brand .logo { font-size:22px; font-weight:700; color:white; margin-bottom:12px; }
+.footer-brand p { font-size:13px; color:rgba(255,255,255,0.4); line-height:1.7; max-width:260px; }
+.footer-col h4 { font-size:13px; font-weight:600; color:white; margin-bottom:14px; text-transform:uppercase; letter-spacing:0.5px; }
+.footer-col ul { list-style:none; }
+.footer-col ul li { margin-bottom:8px; }
+.footer-col ul li a { font-size:13px; color:rgba(255,255,255,0.4); text-decoration:none; transition:color 0.2s; }
+.footer-col ul li a:hover { color:#f39c12; }
+.footer-bottom {
+    border-top:1px solid rgba(255,255,255,0.06); padding-top:20px;
+    display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;
+}
+.footer-bottom p { font-size:12px; color:rgba(255,255,255,0.3); }
+
+@media(max-width:900px) {
+    .hero h1 { font-size:38px; }
+    .hero-stats { gap:20px; }
+    .footer-grid { grid-template-columns:1fr 1fr; }
+}
+@media(max-width:600px) {
+    .hero h1 { font-size:30px; }
+    .hero p  { font-size:14px; }
+    .hero-btns { flex-direction:column; }
+    .plans-grid { grid-template-columns:1fr; }
+    .footer-grid { grid-template-columns:1fr; }
+    .footer-bottom { flex-direction:column; text-align:center; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- ══ NAVBAR ══ -->
+<nav>
+    <h2 class="logo">FITNESS</h2>
+    <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="diet.html">Diet</a></li>
+        <li><a href="exercise.html">Exercise</a></li>
+        <li><a href="supplements.html">Supplements</a></li>
+        <li><a href="accessories.html">Accessories</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="login.html">Login</a></li>
+        <li><a href="signup.html">Signup</a></li>
+    </ul>
+</nav>
+
+<!-- ══ HERO ══ -->
+<section class="hero">
+    <div class="hero-content">
+        <div class="hero-badge"><span></span> Now Open — Sector 15, Rohini, Delhi</div>
+        <h1>Transform Your Body.<br><span class="accent">Elevate Your Life.</span></h1>
+        <p>Science-backed workout plans, personalised nutrition, expert trainers, and everything you need to reach your fitness goals — all in one place.</p>
+        <div class="hero-btns">
+            <a href="signup.html" class="btn-primary">Start for Free →</a>
+            <a href="exercise.html" class="btn-outline">Explore Programs</a>
+        </div>
+        <div class="hero-stats">
+            <div class="hero-stat"><div class="h-num">5,000+</div><div class="h-label">Active Members</div></div>
+            <div class="hero-stat"><div class="h-num">15+</div><div class="h-label">Expert Trainers</div></div>
+            <div class="hero-stat"><div class="h-num">4.9★</div><div class="h-label">Member Rating</div></div>
+            <div class="hero-stat"><div class="h-num">8yr</div><div class="h-label">Established</div></div>
+        </div>
+    </div>
+</section>
+
+<!-- ══ FEATURES STRIP ══ -->
+<div class="features-strip">
+    <div class="feat-strip-item"><div class="feat-strip-icon">🥗</div><div class="feat-strip-text"><div class="ft-title">Advanced Diet Planner</div><div class="ft-desc">BMR-based personalised meal plans</div></div></div>
+    <div class="feat-strip-item"><div class="feat-strip-icon">💪</div><div class="feat-strip-text"><div class="ft-title">Workout Planner</div><div class="ft-desc">Weekly programs by goal & level</div></div></div>
+    <div class="feat-strip-item"><div class="feat-strip-icon">💊</div><div class="feat-strip-text"><div class="ft-title">Supplements Guide</div><div class="ft-desc">Evidence-rated with dosing protocols</div></div></div>
+    <div class="feat-strip-item"><div class="feat-strip-icon">🏋️</div><div class="feat-strip-text"><div class="ft-title">Equipment Store</div><div class="ft-desc">Pro gear with full buying guides</div></div></div>
+    <div class="feat-strip-item"><div class="feat-strip-icon">📞</div><div class="feat-strip-text"><div class="ft-title">24h Support</div><div class="ft-desc">Expert help within 24 hours</div></div></div>
+</div>
+
+<!-- ══ GYM PROGRAMS ══ -->
+<section class="section section-dark">
+    <div class="section-head">
+        <div class="eyebrow">What We Offer</div>
+        <h2>Gym Programs</h2>
+        <p>Choose the program that matches your goal. Every plan includes a structured workout schedule, diet guidance, and trainer support.</p>
+    </div>
+
+    <div class="programs-grid">
+
+        <div class="program-card" onclick="openProgram('weight')">
+            <img src="https://images.unsplash.com/photo-1599058917765-a780eda07a3e?auto=format&fit=crop&w=800&q=80" alt="Weight Loss">
+            <div class="program-card-overlay"></div>
+            <div class="program-card-body">
+                <div class="prog-category">Fat Loss</div>
+                <div class="prog-title">Weight Loss Program</div>
+                <div class="prog-desc">Cardio, HIIT, and calorie-deficit nutrition to burn fat while preserving muscle.</div>
+                <div class="prog-tags"><span class="prog-tag">Cardio</span><span class="prog-tag">HIIT</span><span class="prog-tag">Diet Plan</span><span class="prog-tag">All Levels</span></div>
+                <button class="prog-btn">View Plans →</button>
+            </div>
+        </div>
+
+        <div class="program-card" onclick="openProgram('muscle')">
+            <img src="https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?auto=format&fit=crop&w=800&q=80" alt="Muscle Gain">
+            <div class="program-card-overlay"></div>
+            <div class="program-card-body">
+                <div class="prog-category">Muscle Gain</div>
+                <div class="prog-title">Muscle Gain Program</div>
+                <div class="prog-desc">Progressive overload strength training with high-protein nutrition for maximum muscle growth.</div>
+                <div class="prog-tags"><span class="prog-tag">Strength</span><span class="prog-tag">PPL Split</span><span class="prog-tag">High Protein</span><span class="prog-tag">Intermediate+</span></div>
+                <button class="prog-btn">View Plans →</button>
+            </div>
+        </div>
+
+        <div class="program-card" onclick="openProgram('cardio')">
+            <img src="https://images.unsplash.com/photo-1558611848-73f7eb4001a1?auto=format&fit=crop&w=800&q=80" alt="Cardio Fitness">
+            <div class="program-card-overlay"></div>
+            <div class="program-card-body">
+                <div class="prog-category">Endurance</div>
+                <div class="prog-title">Cardio & Endurance</div>
+                <div class="prog-desc">Running, cycling, and Zone 2 training to build a powerful cardiovascular engine.</div>
+                <div class="prog-tags"><span class="prog-tag">Running</span><span class="prog-tag">Cycling</span><span class="prog-tag">Zone 2</span><span class="prog-tag">All Levels</span></div>
+                <button class="prog-btn">View Plans →</button>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- ══ WHY CHOOSE US ══ -->
+<section class="section section-mid">
+    <div class="section-head">
+        <div class="eyebrow">Why Fitness Center</div>
+        <h2>Everything You Need in One Place</h2>
+        <p>We combine world-class facilities with science-backed tools and expert guidance to give you the fastest, safest path to your goals.</p>
+    </div>
+
+    <div class="why-grid">
+        <div class="why-card"><div class="why-icon">🔬</div><h3>Science-Backed Approach</h3><p>Every program, diet plan, and supplement recommendation is grounded in peer-reviewed evidence — not fads or marketing.</p></div>
+        <div class="why-card"><div class="why-icon">🎯</div><h3>Fully Personalised</h3><p>Your diet plan uses your exact BMR. Your workout is built for your goal, level, and available equipment. Nothing generic.</p></div>
+        <div class="why-card"><div class="why-icon">👨‍🏫</div><h3>Certified Expert Trainers</h3><p>All 15+ trainers are certified professionals with 5-10 years of experience across strength, cardio, and sports nutrition.</p></div>
+        <div class="why-card"><div class="why-icon">📱</div><h3>Tools That Actually Work</h3><p>Advanced diet planner, workout generator, supplement finder, and equipment guide — built for real results.</p></div>
+        <div class="why-card"><div class="why-icon">🏋️</div><h3>World-Class Equipment</h3><p>500+ sq metres of training space with premium barbells, cables, cardio machines, and a dedicated functional training zone.</p></div>
+        <div class="why-card"><div class="why-icon">🤝</div><h3>Community & Support</h3><p>Join 5,000+ members who motivate each other daily. 24-hour expert support via email and phone, 7 days a week.</p></div>
+    </div>
+</section>
+
+<!-- ══ TRAINERS ══ -->
+<section class="section section-dark">
+    <div class="section-head">
+        <div class="eyebrow">Meet the Team</div>
+        <h2>Our Expert Trainers</h2>
+        <p>Certified professionals who have helped thousands of members transform their bodies and performance.</p>
+    </div>
+
+    <div class="trainers-grid">
+
+        <div class="trainer-card" data-trainer="john">
+            <img src="https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?auto=format&fit=crop&w=600&q=80" alt="John Fitness">
+            <div class="trainer-body">
+                <div class="trainer-name">John Fitness</div>
+                <div class="trainer-spec">💪 Strength & Muscle Building</div>
+                <div class="trainer-bio">8 years of coaching experience. Specialises in hypertrophy programming and powerlifting technique. Has coached 400+ clients to their first 100kg squat.</div>
+                <div class="trainer-meta">
+                    <div class="trainer-meta-item"><strong>8 yrs</strong>Experience</div>
+                    <div class="trainer-meta-item"><strong>400+</strong>Clients</div>
+                    <div class="trainer-meta-item"><strong>NSCA</strong>Certified</div>
+                </div>
+                <div class="trainer-rating">
+                    <span class="t-stars" id="stars-john">☆☆☆☆☆</span>
+                    <span class="t-rating-num" id="rating-john">No ratings yet</span>
+                </div>
+                <button class="feedback-toggle" onclick="toggleFeedback(this)">⭐ Rate & Review</button>
+                <div class="feedback-form">
+                    <div class="star-row" data-rating="0">
+                        <span data-val="1">★</span><span data-val="2">★</span><span data-val="3">★</span><span data-val="4">★</span><span data-val="5">★</span>
+                    </div>
+                    <textarea placeholder="Share your experience with John..."></textarea>
+                    <button class="feedback-submit" onclick="submitFeedback(this,'john')">Submit Review</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="trainer-card" data-trainer="sarah">
+            <img src="https://images.unsplash.com/photo-1594381898411-846e7d193883?auto=format&fit=crop&w=600&q=80" alt="Sarah Fit">
+            <div class="trainer-body">
+                <div class="trainer-name">Sarah Fit</div>
+                <div class="trainer-spec">🔥 Weight Loss & Body Transformation</div>
+                <div class="trainer-bio">Former competitive athlete, now a certified fat loss specialist. Known for sustainable methods that don't require extreme dieting or hours of cardio.</div>
+                <div class="trainer-meta">
+                    <div class="trainer-meta-item"><strong>6 yrs</strong>Experience</div>
+                    <div class="trainer-meta-item"><strong>500+</strong>Clients</div>
+                    <div class="trainer-meta-item"><strong>ACE</strong>Certified</div>
+                </div>
+                <div class="trainer-rating">
+                    <span class="t-stars" id="stars-sarah">☆☆☆☆☆</span>
+                    <span class="t-rating-num" id="rating-sarah">No ratings yet</span>
+                </div>
+                <button class="feedback-toggle" onclick="toggleFeedback(this)">⭐ Rate & Review</button>
+                <div class="feedback-form">
+                    <div class="star-row" data-rating="0">
+                        <span data-val="1">★</span><span data-val="2">★</span><span data-val="3">★</span><span data-val="4">★</span><span data-val="5">★</span>
+                    </div>
+                    <textarea placeholder="Share your experience with Sarah..."></textarea>
+                    <button class="feedback-submit" onclick="submitFeedback(this,'sarah')">Submit Review</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="trainer-card" data-trainer="mike">
+            <img src="https://images.unsplash.com/photo-1599058917212-d750089bc07e?auto=format&fit=crop&w=600&q=80" alt="Mike Strong">
+            <div class="trainer-body">
+                <div class="trainer-name">Mike Strong</div>
+                <div class="trainer-spec">🏃 Cardio, Endurance & Athletic Performance</div>
+                <div class="trainer-bio">Ex-marathon runner and sports performance coach. Specialises in VO2 max improvement, Zone 2 training, and building athletes who can go the distance.</div>
+                <div class="trainer-meta">
+                    <div class="trainer-meta-item"><strong>10 yrs</strong>Experience</div>
+                    <div class="trainer-meta-item"><strong>300+</strong>Clients</div>
+                    <div class="trainer-meta-item"><strong>ACSM</strong>Certified</div>
+                </div>
+                <div class="trainer-rating">
+                    <span class="t-stars" id="stars-mike">☆☆☆☆☆</span>
+                    <span class="t-rating-num" id="rating-mike">No ratings yet</span>
+                </div>
+                <button class="feedback-toggle" onclick="toggleFeedback(this)">⭐ Rate & Review</button>
+                <div class="feedback-form">
+                    <div class="star-row" data-rating="0">
+                        <span data-val="1">★</span><span data-val="2">★</span><span data-val="3">★</span><span data-val="4">★</span><span data-val="5">★</span>
+                    </div>
+                    <textarea placeholder="Share your experience with Mike..."></textarea>
+                    <button class="feedback-submit" onclick="submitFeedback(this,'mike')">Submit Review</button>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- ══ PRICING ══ -->
+<section class="section section-mid">
+    <div class="section-head">
+        <div class="eyebrow">Membership Plans</div>
+        <h2>Simple, Transparent Pricing</h2>
+        <p>No hidden fees. Cancel anytime. Every plan includes full gym access, group classes, and locker facilities.</p>
+    </div>
+
+    <div class="pricing-grid">
+
+        <div class="price-card">
+            <div class="price-name">Monthly</div>
+            <div class="price-amount">₹1,499 <span>/mo</span></div>
+            <div class="price-period">Billed monthly — cancel anytime</div>
+            <ul class="price-features">
+                <li>Full gym access (all equipment)</li>
+                <li>Group fitness classes</li>
+                <li>Locker & shower facilities</li>
+                <li>Diet & workout plan tools</li>
+                <li class="no">Personal trainer sessions</li>
+                <li class="no">Priority class booking</li>
+            </ul>
+            <button class="price-btn" onclick="bookMembership('Monthly','₹1,499')">Get Started</button>
+        </div>
+
+        <div class="price-card popular">
+            <div class="popular-badge">Most Popular</div>
+            <div class="price-name">Annual</div>
+            <div class="price-amount">₹833 <span>/mo</span></div>
+            <div class="price-period">₹9,999 billed annually — save ₹7,989</div>
+            <ul class="price-features">
+                <li>Full gym access (all equipment)</li>
+                <li>Group fitness classes</li>
+                <li>Locker & shower facilities</li>
+                <li>Diet & workout plan tools</li>
+                <li>2 personal trainer sessions/month</li>
+                <li>Priority class booking</li>
+            </ul>
+            <button class="price-btn" onclick="bookMembership('Annual','₹9,999')">Get Started</button>
+        </div>
+
+        <div class="price-card">
+            <div class="price-name">Student</div>
+            <div class="price-amount">₹625 <span>/mo</span></div>
+            <div class="price-period">₹7,499/year with valid student ID</div>
+            <ul class="price-features">
+                <li>Full gym access (all equipment)</li>
+                <li>Group fitness classes</li>
+                <li>Locker & shower facilities</li>
+                <li>Diet & workout plan tools</li>
+                <li>1 personal trainer session/month</li>
+                <li class="no">Priority class booking</li>
+            </ul>
+            <button class="price-btn" onclick="bookMembership('Student','₹7,499')">Get Started</button>
+        </div>
+
+    </div>
+</section>
+
+<!-- ══ TESTIMONIALS ══ -->
+<section class="section section-dark">
+    <div class="section-head">
+        <div class="eyebrow">Member Stories</div>
+        <h2>Real Results from Real Members</h2>
+        <p>Over 5,000 members have transformed their fitness at our centre. Here's what some of them say.</p>
+    </div>
+
+    <div class="testimonials-grid">
+
+        <div class="testimonial-card">
+            <div class="t-stars">★★★★★</div>
+            <div class="t-quote">"Lost 14kg in 4 months following Sarah's program. The diet plan tool is incredible — it actually calculated my exact calories and gave me a full meal plan. I never felt like I was starving."</div>
+            <div class="t-author">
+                <div class="t-avatar">R</div>
+                <div><div class="t-name">Rahul Sharma</div><div class="t-detail">Lost 14kg · Weight Loss Program</div></div>
+            </div>
+        </div>
+
+        <div class="testimonial-card">
+            <div class="t-stars">★★★★★</div>
+            <div class="t-quote">"John's coaching took my bench press from 60kg to 110kg in 8 months. The step-by-step form guides in the exercise library fixed technique problems I didn't even know I had."</div>
+            <div class="t-author">
+                <div class="t-avatar">A</div>
+                <div><div class="t-name">Arjun Mehta</div><div class="t-detail">+50kg bench · Muscle Gain Program</div></div>
+            </div>
+        </div>
+
+        <div class="testimonial-card">
+            <div class="t-stars">★★★★★</div>
+            <div class="t-quote">"The supplement finder actually told me I didn't need half the things I was buying. Saved me ₹2,000/month and my results are better. Honest, evidence-based advice you can trust."</div>
+            <div class="t-author">
+                <div class="t-avatar">P</div>
+                <div><div class="t-name">Priya Nair</div><div class="t-detail">Member since 2023 · General Fitness</div></div>
+            </div>
+        </div>
+
+        <div class="testimonial-card">
+            <div class="t-stars">★★★★★</div>
+            <div class="t-quote">"Completed my first half-marathon after training with Mike for 6 months. His Zone 2 approach was completely different from what I'd tried before — and it actually worked."</div>
+            <div class="t-author">
+                <div class="t-avatar">S</div>
+                <div><div class="t-name">Sanjay Kumar</div><div class="t-detail">First half-marathon · Cardio Program</div></div>
+            </div>
+        </div>
+
+        <div class="testimonial-card">
+            <div class="t-stars">★★★★☆</div>
+            <div class="t-quote">"The annual plan is incredible value. Two personal training sessions per month alone would cost ₹3,000 elsewhere. The equipment is top quality and the gym is never overcrowded."</div>
+            <div class="t-author">
+                <div class="t-avatar">N</div>
+                <div><div class="t-name">Neha Gupta</div><div class="t-detail">Annual member · Rohini, Delhi</div></div>
+            </div>
+        </div>
+
+        <div class="testimonial-card">
+            <div class="t-stars">★★★★★</div>
+            <div class="t-quote">"As a vegan, I was struggling to find reliable nutrition advice. The diet plan tool has a vegan option and the supplement guide addressed every gap specific to plant-based eating. Genuinely useful."</div>
+            <div class="t-author">
+                <div class="t-avatar">K</div>
+                <div><div class="t-name">Kavya Reddy</div><div class="t-detail">Vegan athlete · Muscle Gain Program</div></div>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- ══ CTA BANNER ══ -->
+<div class="cta-banner">
+    <h2>Ready to Start Your Transformation?</h2>
+    <p>Join 5,000+ members at Fitness Center, Sector 15, Rohini, Delhi. Create your free account in 60 seconds.</p>
+    <a href="signup.html" class="cta-btn">Create Free Account →</a>
+</div>
+
+<!-- ══ FOOTER ══ -->
+<footer class="footer">
+    <div class="footer-grid">
+        <div class="footer-brand">
+            <div class="logo">FITNESS</div>
+            <p>Science-backed fitness guidance, expert trainers, and world-class facilities at Sector 15, Rohini, Delhi.</p>
+        </div>
+        <div class="footer-col">
+            <h4>Tools</h4>
+            <ul>
+                <li><a href="diet.html">Diet Planner</a></li>
+                <li><a href="exercise.html">Workout Planner</a></li>
+                <li><a href="supplements.html">Supplement Guide</a></li>
+                <li><a href="accessories.html">Equipment Store</a></li>
+            </ul>
+        </div>
+        <div class="footer-col">
+            <h4>Company</h4>
+            <ul>
+                <li><a href="contact.html">About Us</a></li>
+                <li><a href="contact.html">Our Trainers</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="contact.html">Careers</a></li>
+            </ul>
+        </div>
+        <div class="footer-col">
+            <h4>Account</h4>
+            <ul>
+                <li><a href="login.html">Login</a></li>
+                <li><a href="signup.html">Sign Up Free</a></li>
+                <li><a href="cart.html">Your Cart</a></li>
+                <li><a href="wishlist.html">Wishlist</a></li>
+            </ul>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <p>© 2026 Fitness Center, Sector 15 Rohini, Delhi 110089. All Rights Reserved.</p>
+        <p>📞 +91 98765 43210 &nbsp;|&nbsp; ✉️ hello@fitnesscenter.in</p>
+    </div>
+</footer>
+
+<!-- ══ PROGRAM MODAL ══ -->
+<div id="programModal" class="modal" onclick="closeProgramBg(event)">
+    <div class="modal-box">
+        <span class="modal-close" onclick="closeProgram()">✕</span>
+        <h2 id="progTitle"></h2>
+        <p class="modal-desc" id="progDesc"></p>
+        <h3 style="font-size:14px;color:rgba(255,255,255,0.5);text-transform:uppercase;letter-spacing:1px;margin-bottom:16px;">Select a Plan</h3>
+        <div class="plans-grid" id="plansGrid"></div>
+        <button class="modal-book-btn" onclick="bookPlan()">Book This Plan →</button>
+    </div>
+</div>
+
+<script>
+
+// ══ PROGRAM MODAL ══
+const programData = {
+    weight: {
+        title:"Weight Loss Program",
+        desc:"A structured fat-loss program combining HIIT, steady-state cardio, and a 500 kcal/day deficit diet plan. Expect 0.5–1kg of fat loss per week.",
+        plans:[
+            { name:"Weekly Trial", price:"₹499",   period:"7 days" },
+            { name:"Monthly",      price:"₹1,499",  period:"30 days" },
+            { name:"Yearly",       price:"₹9,999",  period:"12 months" }
+        ]
+    },
+    muscle: {
+        title:"Muscle Gain Program",
+        desc:"Progressive overload training with a 300 kcal/day surplus and 2g protein/kg. Includes PPL split, compound lifts, and monthly check-ins.",
+        plans:[
+            { name:"Weekly Trial", price:"₹499",   period:"7 days" },
+            { name:"Monthly",      price:"₹1,499",  period:"30 days" },
+            { name:"Yearly",       price:"₹9,999",  period:"12 months" }
+        ]
+    },
+    cardio: {
+        title:"Cardio & Endurance",
+        desc:"Builds your aerobic base through Zone 2 training, interval runs, and cycling. Improves VO2 max and cardiovascular health in 8–12 weeks.",
+        plans:[
+            { name:"Weekly Trial", price:"₹499",   period:"7 days" },
+            { name:"Monthly",      price:"₹1,499",  period:"30 days" },
+            { name:"Yearly",       price:"₹9,999",  period:"12 months" }
+        ]
+    }
+};
+
+let selectedPlan = null;
+
+function openProgram(type) {
+    const d = programData[type];
+    document.getElementById('progTitle').innerText = d.title;
+    document.getElementById('progDesc').innerText  = d.desc;
+    selectedPlan = null;
+
+    document.getElementById('plansGrid').innerHTML = d.plans.map((p,i) => `
+        <div class="plan-card" onclick="selectPlan(this, '${d.title}', '${p.price}', '${p.name}')">
+            <div class="plan-name">${p.name}</div>
+            <div class="plan-price">${p.price}</div>
+            <div class="plan-period">${p.period}</div>
+        </div>`).join("");
+
+    document.getElementById('programModal').classList.add('open');
+    document.body.style.overflow = 'hidden';
+}
+
+function selectPlan(el, program, price, planName) {
+    document.querySelectorAll('.plan-card').forEach(c => c.classList.remove('selected'));
+    el.classList.add('selected');
+    selectedPlan = { program, price, planName };
+}
+
+function bookPlan() {
+    if (!selectedPlan) { alert('Please select a plan first.'); return; }
+    const user = JSON.parse(localStorage.getItem('loggedInUser'));
+    if (!user) {
+        alert('Please login first to book a plan.');
+        window.location.href = 'login.html';
+        return;
+    }
+    const bookings = JSON.parse(localStorage.getItem('bookings')) || [];
+    bookings.push({ ...selectedPlan, user: user.email, date: new Date().toLocaleString() });
+    localStorage.setItem('bookings', JSON.stringify(bookings));
+    closeProgram();
+    alert(`✅ Booked: ${selectedPlan.program} — ${selectedPlan.planName} (${selectedPlan.price})`);
+}
+
+function bookMembership(plan, price) {
+    const user = JSON.parse(localStorage.getItem('loggedInUser'));
+    if (!user) {
+        alert('Please login or create an account to book a membership.');
+        window.location.href = 'signup.html';
+        return;
+    }
+    const bookings = JSON.parse(localStorage.getItem('bookings')) || [];
+    bookings.push({ program:'Gym Membership', planName:plan, price, user:user.email, date:new Date().toLocaleString() });
+    localStorage.setItem('bookings', JSON.stringify(bookings));
+    alert(`✅ ${plan} Membership booked at ${price}! Our team will contact you within 24 hours.`);
+}
+
+function closeProgram() {
+    document.getElementById('programModal').classList.remove('open');
+    document.body.style.overflow = '';
+}
+function closeProgramBg(e) {
+    if (e.target === document.getElementById('programModal')) closeProgram();
+}
+
+// ══ TRAINER FEEDBACK ══
+function toggleFeedback(btn) {
+    const form = btn.nextElementSibling;
+    const isOpen = form.style.display === 'block';
+    form.style.display = isOpen ? 'none' : 'block';
+    btn.innerText = isOpen ? '⭐ Rate & Review' : '✕ Cancel';
+}
+
+// Star interaction
+document.querySelectorAll('.feedback-form .star-row').forEach(row => {
+    row.querySelectorAll('span').forEach(star => {
+        star.addEventListener('click', () => {
+            const val = +star.dataset.val;
+            row.setAttribute('data-rating', val);
+            row.querySelectorAll('span').forEach(s => {
+                s.classList.toggle('active', +s.dataset.val <= val);
+            });
+        });
+        star.addEventListener('mouseenter', () => {
+            row.querySelectorAll('span').forEach(s => {
+                s.style.color = +s.dataset.val <= +star.dataset.val ? '#f39c12' : 'rgba(255,255,255,0.2)';
+            });
+        });
+        star.addEventListener('mouseleave', () => {
+            const cur = +row.getAttribute('data-rating');
+            row.querySelectorAll('span').forEach(s => {
+                s.style.color = +s.dataset.val <= cur ? '#f39c12' : 'rgba(255,255,255,0.2)';
+            });
+        });
+    });
+});
+
+function submitFeedback(btn, trainer) {
+    const card     = btn.closest('.trainer-card');
+    const row      = card.querySelector('.star-row');
+    const rating   = parseInt(row.getAttribute('data-rating')) || 0;
+    const feedback = card.querySelector('textarea').value.trim();
+
+    if (rating === 0) { alert('Please select a star rating.'); return; }
+
+    fetch('backend/feedback.php', {
+        method:'POST',
+        headers:{ 'Content-Type':'application/json' },
+        body: JSON.stringify({ trainer, rating, feedback })
+    })
+    .then(r => r.json())
+    .then(data => {
+        if (data.status === 'success') {
+            updateTrainerRating(trainer, data.avg, data.total);
+        }
+    })
+    .catch(() => {
+        // Fallback: save locally
+        const data = JSON.parse(localStorage.getItem('feedbacks')) || [];
+        data.push({ trainer, rating, feedback });
+        localStorage.setItem('feedbacks', JSON.stringify(data));
+        loadLocalRatings();
+    });
+
+    // Reset form
+    card.querySelector('textarea').value = '';
+    row.setAttribute('data-rating', 0);
+    row.querySelectorAll('span').forEach(s => { s.classList.remove('active'); s.style.color = ''; });
+    card.querySelector('.feedback-form').style.display = 'none';
+    card.querySelector('.feedback-toggle').innerText = '⭐ Rate & Review';
+    alert('✅ Thank you for your review!');
+}
+
+function updateTrainerRating(trainer, avg, total) {
+    const starsEl  = document.getElementById('stars-' + trainer);
+    const ratingEl = document.getElementById('rating-' + trainer);
+    if (!starsEl) return;
+    const full = Math.floor(avg);
+    starsEl.innerText = '★'.repeat(full) + '☆'.repeat(5 - full);
+    ratingEl.innerText = `${parseFloat(avg).toFixed(1)} / 5 (${total} review${total !== 1 ? 's' : ''})`;
+}
+
+function loadLocalRatings() {
+    const data = JSON.parse(localStorage.getItem('feedbacks')) || [];
+    ['john','sarah','mike'].forEach(trainer => {
+        const tr = data.filter(d => d.trainer === trainer);
+        if (tr.length > 0) {
+            const avg = tr.reduce((s,d) => s + parseInt(d.rating), 0) / tr.length;
+            updateTrainerRating(trainer, avg.toFixed(1), tr.length);
+        }
+    });
+}
+
+loadLocalRatings();
+</script>
+
+</body>
+</html>
